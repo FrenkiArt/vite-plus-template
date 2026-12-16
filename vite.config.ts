@@ -1,4 +1,5 @@
-import { defineConfig } from "vite";
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "vite-plus";
 import vituum from "vituum";
 import nunjucks from "@vituum/vite-plugin-nunjucks";
 import { visualizer } from "rollup-plugin-visualizer";
@@ -88,9 +89,11 @@ export default defineConfig(({ mode }) => ({
     host: true,
   },
 
-  css: {
-    devSourcemap: false,
+  dev: {
+    sourcemap: { css: false },
+  },
 
+  css: {
     preprocessorOptions: {
       scss: {
         api: "modern-compiler",
@@ -100,6 +103,8 @@ export default defineConfig(({ mode }) => ({
   },
 
   build: {
+    // Absolute outDir keeps vite-plugin-compression's Windows log paths relative.
+    outDir: fileURLToPath(new URL("./dist", import.meta.url)),
     cssCodeSplit: false,
     sourcemap: false,
     assetsInlineLimit: 0,
