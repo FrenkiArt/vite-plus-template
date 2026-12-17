@@ -1,5 +1,16 @@
 # Проект — Текущее состояние
 
+## Bootstrap 6
+
+- Версия зафиксирована: **6.0.0-alpha.2**.
+- Официальные skills установлены в `.agents/skills`; lockfile — `skills-lock.json`.
+- Bootstrap собирается из Sass в `custom-bootstrap.scss` через `@use` и token maps.
+- Responsive/state классы используют prefix: `md:col-6`, `lg:d-none`, `hover:opacity-50`.
+- Цвета задаются через `.theme-*`; текстовые цвета — через `.fg-*`.
+- Sass source использует unprefixed CSS tokens: `--primary-base`, `--bg-body`, `--fg-body`, а не старые `--bs-*`.
+- Офлайн-справка и обновление skills: `npx skills update`.
+- Swiper, LightGallery и RFS — нужные пользователю зависимости, не удалять при чистке. RFS подключён в `style.scss` и используется через `@include rfs(...)`.
+
 ## Система заголовков (custom-variables.scss)
 
 | Элемент   | Размер         | Weight | line-height | letter-spacing |
@@ -51,21 +62,20 @@
 - `.sticky-hidden` (translateY(-100%)), `.sticky-shadow`
 - `--header-height` на `html` для anchor offset
 - `sticky-smart.js` — подписка на `lenis.on("scroll")`
-- `will-change: transform` **удалён** (ломает position:fixed у дочерних offcanvas)
+- `will-change: transform` **удалён** (ломает position:fixed у дочерних drawer)
 
-## Offcanvas
+## Drawer
 
-- Bootstrap `offcanvas-start`, внутри хедера
-- Ширина: `$offcanvas-horizontal-width: 30ch` + `max-width: 89%`
-- При открытии → `lenis.stop()`, при закрытии → `lenis.start()`
-- Анкорные ссылки (`a[href^="#"]`): `offcanvas.hide()` → `lenis.scrollTo(href, { userData: { isAnchor: true } })` на `hidden.bs.offcanvas`
-- `lenis.start()` перед `hide()` для стабильного RAF
-- `data-bs-dismiss` убран с `<a>`, импорт `Offcanvas` как default
+- Нативный `<dialog class="drawer drawer-start">` внутри header.
+- Ширина: `--drawer-width: 30ch` + `max-width: 89%`; на desktop `min-width: 0` у drawer/body/nav.
+- При открытии → `lenis.stop()`, при закрытии → `lenis.start()` по событиям `show.bs.drawer` / `hidden.bs.drawer`.
+- Анкорные ссылки: `await drawer.hide()` → `history.replaceState()` → `lenis.scrollTo(href, { userData: { isAnchor: true } })`.
+- Импорт `Drawer` из `bootstrap/js/dist/drawer`; Drawer и Lenis учитывают reduced motion.
 
 ## Меню (site.json → menu2)
 
 - `"hidden": true` — скрыть пункт
-- `"class": "d-lg-none"` — кастомный класс на `<a>`
+- `"class": "lg:d-none"` — кастомный класс на `<a>`
 - Текущая страница: `<span class="nav-link active" aria-current="page">` вместо ссылки
 
 ## Навигация
@@ -75,16 +85,18 @@
 
 ## Импорты Bootstrap JS
 
-- `import "bootstrap/js/dist/modal"` (side-effect, data-api)
-- `import Offcanvas from "bootstrap/js/dist/offcanvas"` (default, `Offcanvas.getInstance()`)
+- `import "bootstrap/js/dist/dialog"` (side-effect, data-api)
+- `import Drawer from "bootstrap/js/dist/drawer"` (default, `Drawer.getOrCreateInstance()`)
 - `import ScrollSpy from "bootstrap/js/dist/scrollspy"` (default, manual `new ScrollSpy()`)
-- **Не** использовать `import { Modal, ScrollSpy, Offcanvas } from 'bootstrap'` — баррель тянет весь Bootstrap JS (нет `sideEffects: false` в package.json Bootstrap'а)
-- Subpath-импорты: Vite вытряхивает неиспользуемое, только Modal + Offcanvas + ScrollSpy + shared deps
+- Bootstrap 6 — ESM-only; `window.bootstrap` не существует.
+- Subpath-импорты оставляем для явного ограничения bundle: Dialog + Drawer + ScrollSpy + shared deps.
 
 ## Lenis
 
 - `autoRaf: true`, `anchors: { userData: { isAnchor: true } }`
 - `lenis.on("scroll", ScrollTrigger.update)`
+- `respectReducedMotion: true` по умолчанию: Lenis отключает smoothing и делает anchors мгновенными.
+- GSAP scroll-анимации не инициализируются при reduced motion; CSS снимает начальные hidden-состояния.
 - Без кастомного wrapper (весь body)
 
 ## Horizontal scroll + drag scroll
@@ -98,9 +110,9 @@
 
 ## Wrap-slider-nav (WIP)
 
-- Новый враппер `.wrap-slider-nav` вокруг `<ul>` в оффканвасе
+- Новый враппер `.wrap-slider-nav` вокруг `<ul>` в drawer
 - `overflow-auto invisible-scrollbar` на `<ul>` — горизонтальный скролл nav-меню
-- Селекторы для `enableHorizontalScroll` / `enableDragScroll` нужно расширить на `.invisible-scrollbar`
+- Селектор для `enableHorizontalScroll` уже поддерживает `[data-xscroll]`
 
 ## Полезные команды
 

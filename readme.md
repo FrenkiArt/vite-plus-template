@@ -1,6 +1,6 @@
 # Vite Plus Template
 
-**Актуальная версия:** 3.0.0 (май 2026)
+**Статус:** миграция на **Bootstrap 6.0.0-alpha.2**
 
 > Быстрый старт для вёрстки сайтов на **Vite + Vituum + Nunjucks** с форматированием через **oxlint/oxfmt**.  
 > Сборка осуществляется через **vite-plus** — Vite-обёртка с предустановленными оптимизациями и плагинами.  
@@ -35,13 +35,19 @@ cd your-project
 
 npm install
 
-### 3. Запуск сервера разработки
+### 3. Официальные Bootstrap skills
+
+npx skills add twbs/bootstrap --project --yes
+
+В проект устанавливаются 11 официальных skills для Bootstrap 6, включая миграцию 5→6, Vite, компоненты, цвета и Utility API. Их состояние фиксируется в `skills-lock.json`.
+
+### 4. Запуск сервера разработки
 
 npx vp dev
 
 После запуска откроется браузер с главной страницей. Все изменения применяются мгновенно.
 
-### 4. Сборка для продакшена
+### 5. Сборка для продакшена
 
 npx vp build
 
@@ -139,11 +145,10 @@ vertical-align: middle;
 - vite-plugin-webfont-dl
 - vite-plugin-compression
 - @spiriit/vite-plugin-svg-spritemap
-- Bootstrap 5.3
+- Bootstrap 6.0 Alpha 2
 - GSAP + ScrollTrigger
 - Lenis
-- Swiper
-- lightGallery
+- Swiper + LightGallery
 
 ---
 
@@ -219,9 +224,9 @@ Same usage as above.
 - rollup-plugin-visualizer
 - vite-plugin-webfont-dl
 - @spiriit/vite-plugin-svg-spritemap
-- Bootstrap 5.3
+- Bootstrap 6.0 Alpha 2
 - GSAP
-- Swiper
+- Swiper + LightGallery
 
 ---
 
