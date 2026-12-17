@@ -55,31 +55,31 @@
 
   &::before,
   &::after {
-    //background-color: var(--bs-body-bg);
+    //background-color: var(--bg-body);
     content: "";
     height: 100%;
     position: absolute;
     top: 0;
-    width: calc(var(--bs-navbar-nav-link-padding-x) * 2);
+    width: calc(var(--navbar-nav-link-padding-x) * 2);
     z-index: 3;
   }
 
   &::before {
     // left: 0;
-    left: calc(var(--bs-navbar-nav-link-padding-x) * (0));
-    background-image: linear-gradient(to right, var(--bs-body-bg) 0%, rgba(255, 255, 255, 0) 100%);
+    left: calc(var(--navbar-nav-link-padding-x) * (0));
+    background-image: linear-gradient(to right, var(--bg-body) 0%, rgba(255, 255, 255, 0) 100%);
   }
 
   &::after {
     // right: 0;
-    right: calc(var(--bs-navbar-nav-link-padding-x) * (0));
-    background-image: linear-gradient(to left, var(--bs-body-bg) 0%, rgba(255, 255, 255, 0) 100%);
+    right: calc(var(--navbar-nav-link-padding-x) * (0));
+    background-image: linear-gradient(to left, var(--bg-body) 0%, rgba(255, 255, 255, 0) 100%);
   }
 }
 
 .navbar-nav {
-  padding-left: var(--bs-navbar-nav-link-padding-x);
-  padding-right: var(--bs-navbar-nav-link-padding-x);
+  padding-left: var(--navbar-nav-link-padding-x);
+  padding-right: var(--navbar-nav-link-padding-x);
 
   /* Чтобы скроллбар не занимал место */
   scrollbar-width: none !important;

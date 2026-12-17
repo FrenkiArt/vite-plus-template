@@ -13,7 +13,7 @@
         <form class="mb-5" action="/search/" method="GET">
             <div class="input-group input-group-lg">
                 <input type="search" class="form-control" placeholder="Что вы ищете?" name="q" value="{{ query | default('') }}" required autofocus>
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="btn btn-solid theme-primary">
                     🔍 Найти
                 </button>
             </div>
@@ -25,7 +25,7 @@
             <p class="lead">
                 Результаты по запросу: <strong>"{{ query }}"</strong>
             </p>
-            <p class="text-muted">Найдено: <strong>5</strong> результатов</p>
+            <p class="fg-secondary">Найдено: <strong>5</strong> результатов</p>
         </div>
         
         <div class="vstack gap-4">
@@ -35,13 +35,13 @@
                     <h2 class="h4 card-title">
                         <a href="/" class="text-decoration-none">Главная страница — Мой сайт</a>
                     </h2>
-                    <p class="text-muted small mb-2">
+                    <p class="fg-secondary small mb-2">
                         <span>📄 Страница</span>
                     </p>
                     <p class="card-text">
                         Тестовые компоненты, элементы Bootstrap и демонстрация стилей...
                     </p>
-                    <a href="/" class="btn btn-outline-primary btn-sm">Перейти →</a>
+                    <a href="/" class="btn btn-outline theme-primary btn-sm">Перейти →</a>
                 </div>
             </article>
             
@@ -51,13 +51,13 @@
                     <h2 class="h4 card-title">
                         <a href="/catalog/" class="text-decoration-none">Каталог товаров и услуг</a>
                     </h2>
-                    <p class="text-muted small mb-2">
+                    <p class="fg-secondary small mb-2">
                         <span>📦 Каталог</span>
                     </p>
                     <p class="card-text">
                         Каталог товаров и услуг. Выберите нужную категорию или товар...
                     </p>
-                    <a href="/catalog/" class="btn btn-outline-primary btn-sm">Перейти →</a>
+                    <a href="/catalog/" class="btn btn-outline theme-primary btn-sm">Перейти →</a>
                 </div>
             </article>
             
@@ -67,13 +67,13 @@
                     <h2 class="h4 card-title">
                         <a href="/about/" class="text-decoration-none">О нас — Информация о компании</a>
                     </h2>
-                    <p class="text-muted small mb-2">
+                    <p class="fg-secondary small mb-2">
                         <span>📄 Страница</span>
                     </p>
                     <p class="card-text">
                         Информация о нашей компании: опыт, преимущества, команда и партнёры...
                     </p>
-                    <a href="/about/" class="btn btn-outline-primary btn-sm">Перейти →</a>
+                    <a href="/about/" class="btn btn-outline theme-primary btn-sm">Перейти →</a>
                 </div>
             </article>
             
@@ -83,13 +83,13 @@
                     <h2 class="h4 card-title">
                         <a href="/contacts/" class="text-decoration-none">Контакты — Свяжитесь с нами</a>
                     </h2>
-                    <p class="text-muted small mb-2">
+                    <p class="fg-secondary small mb-2">
                         <span>📞 Контакты</span>
                     </p>
                     <p class="card-text">
                         Контактная информация: телефон, email, адрес. Свяжитесь с нами...
                     </p>
-                    <a href="/contacts/" class="btn btn-outline-primary btn-sm">Перейти →</a>
+                    <a href="/contacts/" class="btn btn-outline theme-primary btn-sm">Перейти →</a>
                 </div>
             </article>
             
@@ -99,13 +99,13 @@
                     <h2 class="h4 card-title">
                         <a href="/news/" class="text-decoration-none">Новости и статьи</a>
                     </h2>
-                    <p class="text-muted small mb-2">
+                    <p class="fg-secondary small mb-2">
                         <span>📰 Блог</span>
                     </p>
                     <p class="card-text">
                         Последние новости и статьи. Будьте в курсе всех событий...
                     </p>
-                    <a href="/news/" class="btn btn-outline-primary btn-sm">Перейти →</a>
+                    <a href="/news/" class="btn btn-outline theme-primary btn-sm">Перейти →</a>
                 </div>
             </article>
         </div>
@@ -128,7 +128,7 @@
         {% else %}
         <!-- Подсказки для поиска -->
         <div class="row justify-content-center">
-            <div class="col-12 col-lg-8">
+            <div class="col-12 lg:col-8">
                 <div class="card">
                     <div class="card-body">
                         <h2 class="h5 mb-3">💡 Советы по поиску</h2>
@@ -147,8 +147,9 @@
         <!-- Хлебные крошки -->
         <nav aria-label="breadcrumb" class="mt-5">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="/">Главная</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Поиск</li>
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Главная</a></li>
+                <li class="breadcrumb-divider"></li>
+            <li class="breadcrumb-item active" aria-current="page">Поиск</li>
             </ol>
         </nav>
     </div>

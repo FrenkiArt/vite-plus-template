@@ -1,15 +1,11 @@
 @use "sass:color";
 
-// SCSS файл
-@import "bootstrap/scss/functions";
-@import "bootstrap/scss/variables";
-@import "bootstrap/scss/mixins";
 @import "mixins/index";
 
 /*
 button {
   --bs-btn-padding-x: 1.666rem;
-  --bs-btn-padding-y: 0.943rem;
+  --btn-padding-y: 0.943rem;
   --bs-btn-font-weight: 700;
   --bs-btn-line-height: normal;
   --bs-btn-border-width: 0.5px;
@@ -57,7 +53,7 @@ button {
   flex-shrink: 0;
 
   @supports not (text-box: trim-both) {
-    padding: var(--bs-btn-padding-y) var(--bs-btn-padding-y);
+    padding: var(--btn-padding-y) var(--btn-padding-y);
   }
 }
 

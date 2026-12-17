@@ -8,8 +8,8 @@
 <section class="error-403 py-5">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-12 col-md-8 col-lg-6 text-center">
-                <h1 class="display-1 fw-bold text-danger">403</h1>
+            <div class="col-12 md:col-8 lg:col-6 text-center">
+                <h1 class="fs-4xl fw-bold fg-danger">403</h1>
                 <h2 class="h3 mb-4">Доступ запрещён</h2>
                 <p class="lead mb-4">
                     К сожалению, у вас нет прав для доступа к этой странице.
@@ -26,16 +26,16 @@
                 </div>
                 
                 <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
-                    <a href="/" class="btn btn-primary">
+                    <a href="/" class="btn btn-solid theme-primary">
                         <svg class="sprite-icon me-2" width="16" height="16">
-                            <use xlink:href="/__spritemap#sprite-geo"></use>
+                            <use xlink:href="/assets/svg/spritemap.svg#geo"></use>
                         </svg>
                         На главную
                     </a>
-                    <a href="javascript:history.back()" class="btn btn-secondary">
+                    <a href="javascript:history.back()" class="btn btn-solid theme-secondary">
                         Назад
                     </a>
-                    <a href="/contacts/" class="btn btn-outline-primary">
+                    <a href="/contacts/" class="btn btn-outline theme-primary">
                         Связаться с нами
                     </a>
                 </div>
@@ -44,8 +44,9 @@
                 <nav aria-label="breadcrumb" class="mt-5">
                     <ol class="breadcrumb justify-content-center">
                         <li class="breadcrumb-item">
-                            <a href="/">Главная</a>
+                            <a class="breadcrumb-link" href="/">Главная</a>
                         </li>
+                        <li class="breadcrumb-divider"></li>
                         <li class="breadcrumb-item active" aria-current="page">403</li>
                     </ol>
                 </nav>

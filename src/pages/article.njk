@@ -8,12 +8,12 @@
 <article class="article py-5">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-12 col-lg-8">
+            <div class="col-12 lg:col-8">
                 <!-- Заголовок и мета -->
                 <header class="mb-4">
-                    <h1 class="display-5 mb-3">Заголовок статьи</h1>
+                    <h1 class="fs-lg mb-3">Заголовок статьи</h1>
                     
-                    <div class="d-flex flex-wrap gap-3 text-muted small mb-4">
+                    <div class="d-flex flex-wrap gap-3 fg-secondary small mb-4">
                         <span>📅 <time datetime="2026-03-15">15 марта 2026</time></span>
                         <span>👤 Автор: Иван Петров</span>
                         <span>👁️ Просмотров: 1 234</span>
@@ -137,7 +137,7 @@
                 
                 <!-- Теги -->
                 <div class="mt-5 pt-4 border-top">
-                    <span class="text-muted me-2">Теги:</span>
+                    <span class="fg-secondary me-2">Теги:</span>
                     <a href="/tag/тег1/" class="badge bg-secondary text-decoration-none me-2">Тег 1</a>
                     <a href="/tag/тег2/" class="badge bg-secondary text-decoration-none me-2">Тег 2</a>
                     <a href="/tag/тег3/" class="badge bg-secondary text-decoration-none me-2">Тег 3</a>
@@ -145,10 +145,10 @@
                 
                 <!-- Поделиться -->
                 <div class="mt-4">
-                    <span class="text-muted me-2">Поделиться:</span>
-                    <a href="#" class="btn btn-sm btn-outline-primary">VK</a>
-                    <a href="#" class="btn btn-sm btn-outline-info">Telegram</a>
-                    <a href="#" class="btn btn-sm btn-outline-success">WhatsApp</a>
+                    <span class="fg-secondary me-2">Поделиться:</span>
+                    <a href="#" class="btn btn-sm btn-outline theme-primary">VK</a>
+                    <a href="#" class="btn btn-sm btn-outline theme-info">Telegram</a>
+                    <a href="#" class="btn btn-sm btn-outline theme-success">WhatsApp</a>
                 </div>
                 
                 <!-- Автор -->
@@ -158,7 +158,7 @@
                             <div class="rounded-circle bg-secondary" style="width: 80px; height: 80px;"></div>
                             <div>
                                 <h3 class="h5 mb-1">Иван Петров</h3>
-                                <p class="text-muted mb-2">Автор, эксперт</p>
+                                <p class="fg-secondary mb-2">Автор, эксперт</p>
                                 <p class="small mb-0">
                                     Краткая биография автора. Опыт работы, специализация,
                                     достижения и регалии.
@@ -172,27 +172,27 @@
                 <div class="mt-5">
                     <h2 class="h4 mb-4">Читайте также</h2>
                     <div class="row g-4">
-                        <div class="col-md-6">
+                        <div class="md:col-6">
                             <article class="card h-100">
                                 <img src="assets/svg/javascript.svg" alt="Статья 1" class="card-img-top" style="height: 150px; object-fit: cover;">
                                 <div class="card-body">
                                     <h3 class="h6 card-title">
                                         <a href="/news/article-2/" class="text-decoration-none">Связанная статья 1</a>
                                     </h3>
-                                    <p class="card-text small text-muted">
+                                    <p class="card-text small fg-secondary">
                                         Краткое описание связанной статьи.
                                     </p>
                                 </div>
                             </article>
                         </div>
-                        <div class="col-md-6">
+                        <div class="md:col-6">
                             <article class="card h-100">
                                 <img src="assets/svg/javascript.svg" alt="Статья 2" class="card-img-top" style="height: 150px; object-fit: cover;">
                                 <div class="card-body">
                                     <h3 class="h6 card-title">
                                         <a href="/news/article-3/" class="text-decoration-none">Связанная статья 2</a>
                                     </h3>
-                                    <p class="card-text small text-muted">
+                                    <p class="card-text small fg-secondary">
                                         Краткое описание связанной статьи.
                                     </p>
                                 </div>
@@ -204,9 +204,11 @@
                 <!-- Хлебные крошки -->
                 <nav aria-label="breadcrumb" class="mt-5">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="/">Главная</a></li>
-                        <li class="breadcrumb-item"><a href="/news/">Новости</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Статья</li>
+                        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Главная</a></li>
+                        <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="/news/">Новости</a></li>
+                        <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item active" aria-current="page">Статья</li>
                     </ol>
                 </nav>
             </div>

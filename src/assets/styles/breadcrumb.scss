@@ -17,10 +17,3 @@
   }
 }
 
-.breadcrumb-item + .breadcrumb-item::before {
-  text-decoration: none;
-
-  @supports (text-box: trim-both) {
-    float: none;
-  }
-}

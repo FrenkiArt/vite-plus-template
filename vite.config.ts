@@ -128,10 +128,7 @@ export default defineConfig(({ mode }) => ({
       },
     },
 
-    minify: false,
-    //cssMinify: mode === "production",
-    cssMinifyOptions: {
-      target: "es2015",
-    },
+    minify: true,
+    cssMinify: true,
   },
 }));

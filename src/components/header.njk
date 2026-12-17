@@ -1,30 +1,30 @@
 <header id="header" class="header" data-sticky-smart>
-  <nav class="navbar navbar-expand-lg">
+  <nav class="navbar lg:navbar-expand">
     <div class="container">
-      <a class="navbar-brand d-lg-none" href="{{ logo.link | default('') }}">
+      <a class="navbar-brand lg:d-none" href="{{ logo.link | default('') }}">
         <img src="{{ logo.url | default('') }}" alt="{{ logo.title | default('') }}" width="auto" height="auto" class="d-inline-block">
         {{ logo.title | default('') }}
       </a>
 
-      <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
-        <div class="offcanvas-header">
-          <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Навигация</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      <dialog class="drawer drawer-start" id="drawerNavbar" aria-labelledby="drawerNavbarLabel">
+        <div class="drawer-header">
+          <h5 class="drawer-title" id="drawerNavbarLabel">Навигация</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
         </div>
-        <div class="offcanvas-body d-flex flex-column flex-lg-row align-items-lg-center  gap-3">
-          <a class="navbar-brand d-none d-lg-inline-block" href="{{ logo.link | default('') }}">
+        <div class="drawer-body d-flex flex-column lg:flex-row lg:align-items-center  gap-3">
+          <a class="navbar-brand d-none lg:d-inline-block" href="{{ logo.link | default('') }}">
             <img src="{{ logo.url | default('') }}" alt="{{ logo.title | default('') }}" width="auto" height="auto" class="d-inline-block">
             {{ logo.title | default('') }}
           </a>
 
-          <div class="wrap-slider-nav flex-grow-1 mn-edge mx-lg-0  px-2 px-lg-0 py-lg-1" >
+          <div class="wrap-slider-nav flex-grow-1 mn-edge lg:mx-0  px-2 lg:px-0 lg:py-1" >
             <ul class="navbar-nav list-unstyled overflow-auto invisible-scrollbar-friendly horizontal-scroll" data-xscroll>
               {% for item in menu2 %}{% if not item.hidden %}
               <li class="nav-item">
                 {% if item.url == pageUrl %}
                 <span class="nav-link active{{ ' ' + item.class if item.class }}" aria-current="page">{{ item.title }}</span>
                 {% else %}
-                <a class="nav-link{{ ' ' + item.class if item.class }}" href="{{ item.url }}" {% if item.dismiss %}data-bs-dismiss="offcanvas"{% endif %}>{{ item.title }}</a>
+                <a class="nav-link{{ ' ' + item.class if item.class }}" href="{{ item.url }}" {% if item.dismiss %}data-bs-dismiss="drawer"{% endif %}>{{ item.title }}</a>
                 {% endif %}
               </li>
               {% endif %}{% endfor %}
@@ -33,46 +33,46 @@
 
           <form class="d-flex" role="search" style="min-width: 200px;">
             <input class="form-control" type="search" placeholder="Search" aria-label="Search"/>
-            <button class="btn btn-outline-success d-none" type="submit">Искать</button>
+            <button class="btn btn-outline theme-success d-none" type="submit">Искать</button>
           </form>
 
           <a href="tel:{{ contacts.phone_link }}" class="d-inline-block text-nowrap">
             {{ contacts.phone_display }}
           </a>
 
-          <div class="hstack gap-1 flex-wrap flex-lg-nowrap">
+          <div class="hstack gap-1 flex-wrap lg:flex-nowrap">
             <div class="scale-wrapper">
-              <button class="btn btn-light btn-icon" >
+              <button class="btn btn-subtle theme-secondary btn-icon" >
                 <svg class="sprite-icon" aria-hidden="true" style="--width: 1.5rem; --height: 1.5rem;">
                   <use xlink:href="/assets/svg/spritemap.svg#search"></use>
                 </svg>
               </button>
             </div>
             <div class="scale-wrapper">
-              <button class="btn btn-light btn-icon"  >
+              <button class="btn btn-subtle theme-secondary btn-icon"  >
                 <svg class="sprite-icon" aria-hidden="true" style="--width: 1.5rem; --height: 1.5rem;">
                   <use xlink:href="/assets/svg/spritemap.svg#javascript"></use>
                 </svg>
               </button>
             </div>
             <div class="scale-wrapper">
-              <button class="btn btn-light btn-icon"  >
+              <button class="btn btn-subtle theme-secondary btn-icon"  >
                 <svg class="sprite-icon" aria-hidden="true" style="--width: 1.5rem; --height: 1.5rem;">
                   <use xlink:href="/assets/svg/spritemap.svg#burger"></use>
                 </svg>
               </button>
             </div>
 
-            <div class="scale-wrapper"><button type="button" class="btn btn-primary">Заказать</button></div>
+            <div class="scale-wrapper"><button type="button" class="btn btn-solid theme-primary">Заказать</button></div>
           </div>
         </div>
-      </div>
+      </dialog>
 
-      <a href="tel:{{ contacts.phone_link }}" class="d-inline-block d-lg-none text-nowrap ms-auto me-4">
+      <a href="tel:{{ contacts.phone_link }}" class="d-inline-block lg:d-none text-nowrap ms-auto me-4">
         {{ contacts.phone_display }}
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#drawerNavbar" aria-controls="drawerNavbar" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
     </div>

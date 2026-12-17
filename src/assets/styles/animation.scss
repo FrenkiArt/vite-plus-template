@@ -27,3 +27,13 @@
     clip-path: inset(100% 0 0 0);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll] {
+    will-change: auto;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+}

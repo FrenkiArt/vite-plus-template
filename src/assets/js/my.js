@@ -1,18 +1,12 @@
 import IMask from "imask";
-//import lightGallery from 'lightgallery';
-//import lgFullscreen from 'lightgallery/plugins/fullscreen';
-import "bootstrap/js/dist/modal";
-import Offcanvas from "bootstrap/js/dist/offcanvas";
+import "bootstrap/js/dist/dialog";
+import Drawer from "bootstrap/js/dist/drawer";
 import ScrollSpy from "bootstrap/js/dist/scrollspy";
 
-//import Swiper from "swiper";
-//import { Navigation, Pagination, EffectFade, Autoplay } from "swiper/modules";
 import Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import initSmartSticky from "./sticky-smart.js";
 import initScrollAnimations from "./scroll-animations.js";
-
-//Swiper.use([Navigation, Pagination, EffectFade, Autoplay]);
 
 // Инициализация Lenis (плавный скролл)
 const lenis = new Lenis({
@@ -25,49 +19,41 @@ const lenis = new Lenis({
 // Синхронизация Lenis + ScrollTrigger
 lenis.on("scroll", () => ScrollTrigger.update());
 
-// Стоп Lenis при открытии offcanvas, старт при закрытии
-document.addEventListener("show.bs.offcanvas", () => lenis.stop());
-document.addEventListener("hidden.bs.offcanvas", () => lenis.start());
+// Стоп Lenis при открытии drawer, старт при закрытии
+document.addEventListener("show.bs.drawer", () => lenis.stop());
+document.addEventListener("hidden.bs.drawer", () => lenis.start());
 
-// Закрытие offcanvas при клике по анкорной ссылке (#...),
+// Закрытие drawer при клике по анкорной ссылке (#...),
 // затем скролл к цели через Lenis
-document.addEventListener("click", (e) => {
-  const link = e.target.closest('.offcanvas a[href^="#"]');
+document.addEventListener("click", async (e) => {
+  const link = e.target.closest('.drawer a[href^="#"]');
   if (!link) return;
 
-  const offcanvasEl = link.closest(".offcanvas");
-  const offcanvas = Offcanvas.getInstance(offcanvasEl);
+  const drawerEl = link.closest(".drawer");
+  const drawer = Drawer.getOrCreateInstance(drawerEl);
   const href = link.getAttribute("href");
+  if (!href || href === "#") return;
 
-  lenis.start(); // запускаем RAF до закрытия, чтобы Lenis был стабилен
-  offcanvas.hide();
-
-  offcanvasEl.addEventListener(
-    "hidden.bs.offcanvas",
-    () => {
-      lenis.scrollTo(href, { userData: { isAnchor: true } });
-    },
-    { once: true },
-  );
+  e.preventDefault();
+  lenis.start();
+  await drawer.hide();
+  history.replaceState(null, "", href);
+  lenis.scrollTo(href, { userData: { isAnchor: true } });
 });
 
 // Инициализация при загрузке DOM-дерева
 document.addEventListener("DOMContentLoaded", () => {
   initTelMasks();
-  // initLightGalleries();
-  //initTemplateSlider();
-  //initTemplateSlider2();
   initScrollAnimations();
   initSmartSticky(lenis);
 
   enableHorizontalScroll("[data-xscroll]");
-  //enableDragScroll('[data-xscroll]');
 
   document.querySelectorAll("[data-btncopy]").forEach((btn) => {
     btn.addEventListener("click", btnCopyHandler);
   });
 
-  initModalChangeble();
+  initDynamicDialogs();
 
   if (document.querySelector(".window-size")) {
     checkWindowSize();
@@ -96,68 +82,6 @@ function initTelMasks() {
     IMask(el, {
       mask: "+{7} 000 000 00 00",
     });
-  });
-}
-
-// Функция инициализации галерей изображений
-// eslint-disable-next-line no-unused-vars
-function initLightGalleries() {
-  const galleryElements = document.querySelectorAll("[data-gallery]");
-  galleryElements.forEach((el) => {
-    // eslint-disable-next-line no-undef
-    lightGallery(el, {
-      licenseKey: "0000 0000 0000 0000",
-      download: false,
-      fullScreen: false,
-      // eslint-disable-next-line no-undef
-      plugins: [lgFullscreen],
-      selector: "[data-src]",
-    });
-  });
-}
-
-// eslint-disable-next-line no-unused-vars
-function initTemplateSlider() {
-  // eslint-disable-next-line no-undef
-  const _slider = new Swiper(".slider-template", {
-    loop: true,
-    spaceBetween: 0,
-    slidesPerView: 1,
-    speed: 400,
-    autoplay: {
-      delay: 5000,
-    },
-    effect: "fade",
-    fadeEffect: {
-      crossFade: true,
-    },
-    navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev",
-    },
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
-    },
-  });
-}
-
-// eslint-disable-next-line no-unused-vars
-function initTemplateSlider2() {
-  // eslint-disable-next-line no-undef
-  const _slider = new Swiper(".slider-template2", {
-    loop: true,
-    slidesPerView: 1,
-    spaceBetween: 0,
-    speed: 400,
-    navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev",
-    },
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
-    },
   });
 }
 
@@ -200,42 +124,6 @@ function enableHorizontalScroll(selector) {
       },
       { passive: false },
     );
-  });
-}
-
-// eslint-disable-next-line no-unused-vars
-function enableDragScroll(selector) {
-  const elements = document.querySelectorAll(selector);
-
-  elements.forEach((el) => {
-    let isDown = false;
-    let startX;
-    let scrollLeft;
-
-    el.addEventListener("mousedown", (e) => {
-      isDown = true;
-      el.classList.add("dragging");
-      startX = e.pageX - el.offsetLeft;
-      scrollLeft = el.scrollLeft;
-    });
-
-    el.addEventListener("mouseleave", () => {
-      isDown = false;
-      el.classList.remove("dragging");
-    });
-
-    el.addEventListener("mouseup", () => {
-      isDown = false;
-      el.classList.remove("dragging");
-    });
-
-    el.addEventListener("mousemove", (e) => {
-      if (!isDown) return;
-      e.preventDefault();
-      const x = e.pageX - el.offsetLeft;
-      const walk = (x - startX) * 1; // скорость
-      el.scrollLeft = scrollLeft - walk;
-    });
   });
 }
 
@@ -298,39 +186,41 @@ const checkWindowSize = () => {
   windowSize.textContent = window.innerWidth;
 };
 
-// Функция инициализации изменяемых модальных окон
-function initModalChangeble() {
-  const modalChangebleEls = document.querySelectorAll("[data-modal-changeble]");
+// Заполнение динамических Dialog данными кнопки-триггера
+function initDynamicDialogs() {
+  const dialogElements = document.querySelectorAll("[data-dialog-changeable]");
 
-  modalChangebleEls.forEach((modalEl) => {
-    modalEl.addEventListener("show.bs.modal", (event) => {
+  dialogElements.forEach((dialogEl) => {
+    dialogEl.addEventListener("show.bs.dialog", (event) => {
       const button = event.relatedTarget;
-      const newTitle = button.getAttribute("data-modal-title");
-      const newSubTitle = button.getAttribute("data-modal-subtitle");
+      if (!button) return;
+
+      const newTitle = button.getAttribute("data-dialog-title");
+      const newSubTitle = button.getAttribute("data-dialog-subtitle");
       const whomInfo = button.getAttribute("data-whom");
-      const newText = button.getAttribute("data-modal-text");
-      const btnInnerText = button.getAttribute("data-modal-btn-text");
+      const newText = button.getAttribute("data-dialog-text");
+      const btnInnerText = button.getAttribute("data-dialog-btn-text");
 
-      const modalTitleEl = modalEl.querySelector("[data-modal-title]");
-      const modalSubTitleEl = modalEl.querySelector("[data-modal-subtitle]");
-      const modalTextEl = modalEl.querySelector("[data-modal-text]");
-      const modalWhomEl = modalEl.querySelector("[data-whom]");
-      const modalBtnEl = modalEl.querySelector("[data-modal-btn-text]");
+      const dialogTitleEl = dialogEl.querySelector("[data-dialog-title]");
+      const dialogSubTitleEl = dialogEl.querySelector("[data-dialog-subtitle]");
+      const dialogTextEl = dialogEl.querySelector("[data-dialog-text]");
+      const dialogWhomEl = dialogEl.querySelector("[data-whom]");
+      const dialogBtnEl = dialogEl.querySelector("[data-dialog-btn-text]");
 
-      if (modalTitleEl && newTitle) {
-        modalTitleEl.innerHTML = newTitle;
+      if (dialogTitleEl && newTitle) {
+        dialogTitleEl.textContent = newTitle;
       }
-      if (modalSubTitleEl && newSubTitle) {
-        modalSubTitleEl.innerHTML = newSubTitle;
+      if (dialogSubTitleEl && newSubTitle) {
+        dialogSubTitleEl.textContent = newSubTitle;
       }
-      if (modalTextEl && newText) {
-        modalTextEl.innerHTML = newText;
+      if (dialogTextEl && newText) {
+        dialogTextEl.textContent = newText;
       }
-      if (modalWhomEl && whomInfo) {
-        modalWhomEl.value = whomInfo;
+      if (dialogWhomEl && whomInfo) {
+        dialogWhomEl.value = whomInfo;
       }
-      if (btnInnerText && modalBtnEl) {
-        modalBtnEl.innerText = btnInnerText;
+      if (btnInnerText && dialogBtnEl) {
+        dialogBtnEl.textContent = btnInnerText;
       }
     });
   });

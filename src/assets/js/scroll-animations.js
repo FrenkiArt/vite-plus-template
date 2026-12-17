@@ -4,6 +4,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function initScrollAnimations() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   const fx = {
     fade: [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }],
     "slide-up": [

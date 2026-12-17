@@ -8,15 +8,15 @@
 <section class="thank-you py-5">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-12 col-lg-6 text-center">
+            <div class="col-12 lg:col-6 text-center">
                 <!-- Иконка успеха -->
                 <div class="mb-4">
-                    <svg class="sprite-icon text-success" width="100" height="100">
-                        <use xlink:href="/__spritemap#sprite-vite"></use>
+                    <svg class="sprite-icon fg-success" width="100" height="100">
+                        <use xlink:href="/assets/svg/spritemap.svg#vite"></use>
                     </svg>
                 </div>
                 
-                <h1 class="display-4 mb-4">Спасибо за заявку!</h1>
+                <h1 class="fs-xl mb-4">Спасибо за заявку!</h1>
                 
                 <p class="lead mb-4">
                     Ваша заявка успешно отправлена.<br>
@@ -29,15 +29,15 @@
                         <ol class="text-start mb-0">
                             <li class="mb-2">
                                 <strong>Мы получили вашу заявку</strong><br>
-                                <small class="text-muted">Она уже в нашей системе</small>
+                                <small class="fg-secondary">Она уже в нашей системе</small>
                             </li>
                             <li class="mb-2">
                                 <strong>Менеджер обработает заявку</strong><br>
-                                <small class="text-muted">В течение рабочего дня</small>
+                                <small class="fg-secondary">В течение рабочего дня</small>
                             </li>
                             <li class="mb-2">
                                 <strong>Мы свяжемся с вами</strong><br>
-                                <small class="text-muted">По телефону или email</small>
+                                <small class="fg-secondary">По телефону или email</small>
                             </li>
                         </ol>
                     </div>
@@ -50,23 +50,23 @@
                 
                 <!-- Кнопки действий -->
                 <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
-                    <a href="/" class="btn btn-primary">
+                    <a href="/" class="btn btn-solid theme-primary">
                         <svg class="sprite-icon me-2" width="16" height="16">
-                            <use xlink:href="/__spritemap#sprite-geo"></use>
+                            <use xlink:href="/assets/svg/spritemap.svg#geo"></use>
                         </svg>
                         На главную
                     </a>
-                    <a href="/catalog/" class="btn btn-outline-primary">
+                    <a href="/catalog/" class="btn btn-outline theme-primary">
                         В каталог
                     </a>
-                    <a href="/contacts/" class="btn btn-outline-secondary">
+                    <a href="/contacts/" class="btn btn-outline theme-secondary">
                         Контакты
                     </a>
                 </div>
                 
                 <!-- Контакты для связи -->
                 <div class="mt-5 pt-5 border-top">
-                    <h2 class="h6 text-muted mb-3">Есть вопросы?</h2>
+                    <h2 class="h6 fg-secondary mb-3">Есть вопросы?</h2>
                     <p class="mb-2">
                         <strong>Телефон:</strong><br>
                         <a href="tel:{{ site.contacts.phone_link }}" class="h5">

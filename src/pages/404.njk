@@ -8,20 +8,20 @@
 <section class="error-404 py-5">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-12 col-md-8 col-lg-6 text-center">
-                <h1 class="display-1 fw-bold text-primary">404</h1>
+            <div class="col-12 md:col-8 lg:col-6 text-center">
+                <h1 class="fs-4xl fw-bold fg-primary">404</h1>
                 <h2 class="h3 mb-4">Страница не найдена</h2>
                 <p class="lead mb-4">
                     К сожалению, страница, которую вы ищете, не существует или была перемещена.
                 </p>
                 <div class="d-flex gap-3 justify-content-center flex-wrap">
-                    <a href="/" class="btn btn-primary">
+                    <a href="/" class="btn btn-solid theme-primary">
                         <svg class="sprite-icon me-2">
-                            <use xlink:href="/__spritemap#sprite-geo"></use>
+                            <use xlink:href="/assets/svg/spritemap.svg#geo"></use>
                         </svg>
                         На главную
                     </a>
-                    <a href="javascript:history.back()" class="btn btn-secondary">
+                    <a href="javascript:history.back()" class="btn btn-solid theme-secondary">
                         Назад
                     </a>
                 </div>
@@ -30,8 +30,9 @@
                 <nav aria-label="breadcrumb" class="mt-5">
                     <ol class="breadcrumb justify-content-center">
                         <li class="breadcrumb-item">
-                            <a href="/">Главная</a>
+                            <a class="breadcrumb-link" href="/">Главная</a>
                         </li>
+                        <li class="breadcrumb-divider"></li>
                         <li class="breadcrumb-item active" aria-current="page">404</li>
                     </ol>
                 </nav>

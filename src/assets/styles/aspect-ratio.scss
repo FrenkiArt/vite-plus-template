@@ -1,6 +1,4 @@
-//@use 'sass:math';
-@import "bootstrap/scss/_functions.scss"; // если нужны bootstrap helper функции
-@import "bootstrap/scss/_variables.scss"; // для $grid-breakpoints
+@use "bootstrap/scss/layout/breakpoints" as bs-breakpoints;
 
 $custom-aspect-ratios: (
   "1x1": "1 / 1",
@@ -17,8 +15,10 @@ $custom-aspect-ratios: (
 
   @each $breakpoint, $min-width in $grid-breakpoints {
     @if $min-width != 0 {
+      $prefix: bs-breakpoints.breakpoint-prefix($breakpoint, $grid-breakpoints);
+
       @media (min-width: $min-width) {
-        .ar-#{$breakpoint}-#{$name} {
+        .#{$prefix}ar-#{$name} {
           aspect-ratio: #{$ratio};
         }
       }

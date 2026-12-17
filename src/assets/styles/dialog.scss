@@ -1,0 +1,5 @@
+@import "mixins";
+
+.dialog {
+  @include smooth-br(30px);
+}

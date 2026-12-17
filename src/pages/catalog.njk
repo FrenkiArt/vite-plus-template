@@ -11,7 +11,7 @@
         
         <div class="row g-4">
             <!-- Фильтры -->
-            <div class="col-12 col-lg-3">
+            <div class="col-12 lg:col-3">
                 <div class="card">
                     <div class="card-body">
                         <h2 class="h5 mb-3">Фильтры</h2>
@@ -20,7 +20,7 @@
                             <!-- Категория -->
                             <div class="mb-4">
                                 <label class="form-label fw-bold">Категория</label>
-                                <select class="form-select">
+                                <select class="form-control">
                                     <option value="">Все категории</option>
                                     <option value="1">Категория 1</option>
                                     <option value="2">Категория 2</option>
@@ -58,18 +58,18 @@
                                 </div>
                             </div>
                             
-                            <button type="submit" class="btn btn-primary w-100">Применить</button>
+                            <button type="submit" class="btn btn-solid theme-primary w-100">Применить</button>
                         </form>
                     </div>
                 </div>
             </div>
             
             <!-- Товары -->
-            <div class="col-12 col-lg-9">
+            <div class="col-12 lg:col-9">
                 <!-- Сортировка -->
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <span>Найдено товаров: <strong>12</strong></span>
-                    <select class="form-select w-auto">
+                    <select class="form-control w-auto">
                         <option value="popular">По популярности</option>
                         <option value="price-asc">Сначала дешёвые</option>
                         <option value="price-desc">Сначала дорогие</option>
@@ -80,7 +80,7 @@
                 <!-- Сетка товаров -->
                 <div class="row g-4">
                     <!-- Товар 1 -->
-                    <div class="col-12 col-sm-6 col-xl-4">
+                    <div class="col-12 sm:col-6 xl:col-4">
                         <article class="card h-100">
                             <div class="card__wrap-media">
                                 <img loading="lazy" src="assets/svg/javascript.svg" alt="Товар 1" class="card-img-top" style="height: 200px; object-fit: cover;">
@@ -89,19 +89,19 @@
                                 <h3 class="h5 card-title">
                                     <a href="/catalog/product-1/" class="text-decoration-none">Товар 1</a>
                                 </h3>
-                                <p class="card-text text-muted flex-grow-1">
+                                <p class="card-text fg-secondary flex-grow-1">
                                     Краткое описание товара. Основные характеристики и преимущества.
                                 </p>
                                 <div class="mt-auto">
                                     <div class="h5 mb-3">1 000 ₽</div>
-                                    <a href="/catalog/product-1/" class="btn btn-primary w-100">Подробнее</a>
+                                    <a href="/catalog/product-1/" class="btn btn-solid theme-primary w-100">Подробнее</a>
                                 </div>
                             </div>
                         </article>
                     </div>
                     
                     <!-- Товар 2 -->
-                    <div class="col-12 col-sm-6 col-xl-4">
+                    <div class="col-12 sm:col-6 xl:col-4">
                         <article class="card h-100">
                             <div class="card__wrap-media">
                                 <img loading="lazy" src="assets/svg/javascript.svg" alt="Товар 2" class="card-img-top" style="height: 200px; object-fit: cover;">
@@ -110,19 +110,19 @@
                                 <h3 class="h5 card-title">
                                     <a href="/catalog/product-2/" class="text-decoration-none">Товар 2</a>
                                 </h3>
-                                <p class="card-text text-muted flex-grow-1">
+                                <p class="card-text fg-secondary flex-grow-1">
                                     Краткое описание товара. Основные характеристики и преимущества.
                                 </p>
                                 <div class="mt-auto">
                                     <div class="h5 mb-3">2 500 ₽</div>
-                                    <a href="/catalog/product-2/" class="btn btn-primary w-100">Подробнее</a>
+                                    <a href="/catalog/product-2/" class="btn btn-solid theme-primary w-100">Подробнее</a>
                                 </div>
                             </div>
                         </article>
                     </div>
                     
                     <!-- Товар 3 -->
-                    <div class="col-12 col-sm-6 col-xl-4">
+                    <div class="col-12 sm:col-6 xl:col-4">
                         <article class="card h-100">
                             <div class="card__wrap-media">
                                 <img loading="lazy" src="assets/svg/javascript.svg" alt="Товар 3" class="card-img-top" style="height: 200px; object-fit: cover;">
@@ -131,19 +131,19 @@
                                 <h3 class="h5 card-title">
                                     <a href="/catalog/product-3/" class="text-decoration-none">Товар 3</a>
                                 </h3>
-                                <p class="card-text text-muted flex-grow-1">
+                                <p class="card-text fg-secondary flex-grow-1">
                                     Краткое описание товара. Основные характеристики и преимущества.
                                 </p>
                                 <div class="mt-auto">
                                     <div class="h5 mb-3">3 700 ₽</div>
-                                    <a href="/catalog/product-3/" class="btn btn-primary w-100">Подробнее</a>
+                                    <a href="/catalog/product-3/" class="btn btn-solid theme-primary w-100">Подробнее</a>
                                 </div>
                             </div>
                         </article>
                     </div>
                     
                     <!-- Товар 4 -->
-                    <div class="col-12 col-sm-6 col-xl-4">
+                    <div class="col-12 sm:col-6 xl:col-4">
                         <article class="card h-100">
                             <div class="card__wrap-media">
                                 <img loading="lazy" src="assets/svg/javascript.svg" alt="Товар 4" class="card-img-top" style="height: 200px; object-fit: cover;">
@@ -152,19 +152,19 @@
                                 <h3 class="h5 card-title">
                                     <a href="/catalog/product-4/" class="text-decoration-none">Товар 4</a>
                                 </h3>
-                                <p class="card-text text-muted flex-grow-1">
+                                <p class="card-text fg-secondary flex-grow-1">
                                     Краткое описание товара. Основные характеристики и преимущества.
                                 </p>
                                 <div class="mt-auto">
                                     <div class="h5 mb-3">4 200 ₽</div>
-                                    <a href="/catalog/product-4/" class="btn btn-primary w-100">Подробнее</a>
+                                    <a href="/catalog/product-4/" class="btn btn-solid theme-primary w-100">Подробнее</a>
                                 </div>
                             </div>
                         </article>
                     </div>
                     
                     <!-- Товар 5 -->
-                    <div class="col-12 col-sm-6 col-xl-4">
+                    <div class="col-12 sm:col-6 xl:col-4">
                         <article class="card h-100">
                             <div class="card__wrap-media">
                                 <img loading="lazy" src="assets/svg/javascript.svg" alt="Товар 5" class="card-img-top" style="height: 200px; object-fit: cover;">
@@ -173,19 +173,19 @@
                                 <h3 class="h5 card-title">
                                     <a href="/catalog/product-5/" class="text-decoration-none">Товар 5</a>
                                 </h3>
-                                <p class="card-text text-muted flex-grow-1">
+                                <p class="card-text fg-secondary flex-grow-1">
                                     Краткое описание товара. Основные характеристики и преимущества.
                                 </p>
                                 <div class="mt-auto">
                                     <div class="h5 mb-3">5 900 ₽</div>
-                                    <a href="/catalog/product-5/" class="btn btn-primary w-100">Подробнее</a>
+                                    <a href="/catalog/product-5/" class="btn btn-solid theme-primary w-100">Подробнее</a>
                                 </div>
                             </div>
                         </article>
                     </div>
                     
                     <!-- Товар 6 -->
-                    <div class="col-12 col-sm-6 col-xl-4">
+                    <div class="col-12 sm:col-6 xl:col-4">
                         <article class="card h-100">
                             <div class="card__wrap-media">
                                 <img loading="lazy" src="assets/svg/javascript.svg" alt="Товар 6" class="card-img-top" style="height: 200px; object-fit: cover;">
@@ -194,12 +194,12 @@
                                 <h3 class="h5 card-title">
                                     <a href="/catalog/product-6/" class="text-decoration-none">Товар 6</a>
                                 </h3>
-                                <p class="card-text text-muted flex-grow-1">
+                                <p class="card-text fg-secondary flex-grow-1">
                                     Краткое описание товара. Основные характеристики и преимущества.
                                 </p>
                                 <div class="mt-auto">
                                     <div class="h5 mb-3">7 500 ₽</div>
-                                    <a href="/catalog/product-6/" class="btn btn-primary w-100">Подробнее</a>
+                                    <a href="/catalog/product-6/" class="btn btn-solid theme-primary w-100">Подробнее</a>
                                 </div>
                             </div>
                         </article>
@@ -226,8 +226,9 @@
         <!-- Хлебные крошки -->
         <nav aria-label="breadcrumb" class="mt-5">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="/">Главная</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Каталог</li>
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Главная</a></li>
+                <li class="breadcrumb-divider"></li>
+            <li class="breadcrumb-item active" aria-current="page">Каталог</li>
             </ol>
         </nav>
     </div>

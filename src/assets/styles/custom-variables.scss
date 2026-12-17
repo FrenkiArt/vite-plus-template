@@ -90,13 +90,13 @@ $icon-link-icon-transform: translate3d(0.25em, 0, 0);
 $paragraph-margin-bottom: 1.5rem;
 
 $grid-breakpoints: (
-  zero: 0,
-  xs: 400px,
+  xs: 0,
+  xss: 400px,
   sm: 576px,
   md: 768px,
   lg: 992px,
   xl: 1200px,
-  xxl: 1400px,
+  2xl: 1400px,
 );
 
 $container-max-widths: (
@@ -228,34 +228,34 @@ $table-cell-padding-x-sm: 0.25rem;
 
 $table-cell-vertical-align: top;
 
-$table-color: var(--bs-emphasis-color);
-$table-bg: var(--bs-body-bg);
+$table-color: var(--fg-body);
+$table-bg: var(--bg-body);
 $table-accent-bg: transparent;
 
 $table-th-font-weight: null;
 
 $table-striped-color: $table-color;
 $table-striped-bg-factor: 0.05;
-$table-striped-bg: rgba(var(--bs-emphasis-color-rgb), $table-striped-bg-factor);
+$table-striped-bg: color-mix(in oklch, var(--fg-body) 5%, transparent);
 
 $table-active-color: $table-color;
 $table-active-bg-factor: 0.1;
-$table-active-bg: rgba(var(--bs-emphasis-color-rgb), $table-active-bg-factor);
+$table-active-bg: color-mix(in oklch, var(--fg-body) 10%, transparent);
 
 $table-hover-color: $table-color;
 $table-hover-bg-factor: 0.075;
-$table-hover-bg: rgba(var(--bs-emphasis-color-rgb), $table-hover-bg-factor);
+$table-hover-bg: color-mix(in oklch, var(--fg-body) 7.5%, transparent);
 
 $table-border-factor: 0.2;
-$table-border-width: var(--bs-border-width);
-$table-border-color: var(--bs-border-color);
+$table-border-width: var(--border-width);
+$table-border-color: var(--border-color);
 
 $table-striped-order: odd;
 $table-striped-columns-order: even;
 
 $table-group-separator-color: currentcolor;
 
-$table-caption-color: var(--bs-secondary-color);
+$table-caption-color: var(--fg-3);
 
 $table-bg-scale: -80%;
 // scss-docs-end table-variables
@@ -277,7 +277,7 @@ $input-btn-padding-x-lg: 1rem;
 // scss-docs-end input-btn-variables
 
 // scss-docs-start btn-variables
-$btn-color: var(--bs-body-color);
+$btn-color: var(--fg-body);
 //$btn-padding-y: $input-btn-padding-y;
 $btn-padding-y: calc($input-btn-padding-y + 0.478rem);
 $btn-padding-x: $input-btn-padding-x;
@@ -302,8 +302,8 @@ $btn-active-box-shadow: inset 0 3px 5px rgba($black, 0.125);
 
 // Allows for customizing button radius independently from global border radius
 $btn-border-radius: 0.375rem;
-//$btn-border-radius-sm: var(--bs-border-radius-sm);
-//$btn-border-radius-lg: var(--bs-border-radius-lg);
+//$btn-border-radius-sm: var(--radius-4);
+//$btn-border-radius-lg: var(--radius-7);
 
 $btn-transition:
   color 0.15s cubic-bezier(0, 0, 0.5, 1),
@@ -319,7 +319,7 @@ $form-text-margin-top: 0.25rem;
 $form-text-font-size: $small-font-size;
 $form-text-font-style: null;
 $form-text-font-weight: null;
-$form-text-color: var(--bs-secondary-color);
+$form-text-color: var(--fg-3);
 // scss-docs-end form-text-variables
 
 // scss-docs-start form-label-variables
@@ -330,10 +330,10 @@ $form-label-font-weight: null;
 $form-label-color: null;
 // scss-docs-end form-label-variables
 
-$input-bg: var(--bs-body-bg);
-//$input-border-color: var(--bs-border-color);
-//$input-border-radius: var(--bs-border-radius);
-//$input-placeholder-color: var(--bs-secondary-color);
+$input-bg: var(--bg-body);
+//$input-border-color: var(--border-color);
+//$input-border-radius: var(--radius-5);
+//$input-placeholder-color: var(--fg-3);
 
 // scss-docs-start form-check-variables
 $form-check-input-width: 1em;
@@ -347,7 +347,7 @@ $form-check-transition: null;
 $form-check-input-active-filter: brightness(90%);
 
 $form-check-input-bg: $input-bg;
-$form-check-input-border: var(--bs-border-width) solid var(--bs-border-color);
+$form-check-input-border: var(--border-width) solid var(--border-color);
 $form-check-input-border-radius: 0.25em;
 $form-check-radio-border-radius: 50%;
 
@@ -404,18 +404,18 @@ $card-spacer-x: $spacer;
 $card-title-spacer-y: $spacer * 0.5;
 $card-title-color: null;
 $card-subtitle-color: null;
-$card-border-width: var(--bs-border-width);
-$card-border-color: var(--bs-border-color-translucent);
-$card-border-radius: var(--bs-border-radius);
+$card-border-width: var(--border-width);
+$card-border-color: var(--border-color-translucent);
+$card-border-radius: var(--radius-5);
 $card-box-shadow: null;
-$card-inner-border-radius: subtract($card-border-radius, $card-border-width);
+$card-inner-border-radius: calc($card-border-radius - $card-border-width);
 $card-cap-padding-y: $card-spacer-y * 0.5;
 $card-cap-padding-x: $card-spacer-x;
-$card-cap-bg: rgba(var(--bs-body-color-rgb), 0.03);
+$card-cap-bg: color-mix(in oklch, var(--fg-body) 3%, transparent);
 $card-cap-color: null;
 $card-height: null;
 $card-color: null;
-$card-bg: var(--bs-body-bg);
+$card-bg: var(--bg-body);
 $card-img-overlay-padding: $spacer;
 $card-group-margin: $grid-gutter-width * 0.5;
 // scss-docs-end card-variables
@@ -427,89 +427,15 @@ $badge-font-weight: bold;
 $badge-color: $white;
 $badge-padding-y: 0.35em;
 $badge-padding-x: 0.65em;
-$badge-border-radius: var(--bs-border-radius);
+$badge-border-radius: var(--radius-5);
 // scss-docs-end badge-variables
-
-// Modals
-
-// scss-docs-start modal-variables
-$modal-inner-padding: $spacer;
-$modal-footer-margin-between: 0.5rem;
-
-$modal-dialog-margin: 0.5rem;
-$modal-dialog-margin-y-sm-up: 1.75rem;
-
-$modal-title-line-height: $line-height-base;
-
-$modal-content-color: var(--bs-body-color);
-$modal-content-bg: var(--bs-body-bg);
-$modal-content-border-color: var(--bs-border-color-translucent);
-$modal-content-border-width: var(--bs-border-width);
-$modal-content-border-radius: var(--bs-border-radius-lg);
-//$modal-content-border-radius: 0;
-$modal-content-inner-border-radius: subtract(
-  $modal-content-border-radius,
-  $modal-content-border-width
-);
-
-$modal-backdrop-bg: rgba($primary, 0.66);
-$modal-backdrop-opacity: 1;
-
-$modal-header-border-color: var(--bs-border-color);
-// $modal-header-border-color: transparent;
-$modal-header-border-width: $modal-content-border-width;
-$modal-header-padding-y: $modal-inner-padding;
-$modal-header-padding-x: $modal-inner-padding;
-$modal-header-padding: $modal-header-padding-y $modal-header-padding-x; // Keep this for backwards compatibility
-
-$modal-footer-bg: rgba($primary, 0.1);
-
-$modal-sm: 300px;
-$modal-md: 500px;
-$modal-lg: 800px;
-$modal-xl: 1140px;
-
-$modal-fade-transform: translate(0, -50px);
-$modal-show-transform: none;
-$modal-transition: transform 0.5s cubic-bezier(0, 0, 0.5, 1);
-$modal-scale-transform: scale(1.02);
-// scss-docs-end modal-variables
 
 // scss-docs-start breadcrumb-variables
 
 $breadcrumb-item-padding-x: 0.5rem;
 $breadcrumb-margin-bottom: 1.5rem;
-$breadcrumb-divider-color: var(--bs-secondary-color);
-$breadcrumb-active-color: var(--bs-secondary-color);
+$breadcrumb-divider-color: var(--fg-3);
+$breadcrumb-active-color: var(--fg-3);
 $breadcrumb-divider: quote("/");
 // scss-docs-end breadcrumb-variables
 
-// Close
-// scss-docs-start close-variables
-$btn-close-width: 1em;
-$btn-close-height: $btn-close-width;
-$btn-close-padding-x: 0.25em;
-$btn-close-padding-y: $btn-close-padding-x;
-$btn-close-color: $black;
-$btn-close-bg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#{$btn-close-color}'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/></svg>");
-$btn-close-opacity: 0.5;
-$btn-close-hover-opacity: 0.75;
-$btn-close-focus-opacity: 1;
-$btn-close-disabled-opacity: 0.25;
-// scss-docs-end close-variables
-
-// Offcanvas
-// scss-docs-start offcanvas-variables
-$offcanvas-padding-y: $modal-inner-padding;
-$offcanvas-padding-x: $modal-inner-padding;
-$offcanvas-horizontal-width: 30ch;
-$offcanvas-vertical-height: 30vh;
-$offcanvas-transition-duration: 0.25s;
-$offcanvas-border-color: $modal-content-border-color;
-$offcanvas-border-width: $modal-content-border-width;
-$offcanvas-title-line-height: $modal-title-line-height;
-$offcanvas-bg-color: var(--bs-body-bg);
-$offcanvas-color: var(--bs-body-color);
-$offcanvas-backdrop-bg: $modal-backdrop-bg;
-$offcanvas-backdrop-opacity: $modal-backdrop-opacity;
-// scss-docs-end offcanvas-variables

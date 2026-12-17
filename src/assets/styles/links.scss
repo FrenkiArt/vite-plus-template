@@ -33,17 +33,17 @@ a {
 
 [class^="link-"],
 [class*=" link-"] {
-  --bs-link-underline-opacity: 0.33;
+  text-decoration-color: color-mix(in oklch, var(--primary-base) 33%, transparent);
 
   &:hover,
   &:focus-visible {
-    --bs-link-underline-opacity: 1;
+    text-decoration-color: var(--primary-base);
   }
 }
 
 .link-bottom-nav {
   align-items: center;
-  color: var(--bs-secondary-color);
+  color: var(--fg-3);
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -58,7 +58,7 @@ a {
   &:hover,
   &:focus-visible,
   &.active {
-    color: var(--bs-primary);
+    color: var(--primary-base);
   }
 
   &.active {
