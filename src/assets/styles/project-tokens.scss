@@ -1,0 +1,11 @@
+:root {
+  // Layout: updated by sticky-smart.js and used for anchor offsets.
+  --header-height: 0px;
+
+  // Fixed length keeps parent gap and child margin compensation identical.
+  --prose-flow: 1rem;
+
+  // Swiper defaults.
+  --swiper-theme-color: var(--primary-base);
+  --swiper-pagination-bullet-horizontal-gap: 10px;
+}

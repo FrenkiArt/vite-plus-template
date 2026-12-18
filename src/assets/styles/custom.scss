@@ -1,0 +1,300 @@
+// Lean Bootstrap entry with project overrides configured per module.
+
+@use "./accent" as accent;
+@use "./fluid" as fluid;
+@use "./utilities" as project-utilities;
+
+$spacer: 1rem;
+$accent-color: #f95706;
+$accent-contrast: accent.contrast($accent-color);
+
+@forward "bootstrap/scss/banner";
+
+@forward "bootstrap/scss/config" with (
+  $enable-smooth-scroll: false,
+  $enable-deprecation-messages: false,
+  $border-width: 0.5px,
+  $breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 768px,
+    lg: 1024px,
+    xl: 1280px,
+    2xl: 1536px,
+  ),
+  $container-max-widths: (
+    sm: 100%,
+    md: 960px,
+    lg: 960px,
+    xl: 1200px,
+    2xl: 1440px,
+  ),
+  $spacer: $spacer,
+  $spacers: (
+    0: 0,
+    1: $spacer * 0.25,
+    2: $spacer * 0.375,
+    3: $spacer * 0.5,
+    4: $spacer * 0.75,
+    5: $spacer * 1,
+    6: fluid.size($spacer * 1.25),
+    7: fluid.size($spacer * 1.5),
+    8: fluid.size($spacer * 1.75),
+    9: fluid.size($spacer * 2),
+    10: fluid.size($spacer * 2.25),
+    11: fluid.size($spacer * 2.5),
+    12: fluid.size($spacer * 3),
+  ),
+  $font-sizes: (
+    "xs": (
+      "font-size": 0.75rem,
+      "line-height": 1.25,
+    ),
+    "sm": (
+      "font-size": 0.875rem,
+      "line-height": 1.5,
+    ),
+    "md": (
+      "font-size": 1rem,
+      "line-height": 1.5,
+    ),
+    "lg": (
+      "font-size": clamp(1.125rem, 1rem + 0.625vw, 1.25rem),
+      "line-height": 1.5,
+    ),
+    "xl": (
+      "font-size": clamp(1.5rem, 1.1rem + 0.75vw, 1.75rem),
+      "line-height": calc(2.5 / 1.75),
+    ),
+    "2xl": (
+      "font-size": clamp(1.75rem, 1.3rem + 1vw, 2rem),
+      "line-height": calc(3 / 2.25),
+    ),
+    "3xl": (
+      "font-size": clamp(2rem, 1.5rem + 1.875vw, 2.5rem),
+      "line-height": 1.2,
+    ),
+    "4xl": (
+      "font-size": clamp(2.25rem, 1.75rem + 2.5vw, 3rem),
+      "line-height": 1.1,
+    ),
+    "5xl": (
+      "font-size": clamp(3rem, 2rem + 5vw, 4rem),
+      "line-height": 1.1,
+    ),
+    "6xl": (
+      "font-size": clamp(3.75rem, 2.5rem + 6.25vw, 5rem),
+      "line-height": 1,
+    ),
+  ),
+  $utilities: project-utilities.$overrides,
+);
+
+@forward "bootstrap/scss/colors" with (
+  $colors: (
+    "primary": $accent-color,
+    "blue": null,
+    "indigo": null,
+    "violet": null,
+    "purple": null,
+    "pink": null,
+    "orange": null,
+    "amber": null,
+    "yellow": null,
+    "lime": null,
+    "teal": null,
+    "cyan": null,
+    "brown": null,
+    "pewter": null,
+  ),
+);
+
+@forward "bootstrap/scss/theme" with (
+  $theme-colors: (
+    "primary": (
+      "base": var(--primary-500),
+      "fg": light-dark(var(--primary-700), var(--primary-300)),
+      "fg-emphasis": light-dark(var(--primary-900), var(--primary-200)),
+      "bg": var(--primary-500),
+      "bg-subtle": light-dark(var(--primary-100), var(--primary-900)),
+      "bg-muted": light-dark(var(--primary-200), var(--primary-800)),
+      "border": light-dark(var(--primary-300), var(--primary-600)),
+      "focus-ring": light-dark(
+        color-mix(in oklch, var(--primary-500) 50%, var(--bg-body)),
+        color-mix(in oklch, var(--primary-500) 75%, var(--bg-body))
+      ),
+      "contrast": $accent-contrast,
+    ),
+    "accent": null,
+    "warning": null,
+    "info": null,
+    "inverse": null,
+  ),
+  $theme-bgs: (
+    "body": light-dark(
+      color-mix(in oklch, var(--white) 98%, var(--primary-base)),
+      color-mix(in oklch, var(--gray-975) 96%, var(--primary-base))
+    ),
+  ),
+  $util-opacity: (
+    0: 0,
+    33: 0.33,
+    66: 0.66,
+    10: null,
+    20: null,
+    30: null,
+    40: null,
+    50: null,
+    60: null,
+    70: null,
+    80: null,
+    90: null,
+    100: null,
+  ),
+);
+
+@forward "bootstrap/scss/root" with (
+  $root-tokens: (
+    --body-font-family: #{'"Inter", sans-serif'},
+    --heading-color: var(--primary-fg),
+    --link-color: light-dark(var(--primary-base), var(--primary-fg)),
+    --link-hover-color: var(--link-color),
+    // Alternative hover: darken in light mode, lighten in dark mode.
+    // --link-hover-color: light-dark(
+    //   color-mix(in oklch, var(--link-color) 85%, var(--black)),
+    //   color-mix(in oklch, var(--link-color) 85%, var(--white))
+    // ),
+    --link-decoration: underline,
+    --link-underline-offset: 0.25em,
+    --border-color-translucent: rgb(173 181 189 / 66%),
+    --focus-ring-width: 0.25rem,
+    --focus-ring-color: color-mix(in oklch, var(--primary-base) 25%, transparent),
+    --transition-timing-control: cubic-bezier(0, 0, 0.5, 1),
+    --transition-timing-overlay: cubic-bezier(0.22, 1, 0.36, 1),
+    --control-transition-duration: 0.15s,
+    --control-transition-timing: var(--transition-timing-control),
+    --btn-input-padding-y: 0.69rem,
+    --btn-input-padding-x: 1.125rem,
+    --btn-input-font-weight: 500,
+    --btn-input-border-radius: 0.375rem,
+  ),
+);
+
+// Content: disable individual modules as needed.
+@forward "bootstrap/scss/content/reboot" with (
+  $type-tokens: (
+    --heading-font-family: var(--body-font-family),
+    --heading-margin-bottom: var(--spacer-2),
+    --paragraph-margin-bottom: var(--spacer),
+  ),
+);
+@forward "bootstrap/scss/content/lists";
+//@forward "bootstrap/scss/content/blockquote";
+//@forward "bootstrap/scss/content/tables";
+@forward "bootstrap/scss/content/images";
+@forward "bootstrap/scss/content/prose" with (
+  $prose-tokens: (
+    --content-gap: var(--prose-flow, var(--spacer)),
+    --heading-color: var(--primary-fg),
+  ),
+);
+
+@forward "bootstrap/scss/layout";
+
+// Forms: disable individual modules as needed.
+@forward "bootstrap/scss/forms/labels";
+@forward "bootstrap/scss/forms/form-text";
+@forward "bootstrap/scss/forms/form-control" with (
+  $form-control-tokens: (
+    --control-transition-timing: var(--transition-timing-control),
+  ),
+);
+@forward "bootstrap/scss/forms/check";
+@forward "bootstrap/scss/forms/radio";
+//@forward "bootstrap/scss/forms/switch";
+//@forward "bootstrap/scss/forms/form-range";
+//@forward "bootstrap/scss/forms/floating-labels";
+//@forward "bootstrap/scss/forms/input-group";
+//@forward "bootstrap/scss/forms/strength";
+//@forward "bootstrap/scss/forms/otp-input";
+@forward "bootstrap/scss/forms/form-adorn";
+//@forward "bootstrap/scss/forms/combobox-control";
+//@forward "bootstrap/scss/forms/combobox";
+//@forward "bootstrap/scss/forms/datepicker";
+@forward "bootstrap/scss/forms/form-field";
+@forward "bootstrap/scss/forms/validation";
+
+@forward "bootstrap/scss/buttons" with (
+  $button-tokens: (
+    --btn-font-weight: 500,
+    --btn-border-radius: 0.375rem,
+    --btn-transition-timing: var(--transition-timing-control),
+  ),
+);
+
+// Components
+@forward "bootstrap/scss/accordion" with (
+  $accordion-tokens: (
+    --accordion-transition-timing: var(--transition-timing-control),
+    --accordion-panel-transition-duration: 0.3s,
+    --accordion-panel-transition-timing: var(--transition-timing-overlay),
+  ),
+);
+//@forward "bootstrap/scss/alert";
+//@forward "bootstrap/scss/avatar";
+//@forward "bootstrap/scss/badge";
+@forward "bootstrap/scss/breadcrumb";
+//@forward "bootstrap/scss/chip";
+@forward "bootstrap/scss/card";
+//@forward "bootstrap/scss/carousel";
+@forward "bootstrap/scss/dialog" with (
+  $dialog-tokens: (
+    --dialog-backdrop-bg: color-mix(in oklch, var(--primary-base) 66%, transparent),
+    --dialog-transition-duration: 0.3s,
+    --dialog-transition-timing: var(--transition-timing-overlay),
+  ),
+);
+//@forward "bootstrap/scss/menu";
+@forward "bootstrap/scss/list-group";
+@forward "bootstrap/scss/nav" with (
+  $nav-tokens: (
+    --nav-link-transition-timing: var(--transition-timing-control),
+  ),
+);
+@forward "bootstrap/scss/nav-overflow";
+@forward "bootstrap/scss/navbar";
+@forward "bootstrap/scss/drawer" with (
+  $drawer-tokens: (
+    --drawer-transition-duration: 0.3s,
+    --drawer-transition-timing: var(--transition-timing-overlay),
+  ),
+);
+//@forward "bootstrap/scss/pagination";
+//@forward "bootstrap/scss/placeholder";
+//@forward "bootstrap/scss/popover";
+//@forward "bootstrap/scss/progress";
+//@forward "bootstrap/scss/spinner";
+//@forward "bootstrap/scss/stepper";
+//@forward "bootstrap/scss/toasts";
+//@forward "bootstrap/scss/tooltip";
+@forward "bootstrap/scss/transitions" with (
+  $collapse-tokens: (
+    --transition-collapse-duration: 0.35s,
+    --transition-collapse-timing: var(--transition-timing-overlay),
+  ),
+);
+
+// Helpers: disable individual modules as needed.
+@forward "bootstrap/scss/helpers/focus-ring";
+//@forward "bootstrap/scss/helpers/hover-lift";
+@forward "bootstrap/scss/helpers/icon-link";
+@forward "bootstrap/scss/helpers/position";
+@forward "bootstrap/scss/helpers/stacks";
+@forward "bootstrap/scss/helpers/theme-colors";
+@forward "bootstrap/scss/helpers/visually-hidden";
+@forward "bootstrap/scss/helpers/stretched-link";
+@forward "bootstrap/scss/helpers/text-truncation";
+@forward "bootstrap/scss/helpers/vr";
+
+// Utilities
+@forward "./utilities-api";

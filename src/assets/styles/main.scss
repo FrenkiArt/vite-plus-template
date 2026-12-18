@@ -1,23 +1,49 @@
-@import "style";
-@import "header";
-@import "sections";
-@import "footer";
-@import "typograf";
-@import "links";
-@import "breadcrumb";
-@import "buttons";
-@import "nav";
-@import "details";
+// Bootstrap 6 audit: re-enable project styles one at a time.
+
+// @import "style";
+// @import "typograf";
+// @import "links";
+//@import "breadcrumb";
+// @import "buttons";
+// @import "nav";
+//@import "details";
 //@import 'qwiz';
-@import "card";
-@import "stuff";
-@import "aspect-ratio";
-@import "prose";
-@import "added-styles";
-@import "animation";
-//@import "hover-scale";
-@import "dialog";
-@import "sticky-smart";
-@import "invisible-scrollbar";
-@import "bottom-nav";
+//@import "card";
+// @import "stuff";
+//@import "aspect-ratio";
+// @import "added-styles";
+//@import "dialog";
+
 //@import 'shortened';
+
+@use "project-tokens";
+@use "base";
+@use "links";
+@use "typograf";
+@use "prose";
+@use "sections";
+@use "header";
+@use "footer";
+
+@use "animation";
+@use "hover-scale";
+@use "sticky-smart";
+@use "invisible-scrollbar";
+@use "bottom-nav";
+@use "stuff";
+
+/*
+ ┌──────────┬─────────────────┬───────────────┐
+ │ Viewport │      2rem + 5vw │ После clamp() │
+ ├──────────┼─────────────────┼───────────────┤
+ │    320px │  32 + 16 = 48px │          48px │
+ ├──────────┼─────────────────┼───────────────┤
+ │    400px │  32 + 20 = 52px │          52px │
+ ├──────────┼─────────────────┼───────────────┤
+ │    500px │  32 + 25 = 57px │          57px │
+ ├──────────┼─────────────────┼───────────────┤
+ │    640px │  32 + 32 = 64px │          64px │
+ ├──────────┼─────────────────┼───────────────┤
+ │   1440px │ 32 + 72 = 104px │          64px │
+ └──────────┴─────────────────┴───────────────┘
+  */

@@ -1,6 +1,12 @@
-@import "rfs/scss";
+@use "rfs/scss" as *;
 
 @mixin block-pad-y($heading-size, $top: 1.25, $bottom: 1.5) {
   @include rfs($heading-size * $top, padding-top);
   @include rfs($heading-size * $bottom, padding-bottom);
+}
+
+@mixin block-pad-y-css($heading-size, $top: 1.25, $bottom: 1.5) {
+  padding-block:
+    calc(#{$heading-size} * #{$top})
+    calc(#{$heading-size} * #{$bottom});
 }

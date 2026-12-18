@@ -1,0 +1,67 @@
+// Global document defaults.
+
+html {
+  accent-color: var(--primary-base);
+  interpolate-size: allow-keywords;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklch, var(--primary-base) 75%, transparent)
+    color-mix(in oklch, var(--gray-300) 15%, transparent);
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: color-mix(in oklch, var(--gray-300) 15%, transparent);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: color-mix(in oklch, var(--primary-base) 75%, transparent);
+  border-radius: 3px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  font-optical-sizing: auto;
+}
+
+svg {
+  transition:
+    fill 0.2s cubic-bezier(0, 0, 0.5, 1),
+    stroke 0.2s cubic-bezier(0, 0, 0.5, 1);
+}
+
+[id] {
+  scroll-margin-block-start: var(--header-height, 0px);
+}
+
+[type="search"],
+[type="number"] {
+  -webkit-appearance: textfield;
+  appearance: textfield;
+
+  &::-webkit-search-decoration,
+  &::-webkit-search-cancel-button,
+  &::-webkit-search-results-button,
+  &::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+  }
+}
+
+::selection {
+  color: var(--primary-contrast);
+  background: color-mix(in oklch, var(--primary-base) 90%, transparent);
+}
+
+// Global page shell: allows the footer to stick to the bottom.
+.page {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  min-height: 100dvh;
+}

@@ -1,6 +1,5 @@
 @use "sass:color";
-
-@import "mixins/index";
+@use "mixins" as mix;
 
 /*
 button {
@@ -39,9 +38,10 @@ button {
   }
 }
  */
+$btn-border-radius: 0.375rem;
 
 .btn {
-  @include smooth-br($btn-border-radius, 20px);
+  @include mix.smooth-br($btn-border-radius, 20px);
 }
 
 .btn-icon {

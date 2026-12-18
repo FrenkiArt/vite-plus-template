@@ -1,0 +1,57 @@
+// Local utilities generator based on Bootstrap 6 utilities/api.
+// Edit generation behavior here; utility group overrides live in utilities.scss.
+
+@use "sass:map";
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/mixins/utilities" as *;
+@use "bootstrap/scss/utilities" as *;
+
+// Register utility custom properties as non-inheriting so composed values do not
+// leak into descendants. Emitted outside the cascade layer because @property is global.
+@include generate-utility-at-properties($utilities);
+
+@layer utilities {
+  @include generate-utilities-loop($utilities, $breakpoints);
+
+  @if map.has-key($utilities, "animation") and $enable-reduced-motion {
+    @media (prefers-reduced-motion: reduce) {
+      .animation-shake,
+      .animation-pop {
+        animation: none;
+      }
+    }
+  }
+}
+
+@if map.has-key($utilities, "animation") {
+  @keyframes animation-shake {
+    10%,
+    20%,
+    50%,
+    70%,
+    90% {
+      transform: translate3d(-1px, 0, 0);
+    }
+
+    30%,
+    40%,
+    60%,
+    80% {
+      transform: translate3d(2px, 0, 0);
+    }
+
+    100% {
+      transform: translate3d(4px, 0, 0);
+    }
+  }
+
+  @keyframes animation-pop {
+    from {
+      transform: scale(0);
+    }
+
+    to {
+      transform: scale(1);
+    }
+  }
+}

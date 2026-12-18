@@ -1,43 +1,15 @@
-@use "sass:color";
-
-a:not([class^="link-"]):not([class*=" link-"]) {
-  //text-decoration-color: color-mix(in srgb, currentColor 33%, transparent);
-  //--bs-link-color-rgb
-  //--bs-link-hover-color-rgb
-  //text-decoration-color: rgba(#f96b23, 0.33);
-
-  &:hover,
-  &:focus-visible {
-    //text-decoration-color: color-mix(in srgb, currentColor 100%, transparent);
-    //color: #f96b23;
-    //text-decoration-color: rgba(#f96b23, 1);
-  }
-}
-
 a {
-  text-underline-offset: 0.25em;
-  text-decoration-color: rgba(#f96b23, 0.33);
+  text-decoration-color: color-mix(in oklch, currentColor 33%, transparent);
   transition:
-    background-color 0.15s cubic-bezier(0, 0, 0.5, 1),
-    border-color 0.15s cubic-bezier(0, 0, 0.5, 1),
-    color 0.15s cubic-bezier(0, 0, 0.5, 1),
-    text-decoration-color 0.15s cubic-bezier(0, 0, 0.5, 1),
-    text-underline-offset 0.15s cubic-bezier(0, 0, 0.5, 1);
+    background-color 0.15s var(--transition-timing-control),
+    border-color 0.15s var(--transition-timing-control),
+    color 0.15s var(--transition-timing-control),
+    text-decoration-color 0.15s var(--transition-timing-control),
+    text-underline-offset 0.15s var(--transition-timing-control);
 
   &:hover,
   &:focus-visible {
-    color: #f96b23;
-    text-decoration-color: rgba(#f96b23, 1);
-  }
-}
-
-[class^="link-"],
-[class*=" link-"] {
-  text-decoration-color: color-mix(in oklch, var(--primary-base) 33%, transparent);
-
-  &:hover,
-  &:focus-visible {
-    text-decoration-color: var(--primary-base);
+    text-decoration-color: currentColor;
   }
 }
 
@@ -53,7 +25,6 @@ a {
   line-height: 1;
   padding: 0.5rem 0;
   text-decoration: none;
-
 
   &:hover,
   &:focus-visible,

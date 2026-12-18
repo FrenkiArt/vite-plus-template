@@ -1,0 +1,10 @@
+@use "sass:math";
+
+// Linear fluid size. Defaults: 80% at 20rem, 100% at 80rem.
+@function size($max, $min-ratio: 0.8, $min-vw: 20rem, $max-vw: 80rem) {
+  $min: $max * $min-ratio;
+  $slope: math.div($max - $min, $max-vw - $min-vw);
+  $intercept: $min - $slope * $min-vw;
+
+  @return clamp($min, calc(#{$intercept} + #{$slope * 100}vw), $max);
+}

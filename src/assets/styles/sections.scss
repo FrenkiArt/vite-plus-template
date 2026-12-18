@@ -1,7 +1,7 @@
-@import "mixins/index";
+@use "mixins" as mix;
 
 .uni-sec {
-  @include block-pad-y($h2-font-size);
+  @include mix.block-pad-y-css(var(--font-size-2xl));
 
   /* &:nth-of-type(odd) {
     background-color: #ffffff;
@@ -9,5 +9,5 @@
 }
 
 .hero-sec {
-  @include block-pad-y($h1-font-size);
+  @include mix.block-pad-y-css(var(--font-size-3xl));
 }

@@ -1,0 +1,26 @@
+@use "sass:color";
+@use "sass:math";
+
+@function -linear-channel($channel) {
+  @return if(
+    $channel <= 0.04045,
+    math.div($channel, 12.92),
+    math.pow(math.div($channel + 0.055, 1.055), 2.4)
+  );
+}
+
+@function -luminance($color) {
+  $rgb: color.to-space($color, srgb);
+  $scale: if(color.is-legacy($rgb), 1, 255);
+  $red: math.div(color.channel($rgb, "red") * $scale, 255);
+  $green: math.div(color.channel($rgb, "green") * $scale, 255);
+  $blue: math.div(color.channel($rgb, "blue") * $scale, 255);
+
+  @return -linear-channel($red) * 0.2126 +
+    -linear-channel($green) * 0.7152 +
+    -linear-channel($blue) * 0.0722;
+}
+
+@function contrast($color) {
+  @return if(-luminance($color) > 0.179, var(--black), var(--white));
+}

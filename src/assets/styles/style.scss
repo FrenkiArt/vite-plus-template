@@ -1,80 +1,8 @@
 @import "custom-variables";
 @import "rfs/scss";
 
-:root {
-  --swiper-theme-color: var(--color-primary);
-  --swiper-pagination-bullet-horizontal-gap: 10px;
-  --header-height: 0px;
-  accent-color: $primary;
-  interpolate-size: allow-keywords;
-  font-size: 12px;
 
-  @media (min-width: 400px) {
-    font-size: 13px;
-  }
-  @media (min-width: 576px) {
-    font-size: 14px;
-  }
-  @media (min-width: 768px) {
-    font-size: 15px;
-  }
-  @media (min-width: 992px) {
-    font-size: 16px;
-  }
-}
-
-* {
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-  scrollbar-width: thin;
   scrollbar-color: color-mix(in oklch, var(--primary-base) 75%, transparent) color-mix(in oklch, var(--gray-300) 15%, transparent);
-}
-
-*::-webkit-scrollbar {
-  width: 6px;
-}
-
-*::-webkit-scrollbar-track {
-  background: color-mix(in oklch, var(--gray-300) 15%, transparent);
-}
-
-*::-webkit-scrollbar-thumb {
-  background-color: color-mix(in oklch, var(--primary-base) 75%, transparent);
-  border-radius: 3px;
-}
-
-body {
-  min-width: 320px;
-  min-height: 100dvh;
-  //padding-top: var(--header-height, 0);
-
-  font-optical-sizing: auto;
-  font-variation-settings: "wdth" 100;
-  text-wrap: balance;
-
-  [id] {
-    scroll-margin-block-start: var(--header-height, 0);
-  }
-}
-
-@media (min-width: 400px) {
-}
-@media (min-width: 576px) {
-}
-@media (min-width: 768px) {
-}
-@media (min-width: 992px) {
-}
-@media (min-width: 1200px) {
-}
-
-.page {
-  display: flex;
-  flex-direction: column;
-  max-width: 100%;
-  min-height: 100dvh;
-  // overflow: hidden;
-}
-
 .sec-head {
   @include rfs(40px, margin-bottom);
 }
@@ -87,24 +15,7 @@ body {
   @include rfs(22px, font-size);
 }
 
-svg {
-  transition:
-    fill 0.2s cubic-bezier(0, 0, 0.5, 1),
-    stroke 0.2s cubic-bezier(0, 0, 0.5, 1);
-}
 
-[type="search"],
-[type="number"] {
-  -webkit-appearance: textfield;
-  appearance: textfield;
-
-  &::-webkit-search-decoration,
-  &::-webkit-search-cancel-button,
-  &::-webkit-search-results-button,
-  &::-webkit-search-results-decoration {
-    -webkit-appearance: none;
-  }
-}
 
 // animation: delay-overflow 0.3s linear 0.3s 1 forwards;
 @keyframes delay-overflow {
@@ -142,15 +53,6 @@ svg {
 
 //color.adjust(#65b3e3, $lightness: -5%);
 
-::selection {
-  background-color: rgba($primary, 0.9);
-  color: $white;
-}
-
-::-moz-selection {
-  background-color: rgba($primary, 0.9);
-  color: $white;
-}
 
 .custom-rfs {
   @include rfs(3rem, font-size);
