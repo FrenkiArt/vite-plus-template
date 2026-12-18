@@ -164,7 +164,7 @@ input[type="range"]::-ms-track {
   padding-bottom: 10px;
   width: 100%;
 
-  @media (min-width: 992px) {
+  @media (width >= 992px) {
     padding-bottom: 0;
   }
 
@@ -208,7 +208,7 @@ input[type="range"]::-ms-track {
     font-size: 14px;
     font-weight: semibold;
 
-    @media (min-width: 992px) {
+    @media (width >= 992px) {
       font-size: 18px;
     }
   }
@@ -222,7 +222,7 @@ input[type="range"]::-ms-track {
     padding: 8px 10px;
     text-align: center;
 
-    @media (min-width: 992px) {
+    @media (width >= 992px) {
       padding: 16px 22px;
     }
   }
@@ -241,12 +241,12 @@ input[type="range"]::-ms-track {
 .drawer-start {
   max-width: 89%;
 
-  @media (min-width: 992px) {
+  @media (width >= 992px) {
     max-width: 100%;
   }
 }
 
-@media (min-width: 992px) {
+@media (width >= 992px) {
   .navbar .drawer,
   .navbar .drawer-body,
   .navbar .wrap-slider-nav {

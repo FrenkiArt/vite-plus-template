@@ -1,9 +1,16 @@
 // Bootstrap utility overrides. Uncomment a `"group": null` row to remove that group.
 
+$aspect-ratios: () !default;
+
 $overrides: (
   // "align": null,
   // "aspect-ratio-attr": null,
-  // "aspect-ratio": null,
+  "aspect-ratio": (
+    responsive: true,
+    property: --ratio,
+    class: ratio,
+    values: $aspect-ratios,
+  ),
   // "float": null,
   // "object-fit": null,
   "opacity": (
@@ -39,7 +46,20 @@ $overrides: (
   // "border-color-subtle": null,
   // "border-width": null,
   // "border-opacity": null,
-  // "width": null,
+  "width": (
+    property: width,
+    class: w,
+    values: (
+      25: 25%,
+      50: 50%,
+      75: 75%,
+      100: 100%,
+      auto: auto,
+      min: min-content,
+      max: max-content,
+      fit: fit-content,
+    ),
+  ),
   // "max-width": null,
   // "min-width": null,
   // "viewport-width": null,
@@ -133,12 +153,28 @@ $overrides: (
   // "color-scheme": null,
   // "user-select": null,
   // "pointer-events": null,
-  // "border-radius": null,
-  // "rounded-size": null,
-  // "rounded-top": null,
-  // "rounded-end": null,
-  // "rounded-bottom": null,
-  // "rounded-start": null,
+  "border-radius": (
+    property: (
+      "--rounded-size": null,
+      "border-radius": var(--rounded-size),
+    ),
+    class: rounded,
+    values: (
+      0: 0,
+      3: var(--radius-3),
+      4: var(--radius-4),
+      5: var(--radius-5),
+      7: var(--radius-7),
+      null: var(--radius-5),
+      circle: 50%,
+      pill: var(--radius-pill),
+    ),
+  ),
+  "rounded-size": null,
+  "rounded-top": null,
+  "rounded-end": null,
+  "rounded-bottom": null,
+  "rounded-start": null,
   // "visibility": null,
   // "z-index": null,
   // "transition": null,

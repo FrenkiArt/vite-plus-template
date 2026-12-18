@@ -35,32 +35,32 @@
     transform: translate(0, -40%);
     width: 51px;
 
-    @media (min-width: 576px) {
+    @media (width >= 576px) {
       --swiper-navigation-sides-offset: -30px;
       display: flex;
     }
-    @media (min-width: 680px) {
+    @media (width >= 680px) {
       --swiper-navigation-sides-offset: -74px;
     }
-    @media (min-width: 768px) {
+    @media (width >= 768px) {
       --swiper-navigation-sides-offset: -30px;
     }
-    @media (min-width: 860px) {
+    @media (width >= 860px) {
       --swiper-navigation-sides-offset: -74px;
     }
-    @media (min-width: 992px) {
+    @media (width >= 992px) {
       --swiper-navigation-sides-offset: -26px;
     }
-    @media (min-width: 1110px) {
+    @media (width >= 1110px) {
       --swiper-navigation-sides-offset: -74px;
     }
-    @media (min-width: 1200px) {
+    @media (width >= 1200px) {
       --swiper-navigation-sides-offset: -26px;
     }
-    @media (min-width: 1240px) {
+    @media (width >= 1240px) {
       --swiper-navigation-sides-offset: -40px;
     }
-    @media (min-width: 1340px) {
+    @media (width >= 1340px) {
       --swiper-navigation-sides-offset: -74px;
     }
 
