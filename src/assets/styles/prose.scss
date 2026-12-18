@@ -9,6 +9,13 @@
     margin-block: 0;
   }
 
+  // Restore the original optical rhythm: ordinary adjacent elements use
+  // --prose-flow relative to the following element, while gap supplies a
+  // fixed technical base that the margin compensates.
+  > :where(*) + :where(*):not(.not-prose) {
+    margin-block-start: calc(var(--prose-flow, 1lh) - var(--content-gap));
+  }
+
   // Keep article headings on the global font-size scale.
   :where(h1):not(:where(.not-prose, .not-prose *)) {
     font-size: var(--font-size-3xl);

@@ -46,10 +46,11 @@
 ## Prose (`Bootstrap content/prose` + `prose.scss`)
 
 - Bootstrap отвечает за базовый article-контент, `prose.scss` — за проектный ритм и attachments.
-- Общий ритм: flex `gap: var(--content-gap)`; `--content-gap: var(--prose-flow, var(--spacer))`, по умолчанию `1rem`.
+- Технический flex gap: `--content-gap: var(--spacer)` (`1rem`); оптический ритм: `--prose-flow: 1lh` относительно следующего элемента.
 - Базовые margins прямых детей сброшены с специфичностью, соответствующей Bootstrap `:not([class])`.
-- `.attach-next` / `.attach-prev` и особые соседние пары используют `margin-block-start: calc(желаемый отступ - var(--content-gap))`; итог равен `gap + margin`.
-- Для корректной компенсации `--prose-flow` должен быть фиксированной длиной вроде `1rem`, а не элементно-зависимым `lh`.
+- Обычные соседние элементы получают `margin-block-start: calc(var(--prose-flow) - var(--content-gap))`; итог равен `gap + margin = var(--prose-flow)`.
+- `.attach-next` / `.attach-prev` и особые соседние пары переопределяют margin через `calc(желаемый отступ - var(--content-gap))`.
+- `text-box: trim-both ex alphabetic` подключён как progressive enhancement в `typograf.scss`; старый `@supports not` fallback не используется.
 - Размеры заголовков внутри `.prose` привязаны к общей `$font-sizes`.
 - Русские маркеры и `.tight` описаны в разделе «Списки».
 

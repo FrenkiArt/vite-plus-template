@@ -142,8 +142,9 @@ vertical-align: middle;
 - `typograf.scss` задаёт weight, line-height и letter-spacing заголовков. Обычные `ul` и `ul.tight` получают русские длинные тире.
 - Между пунктами обычных списков используется `1lh`, у `.tight` — `0.66lh`. В `.prose` `initTightLists()` также автоматически помечает однострочные списки классом `.tight`.
 - Bootstrap `.prose` отвечает за базовую статью, а `prose.scss` — за `.attach-next`, `.attach-prev` и особые соседние отступы.
-- Общий отступ в `.prose` задаётся через `gap` (по умолчанию `1rem`). Особые отступы компенсируют его формулой `calc(желаемый отступ - var(--content-gap))`.
-- Для `--prose-flow` следует использовать фиксированную длину, например `1rem`: относительный `lh` вычисляется отдельно на родителе и детях и не подходит для компенсации.
+- Bootstrap `gap` задаётся техническим `--content-gap: var(--spacer)` (`1rem`), а оптический ритм — `--prose-flow: 1lh` относительно следующего элемента. Обычные соседние элементы компенсируют gap через `calc(var(--prose-flow) - var(--content-gap))`.
+- Особые пары и `.attach-next` / `.attach-prev` используют формулу `calc(желаемый отступ - var(--content-gap))`.
+- `text-box: trim-both ex alphabetic` в `typograf.scss` работает как progressive enhancement; без поддержки остаются обычные line box.
 
 ---
 

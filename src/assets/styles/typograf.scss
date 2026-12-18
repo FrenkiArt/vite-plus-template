@@ -46,6 +46,44 @@ h6,
   line-height: 1.2;
 }
 
+// Progressive enhancement: trim font ascender/descender space for precise
+// vertical alignment. Browsers without text-box keep normal line boxes.
+@supports (text-box: trim-both) {
+  h1,
+  .h1,
+  h2,
+  .h2,
+  h3,
+  .h3,
+  h4,
+  .h4,
+  h5,
+  .h5,
+  h6,
+  .h6,
+  p,
+  .lead,
+  blockquote,
+  .blockquote,
+  figcaption,
+  .figure-caption,
+  li,
+  dt,
+  dd,
+  th,
+  td,
+  pre,
+  code,
+  address,
+  small,
+  label,
+  legend,
+  button,
+  .btn {
+    text-box: trim-both ex alphabetic;
+  }
+}
+
 // Russian editorial dashes for plain and explicitly tight lists.
 ul:not([class]),
 ul.tight {

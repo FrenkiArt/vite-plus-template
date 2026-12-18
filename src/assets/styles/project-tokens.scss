@@ -2,8 +2,8 @@
   // Layout: updated by sticky-smart.js and used for anchor offsets.
   --header-height: 0px;
 
-  // Fixed length keeps parent gap and child margin compensation identical.
-  --prose-flow: 1rem;
+  // Desired optical spacing between ordinary prose elements.
+  --prose-flow: 1lh;
 
   // Swiper defaults.
   --swiper-theme-color: var(--primary-base);

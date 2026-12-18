@@ -194,7 +194,7 @@ $accent-contrast: accent.contrast($accent-color);
 @forward "bootstrap/scss/content/images";
 @forward "bootstrap/scss/content/prose" with (
   $prose-tokens: (
-    --content-gap: var(--prose-flow, var(--spacer)),
+    --content-gap: var(--spacer),
     --heading-color: var(--primary-fg),
   ),
 );
