@@ -17,8 +17,8 @@
   }
 
   // Keep article headings on the global font-size scale.
-  :where(h1):not(:where(.not-prose, .not-prose *)) {
-    font-size: var(--font-size-3xl);
+  /* :where(h1):not(:where(.not-prose, .not-prose *)) {
+    font-size: var(--font-size-4xl);
   }
 
   :where(h2):not(:where(.not-prose, .not-prose *)) {
@@ -39,7 +39,7 @@
 
   :where(h6):not(:where(.not-prose, .not-prose *)) {
     font-size: var(--font-size-sm);
-  }
+  } */
 
   // Opening image or figure followed by a heading or lead.
   > img:first-of-type + h1,

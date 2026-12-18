@@ -19,19 +19,24 @@
     <div class="container">
       <div class="row g-3">
         <div class="col-12">
-          <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
+         <nav aria-label="breadcrumb">
+            <ol class="breadcrumb" style="margin-left: calc(var(--breadcrumb-link-padding-x)*(-1));">
               <li class="breadcrumb-item">
                 <a class="breadcrumb-link" href="/">
-                  <svg class="sprite-icon" style="--width: 1em; --height: 1em; vertical-align: -0.125em;" aria-hidden="true">
-                    <use xlink:href="assets/svg/spritemap.svg#house"></use>
-                  </svg>
-                  <span class="visually-hidden">Home</span>
-                </a></li>
-              <li class="breadcrumb-divider"></li>
-              <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Library</a></li>
-              <li class="breadcrumb-divider"></li>
-              <li class="breadcrumb-item active" aria-current="page">Data</li>
+                    <svg class="sprite-icon" style="--width: 1em; --height: 1em; vertical-align: -0.125em;" aria-hidden="true">
+                      <use xlink:href="assets/svg/spritemap.svg#house"></use>
+                    </svg>
+                    <span class="visually-hidden">Home</span>
+                  </a>
+              </li>
+              <li class="breadcrumb-divider">/</li>
+              <li class="breadcrumb-item">
+                <a class="breadcrumb-link" href="#">Library</a>
+              </li>
+              <li class="breadcrumb-divider">/</li>
+              <li class="breadcrumb-item" aria-current="page">
+                <span class="breadcrumb-link active pe-none" >Data</span>
+              </li>
             </ol>
           </nav>
 
@@ -43,7 +48,7 @@
 
   <section id="" class="uni-sec">
     <div class="container">
-      <div class="row g-3">
+      <div class="row g-5">
         <div class="col-12" data-scroll="blur slide-up">
           <h2 class="sec-title">Заголовок секции  </h2>
         </div>
@@ -347,6 +352,13 @@
               aria-describedby="basic-addon1"
             />
           </div>
+
+          <label class="form-control form-adorn">
+            <div class="form-adorn-icon" aria-hidden="true">
+              <svg class="bi" width="16" height="16"><use href="/assets/svg/spritemap.svg#search" /></svg>
+            </div>
+            <input type="search" class="form-ghost" placeholder="Search...">
+          </label>
         </div>
 
         <div class="col-12"> <div class="spacer-view" style="--view: 50vh;"></div></div>
@@ -535,6 +547,8 @@
             </details>
           </div>
         </div>
+
+
       </div>
     </div>
   </section>

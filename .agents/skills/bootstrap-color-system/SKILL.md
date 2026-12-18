@@ -69,17 +69,17 @@ Mixing happens against `var(--white)` / `var(--black)` on purpose: it keeps `col
 
 `$theme-colors` in `scss/_theme.scss` defines eight semantic colors — `primary`, `accent`, `success`, `danger`, `warning`, `info`, `inverse`, `secondary` — each a nested map of nine roles:
 
-| Role | What it's for |
-| --- | --- |
-| `base` | The raw brand color the rest is derived from |
-| `bg` | Solid background, e.g. a solid button or badge |
-| `bg-subtle` | Tinted surface for alerts, subtle buttons, callouts |
-| `bg-muted` | One step stronger than subtle |
-| `fg` | Text on a subtle surface |
-| `fg-emphasis` | Higher-contrast text on a subtle surface |
-| `contrast` | Text and icons sitting on `base` / `bg` |
-| `border` | Borders on subtle surfaces |
-| `focus-ring` | Focus outline color |
+| Role          | What it's for                                       |
+| ------------- | --------------------------------------------------- |
+| `base`        | The raw brand color the rest is derived from        |
+| `bg`          | Solid background, e.g. a solid button or badge      |
+| `bg-subtle`   | Tinted surface for alerts, subtle buttons, callouts |
+| `bg-muted`    | One step stronger than subtle                       |
+| `fg`          | Text on a subtle surface                            |
+| `fg-emphasis` | Higher-contrast text on a subtle surface            |
+| `contrast`    | Text and icons sitting on `base` / `bg`             |
+| `border`      | Borders on subtle surfaces                          |
+| `focus-ring`  | Focus outline color                                 |
 
 Most roles are `light-dark(…)` pairs, and every value is a `var()` reference to a scale token rather than a literal color:
 
@@ -109,7 +109,7 @@ Neutral surfaces don't live in `$theme-colors`. Three separate maps in `scss/_th
 - `$theme-fgs` → `--fg-body`, `--fg-1` through `--fg-4` (decreasing emphasis).
 - `$theme-borders` → `--border-body`, `--border-subtle`, `--border-muted`, `--border-emphasized`.
 
-Use these as the *unthemed* fallbacks in component tokens: `var(--theme-bg-subtle, var(--bg-1))`, `var(--theme-border, var(--border-color))`. Note that `--border-color` is a separate global token in `$root-tokens` — the default border color for components — distinct from this `--border-*` family.
+Use these as the _unthemed_ fallbacks in component tokens: `var(--theme-bg-subtle, var(--bg-1))`, `var(--theme-border, var(--border-color))`. Note that `--border-color` is a separate global token in `$root-tokens` — the default border color for components — distinct from this `--border-*` family.
 
 Unlike `$theme-colors`, these are flat maps, which makes them easy to extend with an extra surface step. All four maps merge through `defaults()`, so pass only the keys you are changing.
 
@@ -166,14 +166,18 @@ To add or restyle a theme color, pass a partial `$theme-colors` map through the 
       "bg-subtle": light-dark(var(--indigo-100), var(--indigo-900)),
       "bg-muted": light-dark(var(--indigo-200), var(--indigo-800)),
       "border": light-dark(var(--indigo-300), var(--indigo-600)),
-      "focus-ring": light-dark(color-mix(in oklch, var(--indigo-500) 50%, var(--bg-body)), color-mix(in oklch, var(--indigo-500) 75%, var(--bg-body))),
-      "contrast": var(--white)
-    )
+      "focus-ring":
+        light-dark(
+          color-mix(in oklch, var(--indigo-500) 50%, var(--bg-body)),
+          color-mix(in oklch, var(--indigo-500) 75%, var(--bg-body))
+        ),
+      "contrast": var(--white),
+    ),
   )
 );
 ```
 
-When all you want is *one more* theme color without utilities, skip the Sass config and write the class yourself. Components only care about the `--theme-*` tokens:
+When all you want is _one more_ theme color without utilities, skip the Sass config and write the class yourself. Components only care about the `--theme-*` tokens:
 
 ```scss
 @layer helpers {

@@ -77,27 +77,25 @@ my-project/
 1. `webpack.config.js` — entry, output, and dev server:
 
    ```js
-   'use strict'
+   "use strict";
 
-   const path = require('path')
-   const HtmlWebpackPlugin = require('html-webpack-plugin')
+   const path = require("path");
+   const HtmlWebpackPlugin = require("html-webpack-plugin");
 
    module.exports = {
-     mode: 'development',
-     entry: './src/js/main.js',
+     mode: "development",
+     entry: "./src/js/main.js",
      output: {
-       filename: 'main.js',
-       path: path.resolve(__dirname, 'dist')
+       filename: "main.js",
+       path: path.resolve(__dirname, "dist"),
      },
      devServer: {
-       static: path.resolve(__dirname, 'dist'),
+       static: path.resolve(__dirname, "dist"),
        port: 8080,
-       hot: true
+       hot: true,
      },
-     plugins: [
-       new HtmlWebpackPlugin({ template: './src/index.html' })
-     ]
-   }
+     plugins: [new HtmlWebpackPlugin({ template: "./src/index.html" })],
+   };
    ```
 
 2. `src/index.html`:
@@ -106,8 +104,8 @@ my-project/
    <!doctype html>
    <html lang="en">
      <head>
-       <meta charset="utf-8">
-       <meta name="viewport" content="width=device-width, initial-scale=1">
+       <meta charset="utf-8" />
+       <meta name="viewport" content="width=device-width, initial-scale=1" />
        <title>Bootstrap w/ Webpack</title>
      </head>
      <body>
@@ -144,50 +142,46 @@ my-project/
 1. Add the `module.rules` loader chain to `webpack.config.js` (order matters: `sass-loader` compiles, `postcss-loader` runs Autoprefixer, `css-loader` resolves imports, `style-loader` injects CSS):
 
    ```js
-   'use strict'
+   "use strict";
 
-   const path = require('path')
-   const autoprefixer = require('autoprefixer')
-   const HtmlWebpackPlugin = require('html-webpack-plugin')
+   const path = require("path");
+   const autoprefixer = require("autoprefixer");
+   const HtmlWebpackPlugin = require("html-webpack-plugin");
 
    module.exports = {
-     mode: 'development',
-     entry: './src/js/main.js',
+     mode: "development",
+     entry: "./src/js/main.js",
      output: {
-       filename: 'main.js',
-       path: path.resolve(__dirname, 'dist')
+       filename: "main.js",
+       path: path.resolve(__dirname, "dist"),
      },
      devServer: {
-       static: path.resolve(__dirname, 'dist'),
+       static: path.resolve(__dirname, "dist"),
        port: 8080,
-       hot: true
+       hot: true,
      },
-     plugins: [
-       new HtmlWebpackPlugin({ template: './src/index.html' })
-     ],
+     plugins: [new HtmlWebpackPlugin({ template: "./src/index.html" })],
      module: {
        rules: [
          {
            test: /\.(scss)$/,
            use: [
-             { loader: 'style-loader' },
-             { loader: 'css-loader' },
+             { loader: "style-loader" },
+             { loader: "css-loader" },
              {
-               loader: 'postcss-loader',
+               loader: "postcss-loader",
                options: {
                  postcssOptions: {
-                   plugins: [
-                     autoprefixer
-                   ]
-                 }
-               }
+                   plugins: [autoprefixer],
+                 },
+               },
              },
-             { loader: 'sass-loader' }
-           ]
-         }
-       ]
-     }
-   }
+             { loader: "sass-loader" },
+           ],
+         },
+       ],
+     },
+   };
    ```
 
 2. `src/scss/styles.scss` — import the source Sass with `@use` (never `@import`):
@@ -203,14 +197,14 @@ my-project/
 
    ```js
    // Import our custom CSS, then all of Bootstrap’s JS
-   import '../scss/styles.scss'
-   import * as bootstrap from 'bootstrap'
+   import "../scss/styles.scss";
+   import * as bootstrap from "bootstrap";
    ```
 
    Import only the plugins you need to keep bundle sizes down:
 
    ```js
-   import { Tooltip, Toast, Popover } from 'bootstrap'
+   import { Tooltip, Toast, Popover } from "bootstrap";
    ```
 
 ---

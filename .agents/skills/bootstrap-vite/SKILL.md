@@ -76,17 +76,17 @@ my-project/
 1. `vite.config.js`:
 
    ```js
-   import path from 'path'
+   import path from "path";
 
    export default {
-     root: path.resolve(__dirname, 'src'),
+     root: path.resolve(__dirname, "src"),
      build: {
-       outDir: '../dist'
+       outDir: "../dist",
      },
      server: {
-       port: 8080
-     }
-   }
+       port: 8080,
+     },
+   };
    ```
 
 2. `src/index.html` — load the entry module:
@@ -95,8 +95,8 @@ my-project/
    <!doctype html>
    <html lang="en">
      <head>
-       <meta charset="utf-8">
-       <meta name="viewport" content="width=device-width, initial-scale=1">
+       <meta charset="utf-8" />
+       <meta name="viewport" content="width=device-width, initial-scale=1" />
        <title>Bootstrap w/ Vite</title>
        <script type="module" src="./js/main.js"></script>
      </head>
@@ -143,14 +143,14 @@ my-project/
 
    ```js
    // Import our custom CSS, then all of Bootstrap’s JS
-   import '../scss/styles.scss'
-   import * as bootstrap from 'bootstrap'
+   import "../scss/styles.scss";
+   import * as bootstrap from "bootstrap";
    ```
 
    Import only the plugins you need to keep bundle sizes down:
 
    ```js
-   import { Tooltip, Toast, Popover } from 'bootstrap'
+   import { Tooltip, Toast, Popover } from "bootstrap";
    ```
 
 ---

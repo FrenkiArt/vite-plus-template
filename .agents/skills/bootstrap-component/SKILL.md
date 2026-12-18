@@ -128,13 +128,13 @@ $widget-variants: defaults(
     "subtle": (
       "color": "fg",
       "bg": "bg-subtle",
-      "border-color": "transparent"
+      "border-color": "transparent",
     ),
     "outline": (
       "color": "fg",
       "bg": "transparent",
-      "border-color": "border"
-    )
+      "border-color": "border",
+    ),
   ),
   $widget-variants
 );
@@ -163,10 +163,7 @@ Sizes follow the button pattern: a list run through `defaults()`, looped into cl
 
 ```scss
 $widget-sizes: () !default;
-$widget-sizes: defaults(
-  ("sm", "lg"),
-  $widget-sizes
-);
+$widget-sizes: defaults(("sm", "lg"), $widget-sizes);
 ```
 
 `defaults()` turns a list into a map, so a project can drop a size with `$widget-sizes: ("sm": null)` or add its own.
@@ -182,7 +179,7 @@ A component gets theme support for free by reading those variables with a neutra
 ```scss
 --widget-color: var(--theme-fg, inherit),
 --widget-bg: var(--theme-bg-subtle, var(--bg-1)),
---widget-border-color: var(--theme-border, var(--border-color)),
+--widget-border-color: var(--theme-border, var(--border-color)),;
 ```
 
 Unthemed markup uses the fallbacks; adding a theme class recolors the component with no extra CSS:

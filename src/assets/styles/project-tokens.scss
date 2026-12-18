@@ -5,18 +5,15 @@
   // Desired optical spacing between ordinary prose elements.
   --prose-flow: 1lh;
 
-  // Compact component radii on mobile; md restores Bootstrap defaults.
-  --radius-5: 0.375rem;
-  --radius-7: 0.5rem;
 
   // Swiper defaults.
   --swiper-theme-color: var(--primary-base);
   --swiper-pagination-bullet-horizontal-gap: 10px;
 }
-
+/*
 @media (width >= 768px) {
   :root {
-    --radius-5: 0.5rem;
-    --radius-7: 0.75rem;
+
   }
 }
+ */

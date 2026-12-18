@@ -38,24 +38,24 @@ Create `js/src/<name>.ts`. Read `js/src/alert.ts` first — it's the smallest co
  * --------------------------------------------------------------------------
  */
 
-import BaseComponent from './base-component.js'
-import EventHandler from './dom/event-handler.js'
+import BaseComponent from "./base-component.js";
+import EventHandler from "./dom/event-handler.js";
 
 /**
  * Constants
  */
 
-const NAME = 'widget'
-const DATA_KEY = 'bs.widget'
-const EVENT_KEY = `.${DATA_KEY}`
-const DATA_API_KEY = '.data-api'
+const NAME = "widget";
+const DATA_KEY = "bs.widget";
+const EVENT_KEY = `.${DATA_KEY}`;
+const DATA_API_KEY = ".data-api";
 
-const EVENT_SHOW = `show${EVENT_KEY}`
-const EVENT_SHOWN = `shown${EVENT_KEY}`
-const EVENT_CLICK_DATA_API = `click${EVENT_KEY}${DATA_API_KEY}`
+const EVENT_SHOW = `show${EVENT_KEY}`;
+const EVENT_SHOWN = `shown${EVENT_KEY}`;
+const EVENT_CLICK_DATA_API = `click${EVENT_KEY}${DATA_API_KEY}`;
 
-const CLASS_NAME_SHOW = 'show'
-const SELECTOR_DATA_TOGGLE = '[data-bs-toggle="widget"]'
+const CLASS_NAME_SHOW = "show";
+const SELECTOR_DATA_TOGGLE = '[data-bs-toggle="widget"]';
 
 /**
  * Class definition
@@ -64,11 +64,11 @@ const SELECTOR_DATA_TOGGLE = '[data-bs-toggle="widget"]'
 class Widget extends BaseComponent {
   // Getters
   static override get NAME(): string {
-    return NAME
+    return NAME;
   }
 }
 
-export default Widget
+export default Widget;
 ```
 
 - `NAME` is the only required static. `BaseComponent` derives `DATA_KEY` (`bs.<name>`) and `EVENT_KEY` (`.bs.<name>`) from it, stores the instance on the element with `Data.set()`, and disposes any previous instance bound to the same element.
@@ -87,46 +87,46 @@ Declare the config shape, the defaults, and the runtime types as module constant
 
 ```ts
 type WidgetConfig = {
-  animation: boolean
-  delay: number
-}
+  animation: boolean;
+  delay: number;
+};
 
 const Default: WidgetConfig = {
   animation: true,
-  delay: 5000
-}
+  delay: 5000,
+};
 
 const DefaultType = {
-  animation: 'boolean',
-  delay: 'number'
-}
+  animation: "boolean",
+  delay: "number",
+};
 
 class Widget extends BaseComponent {
-  protected declare _config: WidgetConfig
-  protected declare _timeout: number | null
+  declare protected _config: WidgetConfig;
+  declare protected _timeout: number | null;
 
   constructor(element?: string | Element | null, config?: Partial<WidgetConfig> | null) {
-    super(element, config)
+    super(element, config);
 
-    this._timeout = null
+    this._timeout = null;
   }
 
   // Getters
   static override get Default(): WidgetConfig {
-    return Default
+    return Default;
   }
 
   static override get DefaultType(): Record<string, string> {
-    return DefaultType
+    return DefaultType;
   }
 
   static override get NAME(): string {
-    return NAME
+    return NAME;
   }
 }
 
-export default Widget
-export type { WidgetConfig }
+export default Widget;
+export type { WidgetConfig };
 ```
 
 - The config type does double duty: `Default` is typed with it, the constructor accepts a `Partial<>` of it since callers pass a subset, and redeclaring `protected declare _config: WidgetConfig` narrows `BaseComponent`'s loose config so `this._config.delay` is a `number`. `DefaultType` stays a plain string map — it drives the runtime check, not the compiler. Export the type; the type tests import it.
@@ -143,17 +143,21 @@ export type { WidgetConfig }
 class Widget extends BaseComponent {
   // Public
   show(): void {
-    const showEvent = EventHandler.trigger(this._element, EVENT_SHOW)
+    const showEvent = EventHandler.trigger(this._element, EVENT_SHOW);
 
     if (showEvent.defaultPrevented) {
-      return
+      return;
     }
 
-    this._element.classList.add(CLASS_NAME_SHOW)
+    this._element.classList.add(CLASS_NAME_SHOW);
 
-    this._queueCallback(() => {
-      EventHandler.trigger(this._element, EVENT_SHOWN)
-    }, this._element, this._config.animation)
+    this._queueCallback(
+      () => {
+        EventHandler.trigger(this._element, EVENT_SHOWN);
+      },
+      this._element,
+      this._config.animation,
+    );
   }
 }
 ```
@@ -176,9 +180,9 @@ The data API goes at the bottom of the module, after the class, as an import sid
  */
 
 EventHandler.on(document, EVENT_CLICK_DATA_API, SELECTOR_DATA_TOGGLE, function (event) {
-  event.preventDefault()
-  Widget.getOrCreateInstance(this).toggle()
-})
+  event.preventDefault();
+  Widget.getOrCreateInstance(this).toggle();
+});
 ```
 
 - Delegate from `document` and namespace the event with `.data-api` so it stays distinguishable from user listeners.
@@ -195,18 +199,18 @@ EventHandler.on(document, EVENT_CLICK_DATA_API, SELECTOR_DATA_TOGGLE, function (
 Menus, tooltips, and popovers position with `@floating-ui/dom`, an optional peer dependency. Guard for it in the constructor before calling `super()` — legal here because the class declares its fields instead of initializing them:
 
 ```ts
-import { autoUpdate, computePosition } from '@floating-ui/dom'
+import { autoUpdate, computePosition } from "@floating-ui/dom";
 
 class Widget extends BaseComponent {
-  protected declare _floatingCleanup: (() => void) | null
+  declare protected _floatingCleanup: (() => void) | null;
 
   constructor(element?: string | Element | null, config?: Partial<WidgetConfig> | null) {
-    if (typeof computePosition === 'undefined') {
-      throw new TypeError('Bootstrap\'s widgets require Floating UI (https://floating-ui.com)')
+    if (typeof computePosition === "undefined") {
+      throw new TypeError("Bootstrap's widgets require Floating UI (https://floating-ui.com)");
     }
 
-    super(element, config)
-    this._floatingCleanup = null
+    super(element, config);
+    this._floatingCleanup = null;
   }
 }
 ```
@@ -217,14 +221,16 @@ Create the positioner when the element is shown and keep the cleanup function so
 class Widget extends BaseComponent {
   // Private
   protected _createFloating(): void {
-    this._updateFloatingPosition()
-    this._floatingCleanup = autoUpdate(this._element, this._floatingEl, () => this._updateFloatingPosition())
+    this._updateFloatingPosition();
+    this._floatingCleanup = autoUpdate(this._element, this._floatingEl, () =>
+      this._updateFloatingPosition(),
+    );
   }
 
   protected _disposeFloating(): void {
     if (this._floatingCleanup) {
-      this._floatingCleanup()
-      this._floatingCleanup = null
+      this._floatingCleanup();
+      this._floatingCleanup = null;
     }
   }
 }
@@ -254,11 +260,11 @@ Don't fork or vendor the library, and don't expose its instance as public API �
 class Widget extends BaseComponent {
   // Public
   override dispose(): void {
-    clearTimeout(this._timeout!)
-    this._observer?.disconnect()
-    this._disposeFloating()
+    clearTimeout(this._timeout!);
+    this._observer?.disconnect();
+    this._disposeFloating();
 
-    super.dispose()
+    super.dispose();
   }
 }
 ```
@@ -272,7 +278,7 @@ class Widget extends BaseComponent {
 1. Add the export to `js/src/index.ts`:
 
    ```ts
-   export { default as Widget } from './widget.js'
+   export { default as Widget } from "./widget.js";
    ```
 
    That barrel is the package entry point and feeds both `dist/js/bootstrap.js` and the bundle. Nothing else needs updating: Rolldown builds from `js/src/index.ts`, `build/build-plugins.mjs` globs `js/src/**/*.ts` for the per-plugin files in `js/dist/`, and Vitest picks up `js/tests/unit/**/*.spec.js`.
@@ -282,25 +288,25 @@ class Widget extends BaseComponent {
 3. Add a spec at `js/tests/unit/<name>.spec.js`. Specs are plain JavaScript and run in a real Chromium through Vitest browser mode:
 
    ```js
-   import Widget from '../../src/widget.js'
-   import { clearFixture, getFixture } from '../helpers/fixture.js'
+   import Widget from "../../src/widget.js";
+   import { clearFixture, getFixture } from "../helpers/fixture.js";
 
-   describe('Widget', () => {
-     let fixtureEl
+   describe("Widget", () => {
+     let fixtureEl;
 
      beforeAll(() => {
-       fixtureEl = getFixture()
-     })
+       fixtureEl = getFixture();
+     });
 
      afterEach(() => {
-       clearFixture()
-     })
+       clearFixture();
+     });
 
-     it('should expose the plugin name and data key', () => {
-       expect(Widget.NAME).toEqual('widget')
-       expect(Widget.DATA_KEY).toEqual('bs.widget')
-     })
-   })
+     it("should expose the plugin name and data key", () => {
+       expect(Widget.NAME).toEqual("widget");
+       expect(Widget.DATA_KEY).toEqual("bs.widget");
+     });
+   });
    ```
 
    - `describe`, `it`, `expect`, and the hooks are globals (`globals: true` in `js/tests/vitest.config.mts`), so don't import them. Import `vi` from `vitest` when you need spies or fake timers — that's the preferred API for new specs.
@@ -326,12 +332,12 @@ class Widget extends BaseComponent {
 `package.json` maps `bootstrap/js/src/*.js` to the compiled `js/dist/*.js` and its declarations, so the same specifier works from JavaScript and TypeScript, and custom components can build on the same base class:
 
 ```ts
-import BaseComponent from 'bootstrap/js/src/base-component.js'
-import EventHandler from 'bootstrap/js/src/dom/event-handler.js'
+import BaseComponent from "bootstrap/js/src/base-component.js";
+import EventHandler from "bootstrap/js/src/dom/event-handler.js";
 
 class Widget extends BaseComponent {
   static override get NAME(): string {
-    return 'widget'
+    return "widget";
   }
 }
 ```

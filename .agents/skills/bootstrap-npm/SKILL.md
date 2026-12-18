@@ -75,13 +75,11 @@ my-project/
 1. `postcss.config.js` — run Autoprefixer after Sass:
 
    ```js
-   const autoprefixer = require('autoprefixer')
+   const autoprefixer = require("autoprefixer");
 
    module.exports = {
-     plugins: [
-       autoprefixer
-     ]
-   }
+     plugins: [autoprefixer],
+   };
    ```
 
 2. `index.html` — link the compiled CSS and load Bootstrap's pre-built JS bundle (no bundler here, so use `dist`):
@@ -90,10 +88,10 @@ my-project/
    <!doctype html>
    <html lang="en">
      <head>
-       <meta charset="utf-8">
-       <meta name="viewport" content="width=device-width, initial-scale=1">
+       <meta charset="utf-8" />
+       <meta name="viewport" content="width=device-width, initial-scale=1" />
        <title>Bootstrap w/ npm</title>
-       <link rel="stylesheet" href="css/styles.css">
+       <link rel="stylesheet" href="css/styles.css" />
      </head>
      <body>
        <div class="container py-4 px-3 mx-auto">
@@ -126,8 +124,8 @@ my-project/
    ```js
    /** @type {import('stylelint').Config} */
    export default {
-     extends: 'stylelint-config-twbs-bootstrap'
-   }
+     extends: "stylelint-config-twbs-bootstrap",
+   };
    ```
 
 5. Start the dev server:
@@ -152,7 +150,7 @@ Customize tokens with `with ()` — include only the keys you want to change:
 ```scss
 @use "bootstrap/scss/bootstrap" with (
   $root-tokens: (
-    --border-radius: .25rem,
+    --border-radius: 0.25rem,
     --spacer: 1.5rem,
   )
 );

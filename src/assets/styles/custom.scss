@@ -13,7 +13,7 @@
 );
 
 $spacer: 1rem;
-$accent-color: #f95706;
+$accent-color: #f97b06;
 $accent-contrast: accent.contrast($accent-color);
 
 @forward "bootstrap/scss/banner";
@@ -25,22 +25,9 @@ $accent-contrast: accent.contrast($accent-color);
   $enable-smooth-scroll: false,
   $enable-cssgrid: false,
   $enable-deprecation-messages: false,
-  $border-width: 0.5px,
-  $breakpoints: (
-    xs: 0,
-    sm: 576px,
-    md: 768px,
-    lg: 1024px,
-    xl: 1280px,
-    2xl: 1536px,
-  ),
-  $container-max-widths: (
-    sm: 100%,
-    md: 960px,
-    lg: 960px,
-    xl: 1200px,
-    2xl: 1440px,
-  ),
+
+  $min-contrast-ratio: 7,
+
   $spacer: $spacer,
   $spacers: (
     0: 0,
@@ -57,6 +44,50 @@ $accent-contrast: accent.contrast($accent-color);
     11: fluid.size($spacer * 2.5),
     12: fluid.size($spacer * 3),
   ),
+
+  $negative-spacers: (
+    "-1": $spacer * -.25,
+    "-2": $spacer * -.5,
+  ),
+
+  $breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 768px,
+    lg: 1024px,
+    xl: 1280px,
+    2xl: 1536px,
+  ),
+
+  $grid-columns: 12,
+  $grid-gutter-x: 1.5rem,
+  $grid-gutter-y: 0,
+
+  $container-max-widths: (
+    sm: 100%,
+    md: 100%,
+    lg: 960px,
+    xl: 1200px,
+    2xl: 1440px,
+  ),
+
+  $position-values: (
+    0: 0,
+    50: 50%,
+    100: 100%
+  ),
+
+  $border-width: 0.5px,
+  $border-widths: (
+    keyline: .5px,
+    1: 1px,
+    2: 2px,
+    3: 3px,
+    4: 4px,
+    5: 5px
+  ),
+  $border-color: color-mix(in oklch, var(--gray-100), var(--gray-200)),
+
   $font-sizes: (
     "xs": (
       "font-size": 0.75rem,
@@ -168,8 +199,12 @@ $accent-contrast: accent.contrast($accent-color);
 @forward "bootstrap/scss/root" with (
   $root-tokens: (
     --body-font-family: #{'"Inter", sans-serif'},
+    --body-font-size: 1rem,
+    --body-line-height: 1.5,
     --heading-color: var(--primary-fg),
     --link-color: light-dark(var(--primary-base), var(--primary-fg)),
+    // На случай если цвет ссылки слишкой светлый
+    //--link-color: light-dark(color-mix(in oklch, var(--primary-base) 66%, var(--black)), color-mix(in oklch, var(--primary-base) 33%, var(--white))),
     --link-hover-color: var(--link-color),
     // Alternative hover: darken in light mode, lighten in dark mode.
     // --link-hover-color: light-dark(
@@ -178,16 +213,24 @@ $accent-contrast: accent.contrast($accent-color);
     // ),
     --link-decoration: underline,
     --link-underline-offset: 0.25em,
+    //--border-color-translucent: color-mix(in oklch, var(--fg-body) 15%, transparent),
     --border-color-translucent: rgb(173 181 189 / 66%),
     --focus-ring-width: 0.25rem,
+    //--focus-ring-offset: 1px,
     --focus-ring-color: color-mix(in oklch, var(--primary-base) 25%, transparent),
     --transition-timing-control: cubic-bezier(0, 0, 0.5, 1),
     --transition-timing-overlay: cubic-bezier(0.22, 1, 0.36, 1),
     --control-transition-duration: 0.15s,
     --control-transition-timing: var(--transition-timing-control),
+
+    //--btn-input-gap: .375rem,
+    --btn-input-min-height: 3rem,
     --btn-input-padding-y: 0.69rem,
-    --btn-input-padding-x: 1.125rem,
+    //--btn-input-padding-x: 1.125rem,
+    --btn-input-padding-x: 1.25rem,
+    //--btn-input-font-size: var(--body-font-size),
     --btn-input-font-weight: 500,
+    //--btn-input-line-height: var(--body-line-height),
     --btn-input-border-radius: 0.375rem,
   ),
 );
@@ -195,17 +238,34 @@ $accent-contrast: accent.contrast($accent-color);
 // Content: disable individual modules as needed.
 @forward "bootstrap/scss/content/reboot" with (
   $type-tokens: (
-    --heading-font-family: var(--body-font-family),
     --heading-margin-bottom: var(--spacer-2),
+    --heading-font-family: var(--body-font-family),
+    //--heading-font-style: null,
+    //--heading-line-height: 1.2,
     --paragraph-margin-bottom: var(--spacer),
+    //--legend-margin-bottom: var(--spacer-2),
+    //--legend-font-size: 1.5rem,
+    //--legend-font-weight: null,
+    //--list-padding-x: var(--spacer-7),
   ),
 );
 @forward "bootstrap/scss/content/lists";
 //@forward "bootstrap/scss/content/blockquote";
 //@forward "bootstrap/scss/content/tables";
-@forward "bootstrap/scss/content/images";
+@forward "bootstrap/scss/content/images" with (
+  $thumbnail-tokens: (
+    //--thumbnail-padding: .25rem,
+    //--thumbnail-bg: var(--bg-body),
+    //--thumbnail-border-width: var(--border-width),
+    //--thumbnail-border-color: var(--border-color),
+    //--thumbnail-border-radius: var(--radius-5),
+    //--thumbnail-box-shadow: var(--box-shadow-sm),
+  )
+);
 @forward "bootstrap/scss/content/prose" with (
   $prose-tokens: (
+    //--content-font-size: 1rem,
+    //--content-line-height: 1.5,
     --content-gap: var(--spacer),
     --heading-color: var(--primary-fg),
   ),
@@ -221,32 +281,85 @@ $accent-contrast: accent.contrast($accent-color);
     --control-transition-timing: var(--transition-timing-control),
   ),
 );
-@forward "bootstrap/scss/forms/check";
-@forward "bootstrap/scss/forms/radio";
+@forward "bootstrap/scss/forms/check" with (
+  $check-tokens: (
+    //--check-size: 1.25rem,
+    //--check-margin-block: .125rem,
+    //--check-bg: var(--bg-body),
+    //--check-border-color: var(--border-color),
+    //--check-border-radius: 33%,
+    //--check-icon-checked: #{escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m5.5 10 3 3 6-6'/></svg>"))},
+    //--check-icon-indeterminate: #{escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 10h8'/></svg>"))},
+    //--check-checked-bg: var(--control-checked-bg),
+    //--check-checked-border-color: var(--control-checked-border-color),
+    //--check-indeterminate-bg: var(--check-checked-bg),
+    //--check-indeterminate-border-color: var(--check-checked-border-color),
+    //--check-active-bg: var(--control-active-bg),
+    //--check-active-border-color: var(--control-active-border-color),
+    //--check-disabled-bg: var(--control-disabled-bg),
+    //--check-disabled-opacity: var(--control-disabled-opacity),
+  )
+);
+@forward "bootstrap/scss/forms/radio" with (
+  $radio-tokens: (
+    //--radio-size: 1.25rem,
+    //--radio-margin-block: .125rem,
+    //--radio-bg: var(--bg-body),
+    //--radio-border-color: var(--border-color),
+    //--radio-checked-bg: var(--control-checked-bg),
+    //--radio-checked-border-color: var(--control-checked-border-color),
+    //--radio-disabled-bg: var(--control-disabled-bg),
+    //--radio-disabled-opacity: var(--control-disabled-opacity),
+  )
+);
 //@forward "bootstrap/scss/forms/switch";
 //@forward "bootstrap/scss/forms/form-range";
 //@forward "bootstrap/scss/forms/floating-labels";
 //@forward "bootstrap/scss/forms/input-group";
 //@forward "bootstrap/scss/forms/strength";
 //@forward "bootstrap/scss/forms/otp-input";
-@forward "bootstrap/scss/forms/form-adorn";
+@forward "bootstrap/scss/forms/form-adorn" with (
+  $form-adorn-tokens: (
+    //--form-adorn-gap: .5rem,
+    //--form-adorn-icon-size: 1rem,
+    //--form-adorn-icon-color: var(--fg-2),
+  )
+);
 //@forward "bootstrap/scss/forms/combobox-control";
 //@forward "bootstrap/scss/forms/combobox";
 //@forward "bootstrap/scss/forms/datepicker";
 @forward "bootstrap/scss/forms/form-field";
 @forward "bootstrap/scss/forms/validation";
 
-@forward "bootstrap/scss/buttons" with (
+@forward "bootstrap/scss/buttons/button" with (
   $button-tokens: (
-    --btn-font-weight: 500,
+    --btn-font-weight: 600,
+    //--btn-line-height: var(--btn-input-line-height),
     --btn-border-radius: 0.375rem,
     --btn-transition-timing: var(--transition-timing-control),
   ),
 );
+//@forward "bootstrap/scss/buttons/button-group";
+@forward "bootstrap/scss/buttons/close" with (
+  $btn-close-tokens: (
+    //--btn-close-size: 1.25rem,
+    //--btn-close-color: var(--fg-body),
+    //--btn-close-icon: #{escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M12 0a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4zm-.646 4.646a.5.5 0 0 0-.707 0L8 7.293 5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.647a.5.5 0 1 0 .708.707L8 8.707l2.647 2.646a.5.5 0 1 0 .707-.707L8.707 8l2.646-2.646a.5.5 0 0 0 0-.708z'/></svg>"))},
+    //--btn-close-opacity: .5,
+    //--btn-close-hover-opacity: .75,
+    //--btn-close-focus-opacity: .85,
+    //--btn-close-disabled-opacity: .25
+  ),
+);
+
 
 // Components
 @forward "bootstrap/scss/accordion" with (
   $accordion-tokens: (
+    --accordion-padding-x: 0rem,
+    --accordion-padding-y: 0rem,
+    //--accordion-color: var(--fg-body),
+    //--accordion-bg: var(--bg-body),
     --accordion-transition-timing: var(--transition-timing-control),
     --accordion-panel-transition-duration: 0.3s,
     --accordion-panel-transition-timing: var(--transition-timing-overlay),
@@ -259,7 +372,7 @@ $accent-contrast: accent.contrast($accent-color);
     //--accordion-btn-bg: var(--bg-body),
     --accordion-btn-icon-width: 1em,
     --accordion-btn-color: var(--fg-body),
-    --accordion-active-color: var(--primary-base),
+    --accordion-active-color: var(--link-color),
     /* --accordion-active-color: light-dark(
       color-mix(in oklch, var(--primary-base) 66%, var(--black)),
       color-mix(in oklch, var(--primary-base) 33%, var(--white))
@@ -272,30 +385,177 @@ $accent-contrast: accent.contrast($accent-color);
 //@forward "bootstrap/scss/alert";
 //@forward "bootstrap/scss/avatar";
 //@forward "bootstrap/scss/badge";
-@forward "bootstrap/scss/breadcrumb";
-//@forward "bootstrap/scss/chip";
-@forward "bootstrap/scss/card";
+@forward "bootstrap/scss/breadcrumb" with (
+  $breadcrumb-tokens: (
+    //--breadcrumb-font-size: inherit,
+    //--breadcrumb-bg: transparent,
+    //--breadcrumb-border-radius: var(--radius-5),
+    //--breadcrumb-divider-margin-x: calc(var(--breadcrumb-link-padding-x) / 4),
+    //--breadcrumb-divider-color: var(--fg-4),
+    //--breadcrumb-divider-icon: #{escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 16'><path fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M2 2l4 6-4 6'/></svg>"))},
+    //--breadcrumb-divider-width: .375rem,
+    //--breadcrumb-divider-height: .75rem,
+    //--breadcrumb-link-padding-x: .75rem,
+    //--breadcrumb-link-padding-y: .25rem,
+    //--breadcrumb-link-color: var(--fg-3),
+    --breadcrumb-link-hover-color: var(--link-color),
+    //--breadcrumb-link-hover-bg: var(--bg-1),
+    //--breadcrumb-link-active-color: var(--fg-1),
+    //--breadcrumb-link-border-radius: var(--radius-7),
+  )
+);
+/* @forward "bootstrap/scss/chip" with (
+  $chip-tokens: (
+    --chip-height: 1.75rem,
+    --chip-padding-x: .625rem,
+    --chip-gap: .3125rem,
+    --chip-border-radius: var(--radius-pill),
+    --chip-img-size: 1.25rem,
+    --chip-icon-size: 1rem,
+    --chip-dismiss-size: 1rem,
+    --chip-dismiss-opacity: .65,
+    --chip-dismiss-hover-opacity: 1,
+    --chip-color: var(--theme-fg, var(--fg-body)),
+    --chip-bg: var(--theme-bg-subtle, var(--bg-2)),
+    --chip-border-color: transparent,
+    --chip-selected-color: var(--theme-contrast, var(--primary-contrast)),
+    --chip-selected-bg: var(--theme-bg, var(--primary-bg)),
+    --chip-selected-border-color: var(--theme-bg, var(--primary-bg)),
+  ),
+); */
+@forward "bootstrap/scss/card" with (
+  $card-tokens: (
+    //--card-spacer-y: var(--spacer-6),
+    //--card-spacer-x: var(--spacer-6),
+    //--card-subtitle-color: inherit,
+    //--card-border-width: var(--border-width),
+    //--card-border-color: var(--border-color),
+    //--card-border-radius: var(--radius-7),
+    //--card-box-shadow: none,
+    //--card-inner-border-radius: calc(var(--card-border-radius) - var(--border-width)),
+    //--card-cap-padding-y: var(--spacer-3),
+    //--card-cap-padding-x: var(--spacer-5),
+    //--card-cap-bg: var(--bg-1),
+    //--card-cap-color: inherit,
+    //--card-height: auto,
+    //--card-color: inherit,
+    //--card-bg: var(--bg-body),
+    //--card-img-overlay-padding: var(--card-spacer-y),
+    //--card-group-margin: #{$grid-gutter-x * .5},
+    //--card-body-gap: calc(var(--card-spacer-y) * .5),
+  )
+);
 //@forward "bootstrap/scss/carousel";
 @forward "bootstrap/scss/dialog" with (
   $dialog-tokens: (
-    --dialog-backdrop-bg: color-mix(in oklch, var(--primary-base) 66%, transparent),
-    --dialog-transition-duration: 0.3s,
+    //--dialog-padding: 1rem,
+    //--dialog-width: 500px,
+    //--dialog-margin: 1.75rem,
+    //--dialog-color: var(--fg-body),
+    //--dialog-bg: var(--bg-body),
+    //--dialog-border-color: var(--border-color-translucent),
+    //--dialog-border-width: var(--border-width),
+    //--dialog-border-radius: var(--radius-7),
+    //--dialog-inner-border-radius: calc(var(--dialog-border-radius) - var(--dialog-border-width)),
+    //--dialog-box-shadow: var(--box-shadow-xl),
+    //--dialog-transition-property: "opacity, transform, visibility",
+
+    --dialog-transition-duration: .3s,
     --dialog-transition-timing: var(--transition-timing-overlay),
+    --dialog-backdrop-bg: color-mix(in oklch, var(--primary-base) 66%, transparent),
+
+    //--dialog-backdrop-blur: 8px,
+    //--dialog-header-padding: 1rem,
+    //--dialog-header-border-color: var(--border-color-translucent),
+    //--dialog-header-border-width: var(--border-width),
+    //--dialog-footer-padding: 1rem,
+    //--dialog-footer-border-color: var(--border-color-translucent),
+    //--dialog-footer-border-width: var(--border-width),
+    //--dialog-footer-gap: .5rem,
   ),
 );
 //@forward "bootstrap/scss/menu";
-@forward "bootstrap/scss/list-group";
+@forward "bootstrap/scss/list-group" with (
+  $list-group-tokens: (
+    //--list-group-color: var(--fg-body),
+    //--list-group-bg: var(--bg-body),
+    //--list-group-border-color: var(--border-color),
+    //--list-group-border-width: var(--border-width),
+    //--list-group-border-radius: var(--radius-5),
+    //--list-group-item-padding-x: var(--spacer),
+    //--list-group-item-padding-y: var(--spacer-2),
+    //--list-group-action-color: var(--fg-2),
+    //--list-group-action-hover-color: var(--fg-1),
+    //--list-group-action-hover-bg: var(--bg-1),
+    //--list-group-action-active-color: var(--fg-body),
+    //--list-group-action-active-bg: var(--bg-2),
+    //--list-group-disabled-color: var(--fg-3),
+    //--list-group-disabled-bg: var(--bg-body),
+    //--list-group-active-color: var(--primary-contrast),
+    //--list-group-active-bg: var(--primary-bg),
+    //--list-group-active-border-color: var(--primary-bg),
+  )
+);
 @forward "bootstrap/scss/nav" with (
   $nav-tokens: (
+    //--nav-gap: .125rem,
+    //--nav-link-gap: .5rem,
+    //--nav-link-align: center,
+    //--nav-link-justify: center,
+    //--nav-link-padding-x: .75rem,
+    //--nav-link-padding-y: .375rem,
+    //--nav-link-color: var(--fg-2),
+    //--nav-link-hover-color: var(--fg-1),
+    //--nav-link-hover-bg: var(--bg-1),
+    //--nav-link-active-color: var(--fg-body),
+    //--nav-link-active-bg: var(--bg-2),
+    //--nav-link-disabled-color: var(--fg-4),
+    //--nav-link-border-width: var(--border-width),
+    //--nav-link-transition-property: "color, background-color, border-color",
+    //--nav-link-transition-duration: .15s,
     --nav-link-transition-timing: var(--transition-timing-control),
   ),
 );
 @forward "bootstrap/scss/nav-overflow";
-@forward "bootstrap/scss/navbar";
+@forward "bootstrap/scss/navbar" with (
+  $navbar-tokens: (
+    //--navbar-padding-x: 0,
+    //--navbar-padding-y: .5rem,
+    //--navbar-min-height: 3.5rem,
+    //--navbar-color: var(--fg-2),
+    //--navbar-hover-color: var(--fg-1),
+    //--navbar-disabled-color: var(--fg-3),
+    //--navbar-active-color: var(--fg-body),
+    //--navbar-brand-padding-y: .375rem, // Match nav link padding-y
+    //--navbar-brand-margin-end: 1rem,
+    //--navbar-brand-font-size: var(--font-size-md),
+    //--navbar-brand-font-weight: var(--font-weight-medium),
+    //--navbar-brand-color: var(--fg-body),
+    //--navbar-brand-hover-color: var(--fg-body),
+    //--navbar-nav-link-padding-x: .75rem,
+    //--navbar-toggler-transition: box-shadow .15s ease-in-out,
+    //--navbar-toggler-icon-size: 1.25rem,
+    //--navbar-toggler-icon: #{escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path stroke='black' stroke-linecap='round' stroke-width='1' d='M1 3.5h14M1 8h14M1 12.5h14'/></svg>"))},
+  )
+);
 @forward "bootstrap/scss/drawer" with (
   $drawer-tokens: (
-    --drawer-transition-duration: 0.3s,
+    //--drawer-inset: var(--spacer),
+    //--drawer-zindex: var(--z-drawer),
+    //--drawer-width: 400px,
+    //--drawer-height: 30vh,
+    //--drawer-padding-x: var(--spacer),
+    //--drawer-padding-y: var(--spacer),
+    //--drawer-color: var(--fg-body),
+    //--drawer-bg: var(--bg-body),
+    //--drawer-border-width: var(--border-width),
+    //--drawer-border-color: var(--border-color-translucent),
+    //--drawer-border-radius: var(--radius-7),
+    //--drawer-box-shadow: var(--box-shadow-xl),
+    //--drawer-transition-property: "transform, visibility",
+    --drawer-transition-duration: .3s,
     --drawer-transition-timing: var(--transition-timing-overlay),
+    //--drawer-title-line-height: 1.5,
   ),
 );
 //@forward "bootstrap/scss/pagination";
@@ -316,7 +576,15 @@ $accent-contrast: accent.contrast($accent-color);
 // Helpers: disable individual modules as needed.
 @forward "bootstrap/scss/helpers/focus-ring";
 //@forward "bootstrap/scss/helpers/hover-lift";
-@forward "bootstrap/scss/helpers/icon-link";
+@forward "bootstrap/scss/helpers/icon-link" with (
+  $icon-link-tokens: (
+    //--icon-link-gap: .375rem,
+    //--icon-link-underline-offset: .25em,
+    //--icon-link-icon-size: 1em,
+    //--icon-link-icon-transition: .2s ease-in-out transform,
+    //--icon-link-icon-transform: translate3d(.25em, 0, 0),
+  )
+);
 @forward "bootstrap/scss/helpers/position";
 @forward "bootstrap/scss/helpers/stacks";
 @forward "bootstrap/scss/helpers/theme-colors";

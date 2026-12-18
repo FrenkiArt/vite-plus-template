@@ -1,5 +1,5 @@
 import IMask from "imask";
-import "bootstrap/js/dist/dialog";
+//import "bootstrap/js/dist/dialog";
 import Drawer from "bootstrap/js/dist/drawer";
 import ScrollSpy from "bootstrap/js/dist/scrollspy";
 
@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", btnCopyHandler);
   });
 
-  initDynamicDialogs();
+  //initDynamicDialogs();
 
   if (document.querySelector(".window-size")) {
     checkWindowSize();

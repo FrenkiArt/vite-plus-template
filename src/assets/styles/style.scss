@@ -1,8 +1,6 @@
-@import "custom-variables";
 @import "rfs/scss";
 
 
-  scrollbar-color: color-mix(in oklch, var(--primary-base) 75%, transparent) color-mix(in oklch, var(--gray-300) 15%, transparent);
 .sec-head {
   @include rfs(40px, margin-bottom);
 }

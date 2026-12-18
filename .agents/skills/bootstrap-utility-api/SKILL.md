@@ -38,7 +38,7 @@ Three consequences worth knowing before you touch anything:
 
 - **Utilities are the last cascade layer**, so they win over component styles without needing `!important`. Only groups that opt in with `important: true` add it.
 - **`@property` registration happens outside the layer.** Every custom property a utility assigns (`--bg`, `--fg`, `--bc`, `--rounded-size`, …) is registered with `syntax: "*"; inherits: false`, so applying `.border-inverse` doesn't leak its composed value into descendants. New utilities that assign custom properties get this automatically.
-- **The map is configured on the `config` module, not `bootstrap`.** `$utilities` is declared in `scss/_config.scss` and only *populated* in `scss/_utilities.scss` (which loads config with `@use "config" as *`). Configuring the wrong module fails:
+- **The map is configured on the `config` module, not `bootstrap`.** `$utilities` is declared in `scss/_config.scss` and only _populated_ in `scss/_utilities.scss` (which loads config with `@use "config" as *`). Configuring the wrong module fails:
 
 ```scss
 // Does NOT work — "This variable was not declared with !default in the @used module."
@@ -70,20 +70,20 @@ A group is a map. The simplest form needs two keys:
 
 The full option set, as validated by `generate-utility()`:
 
-| Key | Required | What it does |
-| --- | --- | --- |
-| `property` | Yes | Property name, space-separated list of names, or a map of property-to-value pairs |
-| `values` | Yes | List (class suffix equals the value) or map (keys become suffixes; a `null` key omits the suffix) |
-| `class` | No | Class name to use instead of the property name |
-| `selector` | No | `class` (default), `attr-starts`, or `attr-includes` |
-| `child-selector` | No | Descendant selector, wrapped in `:where()` for zero specificity |
-| `variables` | No | Custom properties to emit — a map of static values, or a list that each receive the utility value |
-| `state` | No | Pseudo-class variants to generate, e.g. `hover focus` |
-| `responsive` | No | Generate a class per breakpoint (default `false`) |
-| `print` | No | Generate `print:`-prefixed classes (default `false`) |
-| `dark` | No | Generate `dark:`-prefixed classes inside `prefers-color-scheme: dark` (default `false`) |
-| `important` | No | Append `!important` (default `false`) |
-| `enabled` | No | Set `false` to suppress output while keeping the definition (default `true`) |
+| Key              | Required | What it does                                                                                      |
+| ---------------- | -------- | ------------------------------------------------------------------------------------------------- |
+| `property`       | Yes      | Property name, space-separated list of names, or a map of property-to-value pairs                 |
+| `values`         | Yes      | List (class suffix equals the value) or map (keys become suffixes; a `null` key omits the suffix) |
+| `class`          | No       | Class name to use instead of the property name                                                    |
+| `selector`       | No       | `class` (default), `attr-starts`, or `attr-includes`                                              |
+| `child-selector` | No       | Descendant selector, wrapped in `:where()` for zero specificity                                   |
+| `variables`      | No       | Custom properties to emit — a map of static values, or a list that each receive the utility value |
+| `state`          | No       | Pseudo-class variants to generate, e.g. `hover focus`                                             |
+| `responsive`     | No       | Generate a class per breakpoint (default `false`)                                                 |
+| `print`          | No       | Generate `print:`-prefixed classes (default `false`)                                              |
+| `dark`           | No       | Generate `dark:`-prefixed classes inside `prefers-color-scheme: dark` (default `false`)           |
+| `important`      | No       | Append `!important` (default `false`)                                                             |
+| `enabled`        | No       | Set `false` to suppress output while keeping the definition (default `true`)                      |
 
 The generator validates as it goes, which makes mistakes cheap to find: a missing `property` or `values` is a hard `@error`, a non-boolean `responsive` is a hard `@error`, and a misspelled key is a `@warn` listing the valid ones.
 
@@ -155,7 +155,12 @@ so copy the full definition from `scss/_utilities.scss` and add your change:
       property: margin-inline-start,
       class: ml,
       responsive: true,
-      values: (0: 0, 1: var(--spacer-1), 2: var(--spacer-2), auto: auto),
+      values: (
+        0: 0,
+        1: var(--spacer-1),
+        2: var(--spacer-2),
+        auto: auto,
+      ),
     ),
   )
 );
@@ -164,7 +169,7 @@ so copy the full definition from `scss/_utilities.scss` and add your change:
 
 Note the CSS tokens in that last group. The file configuring `config` can't read Bootstrap's Sass members — `$spacers`, `$negative-spacers`, and helpers like `map-merge-multiple()` aren't in scope yet — so restate values as CSS tokens (`var(--spacer-2)`, which tracks the spacer scale) or as literals.
 
-To *extend* an existing family without copying its definition, register a new group that reuses the same `class`:
+To _extend_ an existing family without copying its definition, register a new group that reuses the same `class`:
 
 ```scss
 "width-extra": (
@@ -185,12 +190,12 @@ Prefer `enabled: false` over `null` when you want the definition to stay visible
 
 v6 uses **prefixes**, not infixes or suffixes. All four variant types compose with the base class name:
 
-| Option | Generated class | Notes |
-| --- | --- | --- |
-| `responsive: true` | `.md:cursor-pointer` | One pass per key in `$breakpoints`; written `.md\:` in the CSS |
-| `state: hover focus` | `.hover:cursor-pointer` | Selector is `.hover\:cursor-pointer:hover` |
-| `print: true` | `.print:d-none` | Wrapped in `@media print` |
-| `dark: true` | `.dark:bg-black` | Wrapped in `@media (prefers-color-scheme: dark)` |
+| Option               | Generated class         | Notes                                                          |
+| -------------------- | ----------------------- | -------------------------------------------------------------- |
+| `responsive: true`   | `.md:cursor-pointer`    | One pass per key in `$breakpoints`; written `.md\:` in the CSS |
+| `state: hover focus` | `.hover:cursor-pointer` | Selector is `.hover\:cursor-pointer:hover`                     |
+| `print: true`        | `.print:d-none`         | Wrapped in `@media print`                                      |
+| `dark: true`         | `.dark:bg-black`        | Wrapped in `@media (prefers-color-scheme: dark)`               |
 
 `responsive` and `state` stack, producing `.md:hover:cursor-pointer`. Each variant multiplies the generated CSS, so enable them per group rather than globally.
 
@@ -238,7 +243,9 @@ Utilities are the biggest slice of Bootstrap's CSS, and the map is the cheapest 
 1. Start from the utilities-only entry point if you don't need components:
 
    ```scss
-   @use "bootstrap/scss/config" with ($utilities: (…));
+   @use "bootstrap/scss/config" with (
+     $utilities: (…)
+   );
    @use "bootstrap/scss/bootstrap-utilities";
    ```
 

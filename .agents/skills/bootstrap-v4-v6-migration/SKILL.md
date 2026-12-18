@@ -6,7 +6,7 @@ guide: /guides/migration
 
 # Bootstrap v4 to v6 Migration
 
-There is no direct v4 to v6 path. Migrate in two stages — v4 to v5 first (this skill), then v5 to v6 (the `bootstrap-v5-v6-migration` skill). Skipping the middle stage doesn't work, because many v4 names were renamed in v5 and renamed *again* in v6: `.text-primary` becomes `.fg-primary` only after passing through v5, and `.badge-primary` becomes `.badge.theme-primary` by way of `.badge.bg-primary`.
+There is no direct v4 to v6 path. Migrate in two stages — v4 to v5 first (this skill), then v5 to v6 (the `bootstrap-v5-v6-migration` skill). Skipping the middle stage doesn't work, because many v4 names were renamed in v5 and renamed _again_ in v6: `.text-primary` becomes `.fg-primary` only after passing through v5, and `.badge-primary` becomes `.badge.theme-primary` by way of `.badge.bg-primary`.
 
 ## Workflow
 
@@ -47,14 +47,14 @@ Work through each step in order. After each step, search the codebase for remain
 
 4. Update renamed functions and mixins:
 
-   | v4 | v5 |
-   | --- | --- |
-   | `color-yiq()` | `color-contrast()` |
-   | `theme-color()`, `gray()` | Removed — reference `$theme-colors` / `$grays` directly |
-   | `theme-color-level()` | `tint-color()` / `shade-color()` |
-   | `lighten()` / `darken()` | `tint-color()` / `shade-color()` |
-   | `media-breakpoint-down(md)` | `media-breakpoint-down(lg)` — takes the breakpoint itself, not the next one down |
-   | `media-breakpoint-between(sm, md)` | `media-breakpoint-between(sm, lg)` — same shift on the upper bound |
+   | v4                                 | v5                                                                               |
+   | ---------------------------------- | -------------------------------------------------------------------------------- |
+   | `color-yiq()`                      | `color-contrast()`                                                               |
+   | `theme-color()`, `gray()`          | Removed — reference `$theme-colors` / `$grays` directly                          |
+   | `theme-color-level()`              | `tint-color()` / `shade-color()`                                                 |
+   | `lighten()` / `darken()`           | `tint-color()` / `shade-color()`                                                 |
+   | `media-breakpoint-down(md)`        | `media-breakpoint-down(lg)` — takes the breakpoint itself, not the next one down |
+   | `media-breakpoint-between(sm, md)` | `media-breakpoint-between(sm, lg)` — same shift on the upper bound               |
 
    The breakpoint parameter change is silent: nothing errors, your media queries just apply one breakpoint off. Audit every call.
 
@@ -66,16 +66,16 @@ Work through each step in order. After each step, search the codebase for remain
 
 1. Namespace every data attribute with `bs`. This is a mechanical but wide-reaching change:
 
-   | v4 | v5 |
-   | --- | --- |
-   | `data-toggle` | `data-bs-toggle` |
-   | `data-target` | `data-bs-target` |
-   | `data-dismiss` | `data-bs-dismiss` |
-   | `data-parent` | `data-bs-parent` |
-   | `data-ride` | `data-bs-ride` |
-   | `data-slide`, `data-slide-to` | `data-bs-slide`, `data-bs-slide-to` |
-   | `data-spy` | `data-bs-spy` |
-   | `data-backdrop`, `data-keyboard` | `data-bs-backdrop`, `data-bs-keyboard` |
+   | v4                                               | v5                                                        |
+   | ------------------------------------------------ | --------------------------------------------------------- |
+   | `data-toggle`                                    | `data-bs-toggle`                                          |
+   | `data-target`                                    | `data-bs-target`                                          |
+   | `data-dismiss`                                   | `data-bs-dismiss`                                         |
+   | `data-parent`                                    | `data-bs-parent`                                          |
+   | `data-ride`                                      | `data-bs-ride`                                            |
+   | `data-slide`, `data-slide-to`                    | `data-bs-slide`, `data-bs-slide-to`                       |
+   | `data-spy`                                       | `data-bs-spy`                                             |
+   | `data-backdrop`, `data-keyboard`                 | `data-bs-backdrop`, `data-bs-keyboard`                    |
    | `data-content`, `data-placement`, `data-trigger` | `data-bs-content`, `data-bs-placement`, `data-bs-trigger` |
 
    Any option passed as an attribute follows the same rule: `data-<option>` becomes `data-bs-<option>`.
@@ -84,23 +84,23 @@ Work through each step in order. After each step, search the codebase for remain
 
    ```js
    // v4
-   $('#myModal').modal('show')
-   $('#myTooltip').tooltip()
+   $("#myModal").modal("show");
+   $("#myTooltip").tooltip();
 
    // v5
-   const modal = new bootstrap.Modal(document.querySelector('#myModal'))
-   modal.show()
+   const modal = new bootstrap.Modal(document.querySelector("#myModal"));
+   modal.show();
 
-   bootstrap.Tooltip.getOrCreateInstance(document.querySelector('#myTooltip'))
+   bootstrap.Tooltip.getOrCreateInstance(document.querySelector("#myTooltip"));
    ```
 
 3. Replace jQuery event handlers with native listeners. Bootstrap 5 dispatches native `CustomEvent`s, so `$(el).on('shown.bs.modal', …)` stops firing:
 
    ```js
    // v5
-   document.querySelector('#myModal').addEventListener('shown.bs.modal', event => {
+   document.querySelector("#myModal").addEventListener("shown.bs.modal", (event) => {
      // event.relatedTarget replaces event.relatedTarget from the jQuery event
-   })
+   });
    ```
 
 4. Smaller API renames:
@@ -117,67 +117,67 @@ Work through each step in order. After each step, search the codebase for remain
 
 ### Directional utilities become logical (RTL support)
 
-| v4 | v5 |
-| --- | --- |
-| `.ml-*`, `.mr-*` | `.ms-*`, `.me-*` |
-| `.pl-*`, `.pr-*` | `.ps-*`, `.pe-*` |
-| `.float-left`, `.float-right` | `.float-start`, `.float-end` |
-| `.text-left`, `.text-right` | `.text-start`, `.text-end` |
-| `.border-left`, `.border-right` | `.border-start`, `.border-end` |
+| v4                                | v5                               |
+| --------------------------------- | -------------------------------- |
+| `.ml-*`, `.mr-*`                  | `.ms-*`, `.me-*`                 |
+| `.pl-*`, `.pr-*`                  | `.ps-*`, `.pe-*`                 |
+| `.float-left`, `.float-right`     | `.float-start`, `.float-end`     |
+| `.text-left`, `.text-right`       | `.text-start`, `.text-end`       |
+| `.border-left`, `.border-right`   | `.border-start`, `.border-end`   |
 | `.rounded-left`, `.rounded-right` | `.rounded-start`, `.rounded-end` |
-| `.dropleft`, `.dropright` | `.dropstart`, `.dropend` |
+| `.dropleft`, `.dropright`         | `.dropstart`, `.dropend`         |
 
 The responsive variants follow the same rename (`.ml-md-3` → `.ms-md-3`).
 
 ### Typography and helpers
 
-| v4 | v5 |
-| --- | --- |
+| v4                                                              | v5                                                                 |
+| --------------------------------------------------------------- | ------------------------------------------------------------------ |
 | `.font-weight-bold`, `-normal`, `-light`, `-bolder`, `-lighter` | `.fw-bold`, `.fw-normal`, `.fw-light`, `.fw-bolder`, `.fw-lighter` |
-| `.font-italic` | `.fst-italic` |
-| `.text-monospace` | `.font-monospace` |
-| `.sr-only`, `.sr-only-focusable` | `.visually-hidden`, `.visually-hidden-focusable` |
-| `.embed-responsive`, `.embed-responsive-16by9` | `.ratio`, `.ratio-16x9` |
-| `.text-justify`, `.text-hide`, `.pre-scrollable` | Removed |
-| `.rounded-sm`, `.rounded-lg` | `.rounded-1`, `.rounded-3` |
+| `.font-italic`                                                  | `.fst-italic`                                                      |
+| `.text-monospace`                                               | `.font-monospace`                                                  |
+| `.sr-only`, `.sr-only-focusable`                                | `.visually-hidden`, `.visually-hidden-focusable`                   |
+| `.embed-responsive`, `.embed-responsive-16by9`                  | `.ratio`, `.ratio-16x9`                                            |
+| `.text-justify`, `.text-hide`, `.pre-scrollable`                | Removed                                                            |
+| `.rounded-sm`, `.rounded-lg`                                    | `.rounded-1`, `.rounded-3`                                         |
 
 ### Forms
 
 This is the largest v4 to v5 rewrite: custom form controls were merged into the standard classes.
 
-| v4 | v5 |
-| --- | --- |
-| `.custom-select` | `.form-select` |
-| `.custom-range` | `.form-range` |
-| `.custom-file`, `.form-control-file` | `.form-control` (on `<input type="file">`) |
-| `.form-control-range` | `.form-range` |
-| `.custom-control.custom-checkbox` | `.form-check` |
-| `.custom-control.custom-radio` | `.form-check` |
-| `.custom-control.custom-switch` | `.form-check.form-switch` |
-| `.custom-control-input` | `.form-check-input` |
-| `.custom-control-label` | `.form-check-label` |
-| `.custom-control-inline` | `.form-check-inline` |
-| `.form-group` | Spacing utilities, e.g. `.mb-3` |
-| `.form-row` | `.row` plus gutter utilities (`.g-*`) |
-| `.form-inline` | Grid or flex utilities (`.row .row-cols-lg-auto`, `.d-flex`) |
-| `<label>` with no class | `<label class="form-label">` |
+| v4                                   | v5                                                           |
+| ------------------------------------ | ------------------------------------------------------------ |
+| `.custom-select`                     | `.form-select`                                               |
+| `.custom-range`                      | `.form-range`                                                |
+| `.custom-file`, `.form-control-file` | `.form-control` (on `<input type="file">`)                   |
+| `.form-control-range`                | `.form-range`                                                |
+| `.custom-control.custom-checkbox`    | `.form-check`                                                |
+| `.custom-control.custom-radio`       | `.form-check`                                                |
+| `.custom-control.custom-switch`      | `.form-check.form-switch`                                    |
+| `.custom-control-input`              | `.form-check-input`                                          |
+| `.custom-control-label`              | `.form-check-label`                                          |
+| `.custom-control-inline`             | `.form-check-inline`                                         |
+| `.form-group`                        | Spacing utilities, e.g. `.mb-3`                              |
+| `.form-row`                          | `.row` plus gutter utilities (`.g-*`)                        |
+| `.form-inline`                       | Grid or flex utilities (`.row .row-cols-lg-auto`, `.d-flex`) |
+| `<label>` with no class              | `<label class="form-label">`                                 |
 
 Input groups lose their wrappers: delete `.input-group-append` and `.input-group-prepend` and place `.input-group-text`, buttons, and controls as direct children of `.input-group`. Validation feedback moves out of the removed wrappers too.
 
 ### Components dropped or restructured
 
-| v4 | v5 |
-| --- | --- |
-| `.jumbotron` | Removed — compose with `.bg-*`, `.p-*`, `.rounded-*` |
-| `.media` | Removed — use `.d-flex` and gap/margin utilities |
-| `.card-deck`, `.card-columns` | Removed — use the grid, or CSS columns for masonry |
-| `.close` | `.btn-close` (drop the `&times;` child; the icon is a background image) |
-| `.badge-primary` and friends | `.badge` plus `.bg-primary` |
-| `.badge-pill` | `.rounded-pill` |
-| `.btn-block` | A `.d-grid` wrapper (add `.gap-*` for stacked buttons) |
-| `.thead-light`, `.thead-dark` | `.table-light`, `.table-dark` on `<thead>` |
-| `.arrow` (tooltip/popover) | `.tooltip-arrow`, `.popover-arrow` |
-| `.carousel-item-left`, `-right` | `.carousel-item-start`, `-end` |
+| v4                              | v5                                                                      |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| `.jumbotron`                    | Removed — compose with `.bg-*`, `.p-*`, `.rounded-*`                    |
+| `.media`                        | Removed — use `.d-flex` and gap/margin utilities                        |
+| `.card-deck`, `.card-columns`   | Removed — use the grid, or CSS columns for masonry                      |
+| `.close`                        | `.btn-close` (drop the `&times;` child; the icon is a background image) |
+| `.badge-primary` and friends    | `.badge` plus `.bg-primary`                                             |
+| `.badge-pill`                   | `.rounded-pill`                                                         |
+| `.btn-block`                    | A `.d-grid` wrapper (add `.gap-*` for stacked buttons)                  |
+| `.thead-light`, `.thead-dark`   | `.table-light`, `.table-dark` on `<thead>`                              |
+| `.arrow` (tooltip/popover)      | `.tooltip-arrow`, `.popover-arrow`                                      |
+| `.carousel-item-left`, `-right` | `.carousel-item-start`, `-end`                                          |
 
 Badges also lost their link styling — a `<a class="badge">` no longer gets hover/focus states.
 

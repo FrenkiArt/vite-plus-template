@@ -2,20 +2,23 @@
 
 h1,
 .h1 {
-  font-weight: 300;
+  font-size: var(--font-size-4xl);
+  font-weight: 400;
   line-height: 1.143;
   letter-spacing: -0.045em;
 }
 
 h2,
 .h2 {
+  font-size: var(--font-size-2xl);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.18;
   letter-spacing: -0.035em;
 }
 
 h3,
 .h3 {
+  font-size: var(--font-size-xl);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -23,20 +26,23 @@ h3,
 
 h4,
 .h4 {
-  font-weight: 700;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
   line-height: 1.333;
   letter-spacing: normal;
 }
 
 h5,
 .h5 {
-  font-weight: 700;
+  font-size: var(--font-size-md);
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: normal;
 }
 
 h6,
 .h6 {
+  font-size: var(--font-size-sm);
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: normal;

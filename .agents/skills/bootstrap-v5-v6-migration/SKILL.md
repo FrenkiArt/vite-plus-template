@@ -50,18 +50,36 @@ Customize by overriding the CSS token maps — `$root-tokens` for global tokens 
 ```scss
 // v5
 @import "bootstrap/scss/bootstrap";
-.custom { padding: $spacer * .5; }
-@include media-breakpoint-down(sm) { .custom { display: none; } }
+.custom {
+  padding: $spacer * 0.5;
+}
+@include media-breakpoint-down(sm) {
+  .custom {
+    display: none;
+  }
+}
 
 // v6 — namespaced
 @use "bootstrap/scss/bootstrap";
-.custom { padding: bootstrap.$spacer * .5; }
-@include bootstrap.media-breakpoint-down(sm) { .custom { display: none; } }
+.custom {
+  padding: bootstrap.$spacer * 0.5;
+}
+@include bootstrap.media-breakpoint-down(sm) {
+  .custom {
+    display: none;
+  }
+}
 
 // v6 — v5 names kept with `as *`
 @use "bootstrap/scss/bootstrap" as *;
-.custom { padding: $spacer * .5; }
-@include media-breakpoint-down(sm) { .custom { display: none; } }
+.custom {
+  padding: $spacer * 0.5;
+}
+@include media-breakpoint-down(sm) {
+  .custom {
+    display: none;
+  }
+}
 ```
 
 Each file that uses Bootstrap's members needs its own `@use`. See [Customize › Sass](https://getbootstrap.com/docs/6.0/customize/sass/#variables-functions-and-mixins).
@@ -76,24 +94,24 @@ v6 moves breakpoints and pseudo-states from infix/suffix to prefix with colon. A
 
 **Pattern:** `.{class}-{bp}-{value}` becomes `.{bp}:{class}-{value}` and `.{class}-{bp}` becomes `.{bp}:{class}`
 
-| v5 | v6 |
-| --- | --- |
-| `.d-md-none`, `.p-lg-3` | `.md:d-none`, `.lg:p-3` |
-| `.col-md-6` | `.md:col-6` |
-| `.row-cols-md-3` | `.md:row-cols-3` |
-| `.offset-md-2` | `.md:offset-2` |
-| `.g-md-3`, `.gx-md-3` | `.md:g-3`, `.md:gx-3` |
-| `.g-col-md-4` | `.md:g-col-4` |
-| `.container-sm` | `.sm:container` |
-| `.navbar-expand-md` | `.md:navbar-expand` |
-| `.offcanvas-md` | `.md:drawer` |
-| `.table-responsive-md` | `.md:table-responsive` |
-| `.list-group-horizontal-md` | `.md:list-group-horizontal` |
-| `.sticky-md-top` | `.md:sticky-top` |
-| `.vstack-md` | `.md:vstack` |
+| v5                           | v6                           |
+| ---------------------------- | ---------------------------- |
+| `.d-md-none`, `.p-lg-3`      | `.md:d-none`, `.lg:p-3`      |
+| `.col-md-6`                  | `.md:col-6`                  |
+| `.row-cols-md-3`             | `.md:row-cols-3`             |
+| `.offset-md-2`               | `.md:offset-2`               |
+| `.g-md-3`, `.gx-md-3`        | `.md:g-3`, `.md:gx-3`        |
+| `.g-col-md-4`                | `.md:g-col-4`                |
+| `.container-sm`              | `.sm:container`              |
+| `.navbar-expand-md`          | `.md:navbar-expand`          |
+| `.offcanvas-md`              | `.md:drawer`                 |
+| `.table-responsive-md`       | `.md:table-responsive`       |
+| `.list-group-horizontal-md`  | `.md:list-group-horizontal`  |
+| `.sticky-md-top`             | `.md:sticky-top`             |
+| `.vstack-md`                 | `.md:vstack`                 |
 | `.dialog-fullscreen-sm-down` | `.sm-down:dialog-fullscreen` |
-| `.d-print-none` | `.print:d-none` |
-| `.opacity-50-hover` | `.hover:opacity-50` |
+| `.d-print-none`              | `.print:d-none`              |
+| `.opacity-50-hover`          | `.hover:opacity-50`          |
 
 The prefix does not identify the query type. Utilities, grid columns, containers, drawers, and responsive tables use viewport queries. Stacks, CSS Grid columns, navbar expansion, horizontal list groups, card groups, and stacked tables use container queries. Add the query container that each component’s documentation requires.
 
@@ -103,38 +121,38 @@ Three components have been fully renamed. Find-and-replace these prefixes across
 
 #### Modal -> Dialog
 
-| Scope | v5 | v6 |
-| --- | --- | --- |
-| Classes | `.modal`, `.modal-header/body/footer/title` | `.dialog`, `.dialog-header/body/footer/title` |
-| Sizes | `.modal-sm/lg/xl/fullscreen` | `.dialog-sm/lg/xl/fullscreen` |
+| Scope      | v5                                                  | v6                                                    |
+| ---------- | --------------------------------------------------- | ----------------------------------------------------- |
+| Classes    | `.modal`, `.modal-header/body/footer/title`         | `.dialog`, `.dialog-header/body/footer/title`         |
+| Sizes      | `.modal-sm/lg/xl/fullscreen`                        | `.dialog-sm/lg/xl/fullscreen`                         |
 | Data attrs | `data-bs-toggle="modal"`, `data-bs-dismiss="modal"` | `data-bs-toggle="dialog"`, `data-bs-dismiss="dialog"` |
-| JS export | `Modal` | `Dialog` |
-| Events | `*.bs.modal` | `*.bs.dialog` |
-| CSS vars | `--modal-*` | `--dialog-*` |
-| Body class | `.modal-open` on `<body>` | `.dialog-open` on `<html>` |
+| JS export  | `Modal`                                             | `Dialog`                                              |
+| Events     | `*.bs.modal`                                        | `*.bs.dialog`                                         |
+| CSS vars   | `--modal-*`                                         | `--dialog-*`                                          |
+| Body class | `.modal-open` on `<body>`                           | `.dialog-open` on `<html>`                            |
 
 Remove `.modal-dialog` and `.modal-content` wrappers entirely — see Step 3.
 
 #### Offcanvas -> Drawer
 
-| Scope | v5 | v6 |
-| --- | --- | --- |
-| Classes | `.offcanvas`, `.offcanvas-start/end/top/bottom/header/body/title` | `.drawer`, `.drawer-start/end/top/bottom/header/body/title` |
-| Data attrs | `data-bs-toggle="offcanvas"`, `data-bs-dismiss="offcanvas"` | `data-bs-toggle="drawer"`, `data-bs-dismiss="drawer"` |
-| JS export | `Offcanvas` | `Drawer` |
-| Events | `*.bs.offcanvas` | `*.bs.drawer` |
-| CSS vars | `--offcanvas-*` | `--drawer-*` |
-| Sass | `$zindex-offcanvas` | `$zindex-drawer` |
+| Scope      | v5                                                                | v6                                                          |
+| ---------- | ----------------------------------------------------------------- | ----------------------------------------------------------- |
+| Classes    | `.offcanvas`, `.offcanvas-start/end/top/bottom/header/body/title` | `.drawer`, `.drawer-start/end/top/bottom/header/body/title` |
+| Data attrs | `data-bs-toggle="offcanvas"`, `data-bs-dismiss="offcanvas"`       | `data-bs-toggle="drawer"`, `data-bs-dismiss="drawer"`       |
+| JS export  | `Offcanvas`                                                       | `Drawer`                                                    |
+| Events     | `*.bs.offcanvas`                                                  | `*.bs.drawer`                                               |
+| CSS vars   | `--offcanvas-*`                                                   | `--drawer-*`                                                |
+| Sass       | `$zindex-offcanvas`                                               | `$zindex-drawer`                                            |
 
 #### Dropdown -> Menu
 
-| Scope | v5 | v6 |
-| --- | --- | --- |
-| Classes | `.dropdown-menu`, `.dropdown-item`, `.dropdown-divider`, `.dropdown-header` | `.menu`, `.menu-item`, `.menu-divider`, `.menu-header` |
-| Data attrs | `data-bs-toggle="dropdown"` | `data-bs-toggle="menu"` |
-| JS export | `Dropdown` | `Menu` |
-| Events | `*.bs.dropdown` | `*.bs.menu` |
-| Sass | `$zindex-dropdown` | `$zindex-menu` |
+| Scope      | v5                                                                          | v6                                                     |
+| ---------- | --------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Classes    | `.dropdown-menu`, `.dropdown-item`, `.dropdown-divider`, `.dropdown-header` | `.menu`, `.menu-item`, `.menu-divider`, `.menu-header` |
+| Data attrs | `data-bs-toggle="dropdown"`                                                 | `data-bs-toggle="menu"`                                |
+| JS export  | `Dropdown`                                                                  | `Menu`                                                 |
+| Events     | `*.bs.dropdown`                                                             | `*.bs.menu`                                            |
+| Sass       | `$zindex-dropdown`                                                          | `$zindex-menu`                                         |
 
 Also remove: `.dropdown-toggle` (no longer needed), `.dropdown` wrapper, `.dropdown-toggle-split`. See Step 3 for new markup.
 
@@ -142,12 +160,12 @@ Also remove: `.dropdown-toggle` (no longer needed), `.dropdown` wrapper, `.dropd
 
 Per-color classes are replaced by variant + `.theme-*` composition. Built-in theme keys are `primary`, `accent`, `success`, `danger`, `warning`, `info`, `inverse`, and `secondary`. Apply both classes to the same element.
 
-| v5 | v6 |
-| --- | --- |
-| `.btn-primary` | `class="btn-solid theme-primary"` |
+| v5                     | v6                                  |
+| ---------------------- | ----------------------------------- |
+| `.btn-primary`         | `class="btn-solid theme-primary"`   |
 | `.btn-outline-primary` | `class="btn-outline theme-primary"` |
-| `.alert-primary` | `class="alert theme-primary"` |
-| `.badge.bg-primary` | `class="badge theme-primary"` |
+| `.alert-primary`       | `class="alert theme-primary"`       |
+| `.badge.bg-primary`    | `class="badge theme-primary"`       |
 
 New button variants: `.btn-solid`, `.btn-outline`, `.btn-subtle`, `.btn-text`, `.btn-styled`, `.btn-link`.
 
@@ -161,21 +179,21 @@ Use `.placeholder-wave` for the standard loading animation. Replace `.placeholde
 
 ### Utility class renames
 
-| v5 | v6 |
-| --- | --- |
-| `.text-primary`, `.text-danger`, etc. | `.fg-primary`, `.fg-danger`, etc. |
-| `.text-muted` | `.fg-secondary` |
-| `.mh-*` | `.max-h-*` |
-| `.mw-*` | `.max-w-*` |
-| `.form-select` | `.form-control` (on `<select>`) |
-| `.clearfix` | `.d-flow-root` |
-| `.has-validation` | Remove (no longer needed) |
-| `.lh-base` | `.lh-md` |
-| `.text-bg-primary` | `class="bg-primary fg-contrast-primary"` |
+| v5                                    | v6                                                                                                         |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `.text-primary`, `.text-danger`, etc. | `.fg-primary`, `.fg-danger`, etc.                                                                          |
+| `.text-muted`                         | `.fg-secondary`                                                                                            |
+| `.mh-*`                               | `.max-h-*`                                                                                                 |
+| `.mw-*`                               | `.max-w-*`                                                                                                 |
+| `.form-select`                        | `.form-control` (on `<select>`)                                                                            |
+| `.clearfix`                           | `.d-flow-root`                                                                                             |
+| `.has-validation`                     | Remove (no longer needed)                                                                                  |
+| `.lh-base`                            | `.lh-md`                                                                                                   |
+| `.text-bg-primary`                    | `class="bg-primary fg-contrast-primary"`                                                                   |
 | `.link-primary`, `.link-danger`, etc. | `.theme-primary`, `.theme-danger`, etc. on the link (`:hover` only: v5 also changed the color on `:focus`) |
-| `.link-body-emphasis` | `.theme-inverse` on the link, or `.fg-body` for no hover color |
-| `.link-light`, `.link-dark` | `.fg-white`, `.fg-black` (no hover color) |
-| `.link-offset-*`, `.link-underline-*` | `.underline-offset-*`, `.underline-*` |
+| `.link-body-emphasis`                 | `.theme-inverse` on the link, or `.fg-body` for no hover color                                             |
+| `.link-light`, `.link-dark`           | `.fg-white`, `.fg-black` (no hover color)                                                                  |
+| `.link-offset-*`, `.link-underline-*` | `.underline-offset-*`, `.underline-*`                                                                      |
 
 Remove `.display-1` through `.display-6` and `.lead`. Compose their styles with `.fs-*` and `.fw-*` utilities. Review `.bg-light`, `.bg-dark`, and `.bg-body-*`; use the v6 neutral surfaces and color modes described in the migration guide.
 
@@ -183,14 +201,14 @@ Remove `.display-1` through `.display-6` and `.lead`. Compose their styles with 
 
 v6 replaces the numeric scale with t-shirt sizes (ascending). The full v6 scale is `xs sm md lg xl 2xl 3xl 4xl 5xl 6xl`. The rem values below are the **v5** sizes, shown only to help you match each class.
 
-| v5 (size) | v6 |
-| --- | --- |
-| `.fs-1` (2.5rem) | `.fs-4xl` |
-| `.fs-2` (2rem) | `.fs-3xl` |
+| v5 (size)         | v6        |
+| ----------------- | --------- |
+| `.fs-1` (2.5rem)  | `.fs-4xl` |
+| `.fs-2` (2rem)    | `.fs-3xl` |
 | `.fs-3` (1.75rem) | `.fs-2xl` |
-| `.fs-4` (1.5rem) | `.fs-xl` |
-| `.fs-5` (1.25rem) | `.fs-lg` |
-| `.fs-6` (1rem) | `.fs-md` |
+| `.fs-4` (1.5rem)  | `.fs-xl`  |
+| `.fs-5` (1.25rem) | `.fs-lg`  |
+| `.fs-6` (1rem)    | `.fs-md`  |
 
 Note: in v6, `lg` and larger are **fluid `clamp()` values** that scale with the viewport between a min and a max (e.g. `4xl` is `clamp(2.25rem, 1.75rem + 2.5vw, 3rem)`); `xs`/`sm`/`md` stay fixed. So sizes won't match v5 exactly — the mapping preserves the relative scale, not the precise rem.
 
@@ -198,23 +216,23 @@ Note: in v6, `lg` and larger are **fluid `clamp()` values** that scale with the 
 
 Keys 2-5 have changed values. To preserve v5 spacing: `.p-2` (0.5rem) -> `.p-3`, `.p-3` (1rem) -> `.p-5`, `.p-4` (1.5rem) -> `.p-7`, `.p-5` (3rem) -> `.p-12`.
 
-| Key | v5 | v6 |
-| --- | --- | --- |
-| 2 | `0.5rem` | `0.375rem` |
-| 3 | `1rem` | `0.5rem` |
-| 4 | `1.5rem` | `0.75rem` |
-| 5 | `3rem` | `1rem` |
-| 6-12 | — | `1.25rem` through `3rem`, in `0.25rem` steps |
+| Key  | v5       | v6                                           |
+| ---- | -------- | -------------------------------------------- |
+| 2    | `0.5rem` | `0.375rem`                                   |
+| 3    | `1rem`   | `0.5rem`                                     |
+| 4    | `1.5rem` | `0.75rem`                                    |
+| 5    | `3rem`   | `1rem`                                       |
+| 6-12 | —        | `1.25rem` through `3rem`, in `0.25rem` steps |
 
 Negative margins are limited to `.ms--1`, `.ms--2`, `.me--1`, `.me--2` (`-0.25rem`, `-0.5rem`). v5's `.m*-n*` classes (e.g. `.mt-n1`, `.ms-n3`) are gone: use one of these or a custom style.
 
 ### Form validation
 
-| v5 | v6 |
-| --- | --- |
-| `.needs-validation` on `<form>` | `data-bs-validate` on `<form>` |
-| `.was-validated` via JS | Remove — `:user-invalid` handles it |
-| `<div class="valid-tooltip">` | `<div class="tooltip valid-tooltip">` |
+| v5                              | v6                                      |
+| ------------------------------- | --------------------------------------- |
+| `.needs-validation` on `<form>` | `data-bs-validate` on `<form>`          |
+| `.was-validated` via JS         | Remove — `:user-invalid` handles it     |
+| `<div class="valid-tooltip">`   | `<div class="tooltip valid-tooltip">`   |
 | `<div class="invalid-tooltip">` | `<div class="tooltip invalid-tooltip">` |
 
 ---
@@ -295,7 +313,17 @@ Replace Collapse JS with native `<details>`/`<summary>`. The `name` attribute cr
   <details class="accordion-item" name="myAccordion" open>
     <summary class="accordion-header">
       Item 1
-      <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+      <svg
+        class="accordion-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m2 5 6 6 6-6" />
+      </svg>
     </summary>
     <div class="accordion-body">Content</div>
   </details>
@@ -324,7 +352,7 @@ Remove `.dropdown` wrapper and `.dropdown-toggle`. Flatten `<ul><li><a>` to `<di
   <button class="btn dropdown-toggle" data-bs-toggle="dropdown">Menu</button>
   <ul class="dropdown-menu">
     <li><a class="dropdown-item" href="#">Action</a></li>
-    <li><hr class="dropdown-divider"></li>
+    <li><hr class="dropdown-divider" /></li>
     <li><a class="dropdown-item" href="#">Other</a></li>
   </ul>
 </div>
@@ -333,7 +361,7 @@ Remove `.dropdown` wrapper and `.dropdown-toggle`. Flatten `<ul><li><a>` to `<di
 <button class="btn-solid theme-secondary" data-bs-toggle="menu">Menu</button>
 <div class="menu">
   <a class="menu-item" href="#">Action</a>
-  <hr class="menu-divider">
+  <hr class="menu-divider" />
   <a class="menu-item" href="#">Other</a>
 </div>
 ```
@@ -356,13 +384,13 @@ Apply `.check` directly on the `<input>`. No wrapper and no inline SVG — the m
 ```html
 <!-- v5 -->
 <div class="form-check">
-  <input class="form-check-input" type="checkbox" id="check1">
+  <input class="form-check-input" type="checkbox" id="check1" />
   <label class="form-check-label" for="check1">Check me</label>
 </div>
 
 <!-- v6 -->
 <div class="form-field">
-  <input type="checkbox" id="check1" class="check">
+  <input type="checkbox" id="check1" class="check" />
   <label for="check1">Check me</label>
 </div>
 ```
@@ -372,14 +400,14 @@ Radio and switch equivalents:
 ```html
 <!-- v6 radio -->
 <div class="form-field">
-  <input type="radio" id="radio1" class="radio">
+  <input type="radio" id="radio1" class="radio" />
   <label for="radio1">Pick me</label>
 </div>
 
 <!-- v6 switch -->
 <div class="form-field">
   <div class="switch">
-    <input type="checkbox" id="switch1" role="switch" switch>
+    <input type="checkbox" id="switch1" role="switch" switch />
   </div>
   <label for="switch1">Toggle me</label>
 </div>
@@ -391,12 +419,12 @@ Input is now nested inside the label. `.btn-check` goes on the label. No `id`/`f
 
 ```html
 <!-- v5 -->
-<input type="checkbox" class="btn-check" id="toggle1" autocomplete="off">
+<input type="checkbox" class="btn-check" id="toggle1" autocomplete="off" />
 <label class="btn btn-outline-primary" for="toggle1">Toggle</label>
 
 <!-- v6 -->
 <label class="btn-check btn-solid theme-primary">
-  <input type="checkbox" autocomplete="off">
+  <input type="checkbox" autocomplete="off" />
   Toggle
 </label>
 ```
@@ -407,11 +435,11 @@ Input is now nested inside the label. `.btn-check` goes on the label. No `id`/`f
 
 ```html
 <!-- v5 -->
-<input type="range" class="form-range">
+<input type="range" class="form-range" />
 
 <!-- v6 -->
 <div class="form-range">
-  <input type="range" class="form-range-input">
+  <input type="range" class="form-range-input" />
 </div>
 ```
 
@@ -454,14 +482,14 @@ Replace global namespace access with imports:
 
 ```js
 // v5 — global namespace
-const tooltip = bootstrap.Tooltip.getOrCreateInstance(el)
+const tooltip = bootstrap.Tooltip.getOrCreateInstance(el);
 ```
 
 ```js
 // v6 — explicit import
-import { Tooltip } from './bootstrap.bundle.min.js'
+import { Tooltip } from "./bootstrap.bundle.min.js";
 
-const tooltip = Tooltip.getOrCreateInstance(el)
+const tooltip = Tooltip.getOrCreateInstance(el);
 ```
 
 Data API initialization still runs automatically after you add `type="module"`. Apply the component and data attribute renames in this skill. Bundler imports (`import { X } from 'bootstrap'`) work as before.
@@ -470,11 +498,11 @@ The bundled build includes Floating UI and Vanilla Calendar Pro. The standalone 
 
 ### Renamed JS exports
 
-| v5 | v6 |
-| --- | --- |
-| `Modal` | `Dialog` |
+| v5          | v6       |
+| ----------- | -------- |
+| `Modal`     | `Dialog` |
 | `Offcanvas` | `Drawer` |
-| `Dropdown` | `Menu` |
+| `Dropdown`  | `Menu`   |
 
 ### Popper -> Floating UI
 
@@ -502,11 +530,11 @@ Bootstrap’s source is now TypeScript. The package includes type declarations, 
 
 ```js
 // v5
-document.querySelectorAll('.needs-validation')
-form.classList.add('was-validated')
+document.querySelectorAll(".needs-validation");
+form.classList.add("was-validated");
 
 // v6
-document.querySelectorAll('form[data-bs-validate]')
+document.querySelectorAll("form[data-bs-validate]");
 // Remove the was-validated line entirely
 ```
 
@@ -516,36 +544,36 @@ document.querySelectorAll('form[data-bs-validate]')
 
 ### Renamed files
 
-| v5 | v6 |
-| --- | --- |
-| `_variables.scss` | `_config.scss` |
-| `_variables-dark.scss` | Removed (merged into `_theme.scss`) |
-| `_maps.scss` | Removed |
-| `_placeholders.scss` | `_placeholder.scss` |
-| `_spinners.scss` | `_spinner.scss` |
-| `_form-check.scss` | `_check.scss`, `_radio.scss`, `_switch.scss` |
-| `mixins/_forms.scss` | `mixins/_form-validation.scss` |
-| `forms/_form-variables.scss` | Removed |
-| `vendor/_rfs.scss` | Removed |
+| v5                           | v6                                           |
+| ---------------------------- | -------------------------------------------- |
+| `_variables.scss`            | `_config.scss`                               |
+| `_variables-dark.scss`       | Removed (merged into `_theme.scss`)          |
+| `_maps.scss`                 | Removed                                      |
+| `_placeholders.scss`         | `_placeholder.scss`                          |
+| `_spinners.scss`             | `_spinner.scss`                              |
+| `_form-check.scss`           | `_check.scss`, `_radio.scss`, `_switch.scss` |
+| `mixins/_forms.scss`         | `mixins/_form-validation.scss`               |
+| `forms/_form-variables.scss` | Removed                                      |
+| `vendor/_rfs.scss`           | Removed                                      |
 
 ### Renamed variables and functions
 
-| v5 | v6 |
-| --- | --- |
-| `$grid-breakpoints` | `$breakpoints` |
-| `$border-radius`, `$border-radius-sm/lg/xl/xxl`, `$border-radius-pill` | Removed — see the radius scale below |
-| `$text-muted` | Use secondary color |
-| `$hr-bg-color` | `$hr-border-color` |
-| `$hr-height` | `$hr-border-width` |
-| `$zindex-dropdown` | `$zindex-menu` |
-| `$zindex-offcanvas` | `$zindex-drawer` |
-| `$form-validation-states` | `$validation-states` |
-| `$btn-close-white-filter` | Removed — icon uses `currentcolor` |
-| `$enable-negative-margins` | Removed — negative margins are always generated; customize `$negative-spacers` |
-| `add()` / `subtract()` | `calc()` |
-| `breakpoint-infix()` | `breakpoint-prefix()` (returns `"md\:"` not `"-md"`) |
-| `$infix` (in loop mixins) | `$prefix` |
-| `$prefix` (CSS var prefix) | Removed — use PostCSS instead |
+| v5                                                                     | v6                                                                             |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `$grid-breakpoints`                                                    | `$breakpoints`                                                                 |
+| `$border-radius`, `$border-radius-sm/lg/xl/xxl`, `$border-radius-pill` | Removed — see the radius scale below                                           |
+| `$text-muted`                                                          | Use secondary color                                                            |
+| `$hr-bg-color`                                                         | `$hr-border-color`                                                             |
+| `$hr-height`                                                           | `$hr-border-width`                                                             |
+| `$zindex-dropdown`                                                     | `$zindex-menu`                                                                 |
+| `$zindex-offcanvas`                                                    | `$zindex-drawer`                                                               |
+| `$form-validation-states`                                              | `$validation-states`                                                           |
+| `$btn-close-white-filter`                                              | Removed — icon uses `currentcolor`                                             |
+| `$enable-negative-margins`                                             | Removed — negative margins are always generated; customize `$negative-spacers` |
+| `add()` / `subtract()`                                                 | `calc()`                                                                       |
+| `breakpoint-infix()`                                                   | `breakpoint-prefix()` (returns `"md\:"` not `"-md"`)                           |
+| `$infix` (in loop mixins)                                              | `$prefix`                                                                      |
+| `$prefix` (CSS var prefix)                                             | Removed — use PostCSS instead                                                  |
 
 ### Border radius scale
 
@@ -554,7 +582,7 @@ The `$border-radius-*` variables are gone. v6 uses a single base `$radius: .5rem
 ```scss
 // $radius lives in _config.scss, so configure that module before loading Bootstrap
 @use "bootstrap/scss/config" with (
-  $radius: .375rem // scales the whole map
+  $radius: 0.375rem // scales the whole map
 );
 @use "bootstrap/scss/bootstrap";
 ```
@@ -628,21 +656,21 @@ The `data-bs-spy="scroll"` markup and the `activate.bs.scrollspy` event are unch
 
 ### New components (didn't exist in v5)
 
-| Component | Trigger / hook | Purpose |
-| --- | --- | --- |
-| Combobox | `data-bs-toggle="combobox"` | Editable single or multiple selection and optional free entry, built on Menu |
-| Chip | `.chip` | Standalone tag / token presentation |
-| Datepicker | `data-bs-toggle="datepicker"` | Date picker (peer dep `vanilla-calendar-pro`) |
-| Range | `.form-range` (+ `data-bs-bubble`, ticks) | Enhanced range slider with a value bubble |
-| Strength | `data-bs-strength` | Password-strength meter |
-| OTP input | `data-bs-otp` | One-time-code input |
-| Nav overflow | `.nav-overflow` wrapper around a `.nav` | Collapses overflowing nav items into a menu |
-| Toggler | `data-bs-toggle="toggler"` | Generic class/attribute toggler |
-| Submenu | `.submenu` (within Menu) | Nested menus (`submenuTrigger`, `submenuDelay`) |
-| Stepper | `.stepper` | Multi-step workflow (CSS-only) |
-| Avatar | `.avatar` | Avatars with sizes, status, `.avatar-stack` (CSS-only) |
-| Form adorn | `.form-adorn` | Icon/text decoration on inputs (CSS-only) |
-| Prose | `.prose` / `.not-prose` | Rich-typography scoping (CSS-only) |
+| Component    | Trigger / hook                            | Purpose                                                                      |
+| ------------ | ----------------------------------------- | ---------------------------------------------------------------------------- |
+| Combobox     | `data-bs-toggle="combobox"`               | Editable single or multiple selection and optional free entry, built on Menu |
+| Chip         | `.chip`                                   | Standalone tag / token presentation                                          |
+| Datepicker   | `data-bs-toggle="datepicker"`             | Date picker (peer dep `vanilla-calendar-pro`)                                |
+| Range        | `.form-range` (+ `data-bs-bubble`, ticks) | Enhanced range slider with a value bubble                                    |
+| Strength     | `data-bs-strength`                        | Password-strength meter                                                      |
+| OTP input    | `data-bs-otp`                             | One-time-code input                                                          |
+| Nav overflow | `.nav-overflow` wrapper around a `.nav`   | Collapses overflowing nav items into a menu                                  |
+| Toggler      | `data-bs-toggle="toggler"`                | Generic class/attribute toggler                                              |
+| Submenu      | `.submenu` (within Menu)                  | Nested menus (`submenuTrigger`, `submenuDelay`)                              |
+| Stepper      | `.stepper`                                | Multi-step workflow (CSS-only)                                               |
+| Avatar       | `.avatar`                                 | Avatars with sizes, status, `.avatar-stack` (CSS-only)                       |
+| Form adorn   | `.form-adorn`                             | Icon/text decoration on inputs (CSS-only)                                    |
+| Prose        | `.prose` / `.not-prose`                   | Rich-typography scoping (CSS-only)                                           |
 
 ### Removed / changed internals
 
@@ -663,7 +691,7 @@ The `data-bs-spy="scroll"` markup and the `activate.bs.scrollspy` event are unch
    - `btn-primary`, `btn-outline-` (should use `.btn-solid .theme-*`)
    - `.text-primary`, `.text-danger` (should be `.fg-*`)
    - `@import` in Sass (should be `@use`)
-   - bare Bootstrap variables, functions, or mixins after `@use "bootstrap/scss/bootstrap"` (add the `bootstrap.` namespace, or load Bootstrap with `as *`)   - `form-select` (should be `form-control`)
+   - bare Bootstrap variables, functions, or mixins after `@use "bootstrap/scss/bootstrap"` (add the `bootstrap.` namespace, or load Bootstrap with `as *`) - `form-select` (should be `form-control`)
    - `was-validated`, `needs-validation` (should be `data-bs-validate`)
    - `popperConfig` (should be `floatingConfig`)
    - `form-check` (should be `check`, `radio`, or `switch`)

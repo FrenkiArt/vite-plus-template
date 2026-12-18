@@ -38,17 +38,27 @@ Add Bootstrap's CSS in `<head>` and the JS bundle before the closing `</body>`. 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bootstrap demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+      crossorigin="anonymous"
+    />
   </head>
   <body>
     <div class="container py-4 px-3 mx-auto">
       <h1>Hello, Bootstrap!</h1>
       <button class="btn-solid theme-primary">Primary button</button>
     </div>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-nvTESlo+YEEQtV+0niyh4qcsYAnwWHXQnIVFwYe7SwYQQyxkTkdWxkcGkhyraa5E" crossorigin="anonymous"></script>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-nvTESlo+YEEQtV+0niyh4qcsYAnwWHXQnIVFwYe7SwYQQyxkTkdWxkcGkhyraa5E"
+      crossorigin="anonymous"
+    ></script>
   </body>
 </html>
 ```
@@ -59,14 +69,19 @@ To load Floating UI and Vanilla Calendar Pro separately (smaller payload), use t
 
 ```html
 <script type="importmap">
-{
-  "imports": {
-    "@floating-ui/dom": "https://cdn.jsdelivr.net/npm/@floating-ui/dom/+esm",
-    "vanilla-calendar-pro": "https://cdn.jsdelivr.net/npm/vanilla-calendar-pro/+esm"
+  {
+    "imports": {
+      "@floating-ui/dom": "https://cdn.jsdelivr.net/npm/@floating-ui/dom/+esm",
+      "vanilla-calendar-pro": "https://cdn.jsdelivr.net/npm/vanilla-calendar-pro/+esm"
+    }
   }
-}
 </script>
-<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.min.js" integrity="sha384-wGZcuA/a1tAECVtTlosaRE/NJbXzzkIgFwA3gIghQGd9C3ENH3UQtKHseJPjUa2w" crossorigin="anonymous"></script>
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.min.js"
+  integrity="sha384-wGZcuA/a1tAECVtTlosaRE/NJbXzzkIgFwA3gIghQGd9C3ENH3UQtKHseJPjUa2w"
+  crossorigin="anonymous"
+></script>
 ```
 
 For a CDN setup you're done — skip to **Step 5: Verify**.
@@ -99,7 +114,7 @@ Customize tokens with the `with ()` syntax. Only include the keys you want to ch
 ```scss
 @use "bootstrap/scss/bootstrap" with (
   $root-tokens: (
-    --border-radius: .25rem,
+    --border-radius: 0.25rem,
     --spacer: 1.5rem,
   )
 );
@@ -114,13 +129,13 @@ Compile the Sass to CSS with a `--load-path=node_modules` so `bootstrap` resolve
 Bootstrap 6 JavaScript is ESM-only. Import all plugins onto a `bootstrap` object:
 
 ```js
-import * as bootstrap from 'bootstrap'
+import * as bootstrap from "bootstrap";
 ```
 
 Or import only what you need for automatic tree-shaking:
 
 ```js
-import { Tooltip, Toast, Popover } from 'bootstrap'
+import { Tooltip, Toast, Popover } from "bootstrap";
 ```
 
 You can also import a single plugin directly from its file under `bootstrap/js/dist/`.
