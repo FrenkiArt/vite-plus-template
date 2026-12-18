@@ -21,7 +21,7 @@
     "@vituum/vite-plugin-nunjucks": "^2.0.1",
     "autoprefixer": "^10.5.4",
     "postcss": "^8.5.26",
-    "rollup-plugin-visualizer": "^7.0.1",
+    "rollup-plugin-visualizer": "^7.3.0",
     "sass": "^1.102.0",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
     "vite-plugin-compression": "^0.5.1",
