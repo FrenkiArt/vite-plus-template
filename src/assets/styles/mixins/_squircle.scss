@@ -1,4 +1,5 @@
 @use "sass:math";
+@use "sass:meta";
 
 // Функция адаптивного множителя
 // $r — обычный border-radius
@@ -6,6 +7,18 @@
 // по умолчанию 40px
 
 @function squircle-k($r, $max-br: 40px) {
+  @if meta.type-of($r) != "number" or meta.type-of($max-br) != "number" {
+    @error "squircle-k: $r and $max-br must be numbers.";
+  }
+
+  @if $max-br <= 0 {
+    @error "squircle-k: $max-br must be greater than zero.";
+  }
+
+  @if math.unit($r) != math.unit($max-br) {
+    @error "squircle-k: $r and $max-br must use the same unit.";
+  }
+
   // нормализуем радиус в диапазон 0–1
   $t: math.div($r, $max-br);
 
@@ -20,13 +33,27 @@
   @return 1.75 + (0.3 * $t);
 }
 
-// Миксин сглаживания
-@mixin smooth-br($br, $max-br: 40px) {
+// Миксин сглаживания.
+// $br — Sass-значение или CSS-переменная.
+// Для CSS-переменной передайте безразмерный коэффициент $k:
+// @include smooth-br(var(--btn-border-radius), $k: 1.84);
+@mixin smooth-br($br, $max-br: 40px, $k: null) {
   border-radius: $br;
 
   @supports (corner-shape: squircle) {
-    $k: squircle-k($br, $max-br);
+    $factor: $k;
+
+    @if $factor == null {
+      @if meta.type-of($br) != "number" {
+        @error "smooth-br: pass a unitless $k when $br is not a Sass number.";
+      }
+
+      $factor: squircle-k($br, $max-br);
+    } @else if meta.type-of($factor) != "number" or math.unit($factor) != "" {
+      @error "smooth-br: $k must be a unitless number.";
+    }
+
     corner-shape: squircle;
-    border-radius: calc(#{$br} * #{$k});
+    border-radius: calc(#{$br} * #{$factor});
   }
 }

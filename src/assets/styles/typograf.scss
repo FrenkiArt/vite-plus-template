@@ -85,6 +85,7 @@ h6,
 }
 
 // Russian editorial dashes for plain and explicitly tight lists.
+// Unclassed UL = editorial dash list; utility classes opt out.
 ul:not([class]),
 ul.tight {
   padding-inline-start: 1.3em;

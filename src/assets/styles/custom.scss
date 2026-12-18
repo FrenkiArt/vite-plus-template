@@ -19,7 +19,11 @@ $accent-contrast: accent.contrast($accent-color);
 @forward "bootstrap/scss/banner";
 
 @forward "bootstrap/scss/config" with (
+  //$enable-rounded: true,
+  $enable-shadows: false,
+  $enable-gradients: false,
   $enable-smooth-scroll: false,
+  $enable-cssgrid: false,
   $enable-deprecation-messages: false,
   $border-width: 0.5px,
   $breakpoints: (
