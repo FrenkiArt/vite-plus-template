@@ -63,8 +63,10 @@ vite-template/
 │ ├── assets/
 │ │ ├── styles/
 │ │ │ ├── main.scss
-│ │ │ ├── custom-bootstrap.scss
-│ │ │ ├── custom-variables.scss
+│ │ │ ├── custom.scss
+│ │ │ ├── typograf.scss
+│ │ │ ├── prose.scss
+│ │ │ ├── fluid.scss
 │ │ │ └── ...
 │ │ └── js/
 │ │ ├── main.js
@@ -130,6 +132,18 @@ fill: currentColor;
 stroke: currentColor;
 vertical-align: middle;
 }
+
+---
+
+## Типографика и prose
+
+- `$font-sizes` в `custom.scss` — единая шкала размеров для обычных заголовков и статей.
+- `$spacers`: `0–5` фиксированные, `6–12` мягко адаптивные через `fluid.size()`; responsive-классы вроде `p-4 md:p-7` работают без дополнительных fluid utilities.
+- `typograf.scss` задаёт weight, line-height и letter-spacing заголовков. Обычные `ul` и `ul.tight` получают русские длинные тире.
+- Между пунктами обычных списков используется `1lh`, у `.tight` — `0.66lh`. В `.prose` `initTightLists()` также автоматически помечает однострочные списки классом `.tight`.
+- Bootstrap `.prose` отвечает за базовую статью, а `prose.scss` — за `.attach-next`, `.attach-prev` и особые соседние отступы.
+- Общий отступ в `.prose` задаётся через `gap` (по умолчанию `1rem`). Особые отступы компенсируют его формулой `calc(желаемый отступ - var(--content-gap))`.
+- Для `--prose-flow` следует использовать фиксированную длину, например `1rem`: относительный `lh` вычисляется отдельно на родителе и детях и не подходит для компенсации.
 
 ---
 

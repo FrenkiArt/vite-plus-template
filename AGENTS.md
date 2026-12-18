@@ -4,35 +4,38 @@
 
 - Версия зафиксирована: **6.0.0-alpha.2**.
 - Официальные skills установлены в `.agents/skills`; lockfile — `skills-lock.json`.
-- Bootstrap собирается из Sass в `custom-bootstrap.scss` через `@use` и token maps.
+- Bootstrap собирается из Sass в `custom.scss` через `@forward` и token maps; проектные стили подключаются в `main.scss`.
 - Responsive/state классы используют prefix: `md:col-6`, `lg:d-none`, `hover:opacity-50`.
 - Цвета задаются через `.theme-*`; текстовые цвета — через `.fg-*`.
 - Sass source использует unprefixed CSS tokens: `--primary-base`, `--bg-body`, `--fg-body`, а не старые `--bs-*`.
 - Офлайн-справка и обновление skills: `npx skills update`.
 - Swiper, LightGallery и RFS — нужные пользователю зависимости, не удалять при чистке. RFS подключён в `style.scss` и используется через `@include rfs(...)`.
 
-## Система заголовков (custom-variables.scss)
+## Система заголовков (`custom.scss` + `typograf.scss`)
 
-| Элемент   | Размер         | Weight | line-height | letter-spacing |
-| --------- | -------------- | ------ | ----------- | -------------- |
-| `h1, .h1` | 3.5rem (56px)  | 300    | 1.143       | -0.045em       |
-| `h2, .h2` | 2.5rem (40px)  | 500    | 1.2         | -0.035em       |
-| `h3, .h3` | 2rem (32px)    | 600    | 1.25        | -0.01em        |
-| `h4, .h4` | 1.5rem (24px)  | 700    | 1.333       | normal         |
-| `h5, .h5` | 1.25rem (20px) | 700    | 1.2         | normal         |
-| `h6, .h6` | 1rem (16px)    | 700    | 1.5         | normal         |
-| `.lead`   | 1.25rem (20px) | 300    | 1.2         | —              |
+Размеры задаются единой картой `$font-sizes` в `custom.scss`; обычные заголовки и `.prose` используют одни и те же tokens. Weight, line-height и letter-spacing задаются в `typograf.scss`, без старого RFS.
+
+| Элемент   | Size token       | Weight | line-height | letter-spacing |
+| --------- | ---------------- | ------ | ----------- | -------------- |
+| `h1, .h1` | `--font-size-3xl` | 300    | 1.143       | -0.045em       |
+| `h2, .h2` | `--font-size-2xl` | 500    | 1.2         | -0.035em       |
+| `h3, .h3` | `--font-size-xl`  | 600    | 1.25        | -0.01em        |
+| `h4, .h4` | `--font-size-lg`  | 700    | 1.333       | normal         |
+| `h5, .h5` | `--font-size-md`  | 700    | 1.2         | normal         |
+| `h6, .h6` | `--font-size-sm`  | 700    | 1.5         | normal         |
 
 ## Вертикальный ритм
 
-- Шаг базовой сетки: **8px**
-- `$paragraph-margin-bottom: 1.5rem`
-- Заголовки и `.lead`: `margin-bottom: 1.5rem`
-- `:last-child` сбрасывает отступ у `p, .lead, li, figure, blockquote, .blockquote, .blockquote-footer`
+- `$spacer: 1rem`; шкала `$spacers` выведена в `custom.scss`.
+- Значения `0–5` фиксированные, `6–12` fluid через `fluid.size()`: минимум 80% на `20rem`, полный размер на `80rem`.
+- Paragraph margin: `var(--spacer)`; heading margin: `var(--spacer-2)`.
+- Старые RFS margins и псевдоэлементный fallback для `text-box` из активной типографики удалены.
 
-## text-box
+## Списки
 
-Все текстовые элементы получают `text-box: trim-both ex alphabetic` в `@supports`. Chrome 133+, Safari 18.2+, Edge 133+.
+- Обычные `ul` без класса и `ul.tight` используют длинное тире через `::marker`; classed component lists не затрагиваются.
+- Между пунктами обычных списков: `1lh`; у `.tight`: `0.66lh`.
+- `initTightLists(".prose")` в `my.js` автоматически добавляет `.tight`, если все пункты однострочные; класс можно задавать и вручную.
 
 ## Кнопки и инпуты
 
@@ -40,13 +43,15 @@
 - `$btn-padding-y: calc($input-btn-padding-y + 0.478rem)` — компенсация text-box
 - Оба компонента одной высоты (~48px)
 
-## Prose (prose.scss)
+## Prose (`Bootstrap content/prose` + `prose.scss`)
 
-- Контейнер `.prose` для статейного контента
-- `> * + * { margin-block-start: 1lh }`
-- `.attach-next` / `.attach-prev` — для изображений, привязанных к соседнему контенту
-- Списки: `ul, ol { padding-left: 1.3em }`, `.tight` класс для уменьшенных отступов
-- `initTightLists(".prose")` в `my.js`
+- Bootstrap отвечает за базовый article-контент, `prose.scss` — за проектный ритм и attachments.
+- Общий ритм: flex `gap: var(--content-gap)`; `--content-gap: var(--prose-flow, var(--spacer))`, по умолчанию `1rem`.
+- Базовые margins прямых детей сброшены с специфичностью, соответствующей Bootstrap `:not([class])`.
+- `.attach-next` / `.attach-prev` и особые соседние пары используют `margin-block-start: calc(желаемый отступ - var(--content-gap))`; итог равен `gap + margin`.
+- Для корректной компенсации `--prose-flow` должен быть фиксированной длиной вроде `1rem`, а не элементно-зависимым `lh`.
+- Размеры заголовков внутри `.prose` привязаны к общей `$font-sizes`.
+- Русские маркеры и `.tight` описаны в разделе «Списки».
 
 ## Scroll-анимации (GSAP + ScrollTrigger)
 
