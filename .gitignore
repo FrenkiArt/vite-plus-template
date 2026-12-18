@@ -40,5 +40,8 @@ qwen-local.bat
 .env.local
 .env.*.local
 
+# Local mirror of .agents/skills (symlinks/junctions)
+.claude/skills/
+
 .cache
 .temp
