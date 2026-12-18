@@ -246,6 +246,23 @@ $accent-contrast: accent.contrast($accent-color);
     --accordion-transition-timing: var(--transition-timing-control),
     --accordion-panel-transition-duration: 0.3s,
     --accordion-panel-transition-timing: var(--transition-timing-overlay),
+    //--accordion-border-color: var(--border-color),
+    --accordion-border-width: 0,
+    //--accordion-border-radius: var(--accordion-radius, var(--radius-7)),
+    //--accordion-gap: var(--spacer-2),
+    --accordion-gap: 0.75em,
+    //--accordion-btn-color: var(--fg-2),
+    //--accordion-btn-bg: var(--bg-body),
+    --accordion-btn-icon-width: 1em,
+    --accordion-btn-color: var(--fg-body),
+    --accordion-active-color: var(--primary-base),
+    /* --accordion-active-color: light-dark(
+      color-mix(in oklch, var(--primary-base) 66%, var(--black)),
+      color-mix(in oklch, var(--primary-base) 33%, var(--white))
+    ), */
+    //--accordion-active-bg: var(--bg-2),
+    --accordion-active-bg: var(--bg-body),
+    --accordion-radius: 0,
   ),
 );
 //@forward "bootstrap/scss/alert";

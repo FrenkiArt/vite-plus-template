@@ -1,0 +1,36 @@
+// Free-flowing project accordion: do not clip item content for rounded corners.
+.accordion-gap > .accordion-item {
+  overflow: visible;
+}
+
+.accordion-header {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -0.375em -0.25em;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6) {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-block-end: 0;
+    color: inherit;
+    overflow-x: clip;
+    overflow-y: visible;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .accordion-icon {
+    margin-inline-start: 0.5em;
+    translate: 0 -0.125em;
+    margin-bottom: 0;
+  }
+}
+
+.accordion-body {
+  position: relative;
+  z-index: 1;
+}
