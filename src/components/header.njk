@@ -22,18 +22,24 @@
               {% for item in menu2 %}{% if not item.hidden %}
               <li class="nav-item">
                 {% if item.url == pageUrl %}
-                <span class="nav-link active{{ ' ' + item.class if item.class }}" aria-current="page">{{ item.title }}</span>
+                <span class="nav-link glass-chip active{{ ' ' + item.class if item.class }}" aria-current="page">{{ item.title }}</span>
                 {% else %}
-                <a class="nav-link{{ ' ' + item.class if item.class }}" href="{{ item.url }}" {% if item.dismiss %}data-bs-dismiss="drawer"{% endif %}>{{ item.title }}</a>
+                <a class="nav-link glass-chip{{ ' ' + item.class if item.class }}" href="{{ item.url }}" {% if item.dismiss %}data-bs-dismiss="drawer"{% endif %}>{{ item.title }}</a>
                 {% endif %}
               </li>
               {% endif %}{% endfor %}
             </ul>
           </div>
 
-          <a href="tel:{{ contacts.phone_link }}" class="d-inline-block text-nowrap fw-semibold lg:me-3">
+          {# <a href="tel:{{ contacts.phone_link }}" class="glass-chip d-inline-block text-nowrap fw-semibold px-2 py-1 lg:me-3">
             {{ contacts.phone_display }}
-          </a>
+          </a> #}
+
+          <div class="scale-wrapper">
+            <a href="tel:{{ contacts.phone_link }}" class="btn btn-subtle theme-secondary lg:me-0 px-4">
+              {{ contacts.phone_display }}
+            </a>
+          </div>
 
           <div class="hstack gap-1 md:gap-3 flex-wrap lg:flex-nowrap">
             <div class="scale-wrapper">
@@ -64,7 +70,7 @@
         </div>
       </dialog>
 
-      <a href="tel:{{ contacts.phone_link }}" class="d-inline-block lg:d-none text-nowrap ms-auto me-4 fw-semibold">
+      <a href="tel:{{ contacts.phone_link }}" class="glass-chip d-inline-block lg:d-none text-nowrap ms-auto me-4 fw-semibold px-2 py-1">
         {{ contacts.phone_display }}
       </a>
 

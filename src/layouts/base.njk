@@ -99,6 +99,7 @@
     {% endblock %}
   </head>
   <body id="body">
+    <div class="veil-top" aria-hidden="true"></div>
     {% include "components/header.njk" %}
     {% include "components/sec-nav.njk" %}
 
@@ -108,6 +109,8 @@
     <div class="py-5">{# Спейсер снизу перед футером #}</div>
     {% include "components/bottom-nav.njk" %}
     {% include "components/footer.njk" %}
+
+    <div class="veil-bottom" aria-hidden="true"></div>
 
     <script defer type="module" src="/src/main.js"></script>
   </body>

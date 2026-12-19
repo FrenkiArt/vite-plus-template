@@ -5,6 +5,12 @@
   // Desired optical spacing between ordinary prose elements.
   --prose-flow: 1lh;
 
+  // Height of the fixed bottom fade (veil).
+  --veil-height: max(28vh, 220px);
+
+  // Height of the fixed top fade (veil).
+  --veil-top-height: 132px;
+
 
   // Swiper defaults.
   --swiper-theme-color: var(--primary-base);

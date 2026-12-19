@@ -17,8 +17,14 @@
     box-shadow: none;
   }
 
-  // Размытый полупрозрачный градиентный фон с мягким фирменным primary-оттенком (Frosted Glass)
-  &::before {
+  // Мягкое гало в цвет фона вокруг логотипа/названия, чтобы читалось поверх контента.
+  .navbar-brand {
+    filter: drop-shadow(0 0 8px var(--bg-body)) drop-shadow(0 0 2px var(--bg-body));
+  }
+
+  // Модификатор: размытый полупрозрачный градиентный фон с мягким фирменным
+  // primary-оттенком (Frosted Glass). Без класса фон у шапки отсутствует.
+  &--glass::before {
     content: "";
     position: absolute;
     inset: 0;
