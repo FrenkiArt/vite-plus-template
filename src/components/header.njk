@@ -6,7 +6,7 @@
         {{ logo.title | default('') }}
       </a>
 
-      <dialog class="drawer drawer-end" id="drawerNavbar" aria-labelledby="drawerNavbarLabel">
+      <dialog class="drawer drawer-end" id="drawerNavbar" aria-labelledby="drawerNavbarLabel" data-lenis-prevent>
         <div class="drawer-header">
           <h5 class="drawer-title" id="drawerNavbarLabel">Навигация</h5>
           <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Закрыть меню"></button>
@@ -33,7 +33,7 @@
 
           <div class="scale-wrapper">
 
-            <a href="tel:{{ contacts.phone_link }}" class="nav-link header-link d-inline-block text-nowrap fw-semibold px-2 py-1 lg:me-3 lg:ms-3">
+            <a href="tel:{{ contacts.phone_link }}" class="nav-link header-link d-inline-block text-nowrap fw-medium px-2 py-1 lg:me-3 lg:ms-3">
               {{ contacts.phone_display }}
             </a>
           </div>

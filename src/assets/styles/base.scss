@@ -55,7 +55,7 @@ svg {
 
 ::selection {
   color: var(--primary-contrast);
-  background: color-mix(in oklch, var(--primary-base) 90%, transparent);
+  background: color-mix(in oklch, var(--primary-base) 22%, transparent);
 }
 
 // Global page shell: allows the footer to stick to the bottom.

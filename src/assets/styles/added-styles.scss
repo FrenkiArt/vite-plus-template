@@ -154,3 +154,23 @@
 [data-gallery] [data-src] {
   cursor: zoom-in;
 }
+
+.btn-close.position-absolute {
+  position: absolute;
+}
+
+.mt--1 {
+  margin-block-start: calc(var(--spacer) * -0.25);
+}
+
+.mt--2 {
+  margin-block-start: calc(var(--spacer) * -0.5);
+}
+
+.order-drawer {
+  align-self: flex-start;
+}
+
+.drawer-start, .drawer-end {
+  max-width: 78%;
+}

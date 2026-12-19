@@ -1,36 +1,67 @@
-<dialog class="drawer drawer-end order-drawer" id="drawerOrder" aria-labelledby="drawerOrderLabel">
-  <div class="drawer-header">
-    <h2 class="drawer-title h5" id="drawerOrderLabel">Оставить заявку</h2>
-    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Закрыть форму заказа"></button>
+<dialog class="drawer drawer-end order-drawer" id="drawerOrder" aria-labelledby="drawerOrderLabel" data-lenis-prevent>
+  <button type="button" class="btn-close ms-auto mt-5 me-5 position-absolute top-0 end-0" data-bs-dismiss="drawer" aria-label="Закрыть форму заказа"></button>
+
+  <div class="drawer-header pb-4">
+    <h2 class="drawer-title h3" id="drawerOrderLabel">Оставить заявку</h2>
   </div>
 
-  <div class="drawer-body">
+  <div class="drawer-body pt-6">
     <form action="/thank-you/" method="post" class="vstack gap-3">
-      <div class="form-field">
-        <label class="form-label" for="orderName">Ваше имя</label>
-        <input type="text" class="form-control" id="orderName" name="name" autocomplete="name" required>
-      </div>
-
-      <div class="form-field">
-        <label class="form-label" for="orderEmail">Email</label>
-        <input type="email" class="form-control" id="orderEmail" name="email" autocomplete="email" required>
-      </div>
-
-      <div class="form-field">
-        <label class="form-label" for="orderPhone">Телефон</label>
-        <input type="tel" class="form-control" id="orderPhone" name="phone" autocomplete="tel" required>
-      </div>
-
-      <div class="form-field">
-        <input type="checkbox" class="check" id="orderConsent" name="consent" value="1" required>
-        <div class="form-field-content">
-          <label for="orderConsent">
-            Согласен на <a href="/privacy/">обработку персональных данных</a>
-          </label>
+      <div class="form-group gap-7">
+        <div class="form-field">
+          <label class="form-label" for="orderName">Ваше имя</label>
+          <input type="text" class="form-control" id="orderName" name="name" autocomplete="name" required>
         </div>
-      </div>
 
-      <button type="submit" class="btn btn-solid theme-primary w-100">Отправить заявку</button>
+        <div class="form-field">
+          <label for="orderEmail" class="form-label">Электронная почта</label>
+          <input type="email" class="form-control" id="orderEmail" name="email">
+          <div class="form-text lh-1 mt--1">
+          Никому не передаём вашу почту
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="orderPhone">Телефон</label>
+          <input type="tel" class="form-control" id="orderPhone" name="phone" autocomplete="tel" required>
+          <div class="form-text lh-1 mt--1">
+            Для обратной связи
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="fieldComment" class="form-label">Комментарий</label>
+          <textarea class="form-control" id="fieldComment" rows="2"></textarea>
+          <div class="form-text lh-1 mt--1">
+            Расскажите подробнее
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="fieldOverheadCheck" class="form-label">Согласие </label>
+
+          <input
+            type="checkbox"
+            id="fieldOverheadCheck"
+            class="check"
+            required
+          />
+
+          <div class="form-field-content gap-4">
+            <label for="fieldOverheadCheck" class="lh-1 pt-3">
+              Даю согласие на обработку персональных данных
+            </label>
+
+            <small class="form-text lh-1">
+              Прочитать
+              <a href="/consent/" target="_blank" rel="noopener">
+                условия согласия
+              </a>
+              .
+            </small>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-solid theme-primary w-100 mt-3">Отправить заявку</button>
+      </div>
     </form>
   </div>
 </dialog>
