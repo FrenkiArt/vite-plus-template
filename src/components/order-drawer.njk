@@ -21,11 +21,13 @@
         <input type="tel" class="form-control" id="orderPhone" name="phone" autocomplete="tel" required>
       </div>
 
-      <div class="form-check">
-        <input type="checkbox" class="form-check-input" id="orderConsent" name="consent" value="1" required>
-        <label class="form-check-label" for="orderConsent">
-          Согласен на <a href="/privacy/">обработку персональных данных</a>
-        </label>
+      <div class="form-field">
+        <input type="checkbox" class="check" id="orderConsent" name="consent" value="1" required>
+        <div class="form-field-content">
+          <label for="orderConsent">
+            Согласен на <a href="/privacy/">обработку персональных данных</a>
+          </label>
+        </div>
       </div>
 
       <button type="submit" class="btn btn-solid theme-primary w-100">Отправить заявку</button>
