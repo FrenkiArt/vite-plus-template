@@ -1,5 +1,5 @@
 import IMask from "imask";
-//import "bootstrap/js/dist/dialog";
+import "bootstrap/js/dist/dialog";
 import Drawer from "bootstrap/js/dist/drawer";
 import ScrollSpy from "bootstrap/js/dist/scrollspy";
 
@@ -19,9 +19,11 @@ const lenis = new Lenis({
 // Синхронизация Lenis + ScrollTrigger
 lenis.on("scroll", () => ScrollTrigger.update());
 
-// Стоп Lenis при открытии drawer, старт при закрытии
+// Стоп Lenis при открытии drawer/dialog, старт при закрытии
 document.addEventListener("show.bs.drawer", () => lenis.stop());
 document.addEventListener("hidden.bs.drawer", () => lenis.start());
+document.addEventListener("show.bs.dialog", () => lenis.stop());
+document.addEventListener("hidden.bs.dialog", () => lenis.start());
 
 // Закрытие drawer при клике по анкорной ссылке (#...),
 // затем скролл к цели через Lenis
