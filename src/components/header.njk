@@ -1,15 +1,15 @@
 <header id="header" class="header" data-sticky-smart>
-  <nav class="navbar lg:navbar-expand">
+  <nav class="navbar lg:navbar-expand" aria-label="Основная навигация">
     <div class="container">
       <a class="navbar-brand lg:d-none" href="{{ logo.link | default('') }}">
         <img src="{{ logo.url | default('') }}" alt="{{ logo.title | default('') }}" width="auto" height="auto" class="d-inline-block">
         {{ logo.title | default('') }}
       </a>
 
-      <dialog class="drawer drawer-start" id="drawerNavbar" aria-labelledby="drawerNavbarLabel">
+      <dialog class="drawer drawer-end" id="drawerNavbar" aria-labelledby="drawerNavbarLabel">
         <div class="drawer-header">
           <h5 class="drawer-title" id="drawerNavbarLabel">Навигация</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Закрыть меню"></button>
         </div>
         <div class="drawer-body d-flex flex-column lg:flex-row lg:align-items-center  gap-3">
           <a class="navbar-brand d-none lg:d-inline-block" href="{{ logo.link | default('') }}">
@@ -17,7 +17,7 @@
             {{ logo.title | default('') }}
           </a>
 
-          <div class="wrap-slider-nav flex-grow-1 mn-edge lg:mx-0  px-2 lg:px-0 lg:py-1" >
+          <div class="wrap-slider-nav wrap-slider-nav--blur flex-grow-1 mn-edge lg:mx-0  px-2 lg:px-0 lg:py-1" >
             <ul class="navbar-nav list-unstyled overflow-auto invisible-scrollbar-friendly horizontal-scroll" data-xscroll>
               {% for item in menu2 %}{% if not item.hidden %}
               <li class="nav-item">
@@ -31,50 +31,57 @@
             </ul>
           </div>
 
-          <form class="d-flex" role="search" style="min-width: 200px;">
-            <input class="form-control" type="search" placeholder="Search" aria-label="Search"/>
-            <button class="btn btn-outline theme-success d-none" type="submit">Искать</button>
-          </form>
-
-          <a href="tel:{{ contacts.phone_link }}" class="d-inline-block text-nowrap">
+          <a href="tel:{{ contacts.phone_link }}" class="d-inline-block text-nowrap fw-semibold lg:me-3">
             {{ contacts.phone_display }}
           </a>
 
-          <div class="hstack gap-1 flex-wrap lg:flex-nowrap">
+          <div class="hstack gap-1 md:gap-3 flex-wrap lg:flex-nowrap">
             <div class="scale-wrapper">
-              <button class="btn btn-subtle theme-secondary btn-icon" >
+              <button
+                type="button"
+                class="btn btn-subtle theme-secondary btn-icon"
+                data-bs-toggle="drawer"
+                data-bs-target="#drawerSearch"
+                aria-controls="drawerSearch"
+                aria-label="Открыть поиск"
+              >
                 <svg class="sprite-icon" aria-hidden="true" style="--width: 1.5rem; --height: 1.5rem;">
                   <use xlink:href="/assets/svg/spritemap.svg#search"></use>
                 </svg>
               </button>
             </div>
-            <div class="scale-wrapper">
-              <button class="btn btn-subtle theme-secondary btn-icon"  >
-                <svg class="sprite-icon" aria-hidden="true" style="--width: 1.5rem; --height: 1.5rem;">
-                  <use xlink:href="/assets/svg/spritemap.svg#javascript"></use>
-                </svg>
-              </button>
-            </div>
-            <div class="scale-wrapper">
-              <button class="btn btn-subtle theme-secondary btn-icon"  >
-                <svg class="sprite-icon" aria-hidden="true" style="--width: 1.5rem; --height: 1.5rem;">
-                  <use xlink:href="/assets/svg/spritemap.svg#burger"></use>
-                </svg>
-              </button>
-            </div>
 
-            <div class="scale-wrapper"><button type="button" class="btn btn-solid theme-primary">Заказать</button></div>
+            <div class="scale-wrapper">
+              <button
+                type="button"
+                class="btn btn-solid theme-primary"
+                data-bs-toggle="drawer"
+                data-bs-target="#drawerOrder"
+                aria-controls="drawerOrder"
+              >Заказать</button>
+            </div>
           </div>
         </div>
       </dialog>
 
-      <a href="tel:{{ contacts.phone_link }}" class="d-inline-block lg:d-none text-nowrap ms-auto me-4">
+      <a href="tel:{{ contacts.phone_link }}" class="d-inline-block lg:d-none text-nowrap ms-auto me-4 fw-semibold">
         {{ contacts.phone_display }}
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#drawerNavbar" aria-controls="drawerNavbar" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
+      <button
+        class="btn btn-subtle theme-secondary btn-icon navbar-toggler"
+        type="button"
+        data-bs-toggle="drawer"
+        data-bs-target="#drawerNavbar"
+        aria-controls="drawerNavbar"
+        aria-label="Открыть меню"
+      >
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
       </button>
+
     </div>
   </nav>
+
+  {% include "components/search-drawer.njk" %}
+  {% include "components/order-drawer.njk" %}
 </header>

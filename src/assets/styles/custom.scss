@@ -175,7 +175,7 @@ $accent-contrast: accent.contrast($accent-color);
   ),
   $theme-bgs: (
     "body": light-dark(
-      color-mix(in oklch, var(--white) 98%, var(--primary-base)),
+      color-mix(in oklch, var(--white) 99%, var(--primary-base)),
       color-mix(in oklch, var(--gray-975) 96%, var(--primary-base))
     ),
   ),

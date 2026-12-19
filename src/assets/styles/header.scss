@@ -1,0 +1,103 @@
+.navbar {
+  background-color: transparent;
+
+  .drawer,
+  .drawer-body,
+  .wrap-slider-nav {
+    min-width: 0;
+  }
+}
+
+.header  {
+  .navbar {
+    background-color: transparent;
+  }
+
+  &[data-sticky-smart].sticky-shadow {
+    box-shadow: none;
+  }
+
+  // Размытый полупрозрачный градиентный фон с мягким фирменным primary-оттенком (Frosted Glass)
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(249, 123, 6, 0.07) 0%,
+        rgba(249, 123, 6, 0.03) 45%,
+        rgba(249, 123, 6, 0) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(255, 255, 255, 0.78) 35%,
+        rgba(255, 255, 255, 0.45) 70%,
+        rgba(255, 255, 255, 0.1) 85%,
+        rgba(255, 255, 255, 0) 100%
+      );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    pointer-events: none;
+    transition: background 0.3s ease;
+  }
+}
+
+.search-drawer {
+  --drawer-height: auto;
+  margin-inline: auto;
+
+  .drawer-body {
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  @media (width >= 1024px) {
+    max-width: 960px;
+  }
+
+  @media (width >= 1280px) {
+    max-width: 1200px;
+  }
+
+  @media (width >= 1536px) {
+    max-width: 1440px;
+  }
+}
+
+.search-result {
+  display: block;
+  padding: var(--spacer-3);
+  color: var(--fg-body);
+  text-decoration: none;
+  background-color: var(--bg-body);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-5);
+  transition:
+    color 0.15s var(--transition-timing-control),
+    background-color 0.15s var(--transition-timing-control),
+    border-color 0.15s var(--transition-timing-control);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--fg-body);
+    text-decoration: none;
+    background-color: var(--bg-1);
+    border-color: var(--border-color-translucent);
+  }
+
+  &__title {
+    margin-bottom: var(--spacer-1);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__excerpt {
+    margin-bottom: 0;
+    color: var(--fg-2);
+    font-size: var(--font-size-sm);
+  }
+}

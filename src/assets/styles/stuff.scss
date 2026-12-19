@@ -96,26 +96,6 @@
   stroke-width: var(--stroke, 1.5);
 }
 
-.drawer-start {
-  max-width: 89%;
-
-  @media (width >= 992px) {
-    max-width: 100%;
-  }
-}
-
-@media (width >= 992px) {
-  .navbar .drawer,
-  .navbar .drawer-body,
-  .navbar .wrap-slider-nav {
-    min-width: 0;
-  }
-
-  .navbar .wrap-slider-nav {
-    margin-inline: 0;
-  }
-}
-
 .scale-wrapper {
   align-items: center;
   display: inline-flex;

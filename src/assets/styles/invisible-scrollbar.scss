@@ -34,12 +34,12 @@
   // Показываем ползунок при наведении ИЛИ когда элемент внутри получил фокус
   &:hover,
   &:focus-within {
-    scrollbar-color: var(--color-primary) #ffffff;
+    scrollbar-color: var(--primary-bg) var(--bg-body);
 
     // focus-within лучше, чем focus-visible, для этой задачи
     &::-webkit-scrollbar-thumb {
       // Делаем ползунок видимым
-      background-color: rgba(0, 0, 0, 0.4);
+      background-color: color-mix(in oklch, var(--fg-body) 40%, transparent);
     }
   }
 }
@@ -50,30 +50,55 @@
 
 .wrap-slider-nav {
   position: relative;
-  //background-color: pink;
   overflow: hidden;
 
-  &::before,
-  &::after {
-    //background-color: var(--bg-body);
-    content: "";
-    height: 100%;
-    position: absolute;
-    top: 0;
-    width: calc(var(--navbar-nav-link-padding-x) * 2);
-    z-index: 3;
+  // Модификатор: размытие у краёв (items blur under the edges, no color).
+  &--blur {
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: calc(var(--navbar-nav-link-padding-x) * 4);
+      z-index: 3;
+      pointer-events: none;
+      background: transparent;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    &::before {
+      left: 0;
+      mask-image: linear-gradient(to right, black 20%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, black 20%, transparent 100%);
+    }
+
+    &::after {
+      right: 0;
+      mask-image: linear-gradient(to left, black 20%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to left, black 20%, transparent 100%);
+    }
   }
 
-  &::before {
-    // left: 0;
-    left: calc(var(--navbar-nav-link-padding-x) * (0));
-    background-image: linear-gradient(to right, var(--bg-body) 0%, rgba(255, 255, 255, 0) 100%);
-  }
+  // Модификатор: плавное растворение у краёв в прозрачность (без blur).
+  &--fade {
+    --edge: calc(var(--navbar-nav-link-padding-x) * 4);
 
-  &::after {
-    // right: 0;
-    right: calc(var(--navbar-nav-link-padding-x) * (0));
-    background-image: linear-gradient(to left, var(--bg-body) 0%, rgba(255, 255, 255, 0) 100%);
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black var(--edge),
+      black calc(100% - var(--edge)),
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black var(--edge),
+      black calc(100% - var(--edge)),
+      transparent 100%
+    );
   }
 }
 
