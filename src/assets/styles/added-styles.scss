@@ -89,7 +89,7 @@
   z-index: 20;
   height: var(--veil-top-height);
   pointer-events: none;
-  background: linear-gradient(
+  background-image: linear-gradient(
     to bottom,
     var(--bg-body) 0%,
     color-mix(in oklch, var(--bg-body) 72.9%, transparent) 10%,
@@ -111,4 +111,42 @@
   left: 0;
   background-color: var(--white);
   z-index: 1050;
+}
+
+// Плавные переходы между страницами (многостраничная View Transitions API).
+@view-transition {
+  navigation: auto;
+}
+
+#page {
+  view-transition-name: page;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 100vw 0;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    translate: -100vw 0;
+  }
+}
+
+::view-transition-old(page) {
+  animation: page-out 0.75s ease-in-out both;
+}
+
+::view-transition-new(page) {
+  animation: page-in 0.75s ease-in-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(page),
+  ::view-transition-new(page) {
+    animation: none;
+  }
 }

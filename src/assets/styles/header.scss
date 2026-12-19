@@ -22,8 +22,28 @@
     filter: drop-shadow(0 0 8px var(--bg-body)) drop-shadow(0 0 2px var(--bg-body));
   }
 
+  // Модификатор: Вуаль вместо фона
+  // header--veil
+  &--veil {
+    background-image: linear-gradient(
+    to bottom,
+    var(--bg-body) 0%,
+    color-mix(in oklch, var(--bg-body) 72.9%, transparent) 10%,
+    color-mix(in oklch, var(--bg-body) 51.2%, transparent) 20%,
+    color-mix(in oklch, var(--bg-body) 34.3%, transparent) 30%,
+    color-mix(in oklch, var(--bg-body) 21.6%, transparent) 40%,
+    color-mix(in oklch, var(--bg-body) 12.5%, transparent) 50%,
+    color-mix(in oklch, var(--bg-body) 6.4%, transparent) 60%,
+    color-mix(in oklch, var(--bg-body) 2.7%, transparent) 70%,
+    color-mix(in oklch, var(--bg-body) 0.8%, transparent) 80%,
+    color-mix(in oklch, var(--bg-body) 0.1%, transparent) 90%,
+    transparent 100%
+  );
+  }
+
   // Модификатор: размытый полупрозрачный градиентный фон с мягким фирменным
   // primary-оттенком (Frosted Glass). Без класса фон у шапки отсутствует.
+  // header--glass
   &--glass::before {
     content: "";
     position: absolute;

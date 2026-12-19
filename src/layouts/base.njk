@@ -82,7 +82,7 @@
       />
 
       {# Фавикон и стили #}
-      <link rel="icon" type="image/svg+xml" href="assets/svg/vite.svg" />
+      <link rel="icon" type="image/svg+xml" href="/assets/svg/vite.svg" />
       <link rel="stylesheet" href="/assets/fonts/lato/stylesheet.css" />
 
       {# Для плавного скролла между страницами #}
@@ -104,7 +104,7 @@
     {% include "components/sec-nav.njk" %}
 
     {# Основной контент страницы — будет подставляться из дочерних шаблонов #}
-    <main id="app" class="page">{% block content %}{% endblock %}</main>
+    <main id="page" class="page">{% block content %}{% endblock %}</main>
 
     <div class="py-5">{# Спейсер снизу перед футером #}</div>
     {% include "components/bottom-nav.njk" %}
