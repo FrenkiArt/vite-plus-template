@@ -168,7 +168,16 @@
 }
 
 .order-drawer {
-  align-self: flex-start;
+  align-self: auto;
+  inset: auto var(--drawer-inset) var(--drawer-inset) auto;
+  //width: auto;
+  height: auto;
+  --drawer-closed-transform: translateY(calc(100% + var(--drawer-inset)));
+  transform-origin: center bottom;
+
+  @media (width >= 1024px) {
+    align-self: flex-start;
+  }
 }
 
 .drawer-start, .drawer-end {
@@ -262,6 +271,8 @@
     opacity: 0;
   }
 }
+
+
 
 // Модальные dialog центрированы в top-layer, поэтому вместо сдвига от края
 // стартуют из лёгкого scale(0.96) + fade (fade уже даёт Bootstrap).

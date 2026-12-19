@@ -103,7 +103,12 @@
 
 .header-link  {
   font-size: 1.125rem;
+  text-decoration-line: underline;
   filter: drop-shadow(0 0 8px var(--bg-body)) drop-shadow(0 0 4px var(--bg-body)) drop-shadow(0 0 2px var(--bg-body));
+
+  @media (width >= 1024px) {
+    text-decoration-line: none;
+  }
 
   &:hover,&:focus-visible{
     color: var(--link-hover-color);

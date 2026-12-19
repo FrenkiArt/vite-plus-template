@@ -85,27 +85,33 @@
   &--fade {
     --edge: calc(var(--navbar-nav-link-padding-x) * 2);
 
-    mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      black var(--edge),
-      black calc(100% - var(--edge)),
-      transparent 100%
-    );
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      black var(--edge),
-      black calc(100% - var(--edge)),
-      transparent 100%
-    );
+    @media (width >= 1024px) {
+      mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        black var(--edge),
+        black calc(100% - var(--edge)),
+        transparent 100%
+      );
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        black var(--edge),
+        black calc(100% - var(--edge)),
+        transparent 100%
+      );
+    }
   }
 }
 
 .navbar-nav {
-  --nav-link-padding-x: .25rem;
-  padding-left: var(--navbar-nav-link-padding-x);
-  padding-right: var(--navbar-nav-link-padding-x);
+  --nav-link-padding-x: 0rem;
+
+  @media (width >= 1024px) {
+    --nav-link-padding-x: .25rem;
+    padding-left: var(--navbar-nav-link-padding-x);
+    padding-right: var(--navbar-nav-link-padding-x);
+  }
 
   /* Чтобы скроллбар не занимал место */
   scrollbar-width: none !important;

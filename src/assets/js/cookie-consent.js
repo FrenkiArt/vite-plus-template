@@ -75,9 +75,29 @@ function applyConsent(consent, isUpdate) {
   );
 }
 
+function removeStoredConsent() {
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+  } catch {
+    // Без localStorage сбрасываем только состояние на странице.
+  }
+}
+
 function initCookieBanner() {
   const banner = document.getElementById("cookieBanner");
-  if (!banner) return;
+  if (!banner) {
+    // Баннера нет на странице: API остаётся доступным, вызовы не падают.
+    window.cookieConsent = Object.freeze({
+      get: readConsent,
+      openSettings: () => {},
+      reset: () => {
+        removeStoredConsent();
+        delete document.documentElement.dataset.cookieConsent;
+      },
+    });
+    return;
+  }
 
   const title = document.getElementById("cookieBannerTitle");
   const settingsPanel = document.getElementById("cookieBannerSettings");
@@ -93,17 +113,19 @@ function initCookieBanner() {
   let restoreFocusOnClose = false;
 
   function fillInputs(consent) {
-    analyticsInput.checked = Boolean(consent && consent.analytics);
-    marketingInput.checked = Boolean(consent && consent.marketing);
+    if (analyticsInput) analyticsInput.checked = Boolean(consent && consent.analytics);
+    if (marketingInput) marketingInput.checked = Boolean(consent && consent.marketing);
   }
 
   function setSettingsMode(enabled) {
     banner.classList.toggle("is-settings", enabled);
-    settingsPanel.hidden = !enabled;
-    acceptAllButton.hidden = enabled;
-    saveButton.hidden = !enabled;
-    settingsButton.setAttribute("aria-expanded", String(enabled));
-    settingsButton.textContent = enabled ? "Свернуть" : "Настроить";
+    if (settingsPanel) settingsPanel.hidden = !enabled;
+    if (acceptAllButton) acceptAllButton.hidden = enabled;
+    if (saveButton) saveButton.hidden = !enabled;
+    if (settingsButton) {
+      settingsButton.setAttribute("aria-expanded", String(enabled));
+      settingsButton.textContent = enabled ? "Свернуть" : "Настроить";
+    }
   }
 
   function showBanner() {
@@ -153,7 +175,7 @@ function initCookieBanner() {
     // у скрытого (visibility: hidden) элемента фокус не ставится.
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
-        title.focus({ preventScroll: true });
+        title?.focus({ preventScroll: true });
       });
     });
   }
@@ -166,12 +188,7 @@ function initCookieBanner() {
 
   function resetConsent() {
     window.clearTimeout(hideTimer);
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
-    } catch {
-      // Без localStorage сбрасываем только состояние на странице.
-    }
+    removeStoredConsent();
 
     savedConsent = null;
     lastFocused = null;
@@ -183,20 +200,20 @@ function initCookieBanner() {
   }
 
   banner.addEventListener("click", (event) => {
-    const action = event.target.closest("[data-cookie-action]");
+    const action = event.target?.closest?.("[data-cookie-action]");
     if (!action) return;
 
     switch (action.dataset.cookieAction) {
       case "accept-all":
-        saveAndClose({ analytics: true, marketing: true });
+        saveAndClose({ analytics: true, marketing: Boolean(marketingInput) });
         break;
       case "necessary":
         saveAndClose({ analytics: false, marketing: false });
         break;
       case "save":
         saveAndClose({
-          analytics: analyticsInput.checked,
-          marketing: marketingInput.checked,
+          analytics: Boolean(analyticsInput && analyticsInput.checked),
+          marketing: Boolean(marketingInput && marketingInput.checked),
         });
         break;
       case "settings":
@@ -206,7 +223,7 @@ function initCookieBanner() {
   });
 
   document.addEventListener("click", (event) => {
-    const trigger = event.target.closest("[data-cookie-settings]");
+    const trigger = event.target?.closest?.("[data-cookie-settings]");
     if (!trigger) return;
 
     event.preventDefault();
@@ -217,7 +234,7 @@ function initCookieBanner() {
     if (event.key !== "Escape") return;
     if (!banner.hidden && banner.classList.contains("is-settings")) {
       setSettingsMode(false);
-      settingsButton.focus({ preventScroll: true });
+      settingsButton?.focus({ preventScroll: true });
     }
   });
 
@@ -237,8 +254,16 @@ function initCookieBanner() {
   });
 }
 
+function startCookieBanner() {
+  try {
+    initCookieBanner();
+  } catch (error) {
+    console.error("cookie-consent: init failed", error);
+  }
+}
+
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initCookieBanner, { once: true });
+  document.addEventListener("DOMContentLoaded", startCookieBanner, { once: true });
 } else {
-  initCookieBanner();
+  startCookieBanner();
 }

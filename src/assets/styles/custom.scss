@@ -99,19 +99,19 @@ $accent-contrast: accent.contrast($accent-color);
     ),
     "md": (
       "font-size": 1rem,
-      "line-height": 1.5,
+      "line-height": 1.2,
     ),
     "lg": (
       "font-size": clamp(1.125rem, 1rem + 0.625vw, 1.25rem),
-      "line-height": 1.5,
+      "line-height": 1.333,
     ),
     "xl": (
       "font-size": clamp(1.5rem, 1.1rem + 0.75vw, 1.75rem),
-      "line-height": calc(2.5 / 1.75),
+      "line-height": 1.25,
     ),
     "2xl": (
       "font-size": clamp(1.75rem, 1.3rem + 1vw, 2rem),
-      "line-height": calc(3 / 2.25),
+      "line-height": 1.18,
     ),
     "3xl": (
       "font-size": clamp(2rem, 1.5rem + 1.875vw, 2.5rem),
@@ -119,7 +119,7 @@ $accent-contrast: accent.contrast($accent-color);
     ),
     "4xl": (
       "font-size": clamp(2.25rem, 1.75rem + 2.5vw, 3rem),
-      "line-height": 1.1,
+      "line-height": 1.05,
     ),
     "5xl": (
       "font-size": clamp(3rem, 2rem + 5vw, 4rem),
@@ -240,7 +240,7 @@ $accent-contrast: accent.contrast($accent-color);
 @forward "bootstrap/scss/content/reboot" with (
   $type-tokens: (
     --heading-margin-bottom: var(--spacer-2),
-    --heading-font-family: var(--body-font-family),
+    --heading-font-family: #{'"Nunito", "Inter", sans-serif'},
     //--heading-font-style: null,
     //--heading-line-height: 1.2,
     --paragraph-margin-bottom: var(--spacer),

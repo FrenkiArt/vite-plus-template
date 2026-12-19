@@ -1,8 +1,42 @@
 // Global document defaults.
 
+// Базовый размер шрифта: через него масштабируются все rem-размеры
+// (типографика Bootstrap и проекта, отступы, радиусы и т.д.).
+// Значения в процентах, чтобы работали зум браузера и пользовательский
+// размер шрифта. Пороги совпадают с $breakpoints Bootstrap 6.
 html {
   accent-color: var(--primary-base);
   interpolate-size: allow-keywords;
+  font-size: 14px;
+
+  @media (width >= 400px) {
+    font-size: 15px;
+  }
+
+  // sm: 576px
+  @media (width >= 576px) {
+    font-size: 100%; // 16px — xs (0)
+  }
+
+  // md: 768px
+  @media (width >= 768px) {
+    font-size: 103.125%; // 16.5px
+  }
+
+  // lg: 1024px
+  @media (width >= 1024px) {
+    font-size: 106.25%; // 17px
+  }
+
+  // xl: 1280px
+  @media (width >= 1280px) {
+    font-size: 109.375%; // 17.5px
+  }
+
+  // 2xl: 1536px
+  @media (width >= 1536px) {
+    font-size: 112.5%; // 18px
+  }
 }
 
 // Не даём Lenis скрывать скроллбар раньше, чем Bootstrap scroll-lock
@@ -32,9 +66,10 @@ html.lenis.lenis-stopped:not(.dialog-open) {
 }
 
 body {
-  min-width: 320px;
-  min-height: 100dvh;
   font-optical-sizing: auto;
+  min-height: 100dvh;
+  min-width: 320px;
+  text-wrap: pretty;
 }
 
 svg {

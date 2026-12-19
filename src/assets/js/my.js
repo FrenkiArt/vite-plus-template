@@ -10,6 +10,15 @@ import initScrollAnimations from "./scroll-animations.js";
 import initBottomNavOffset from "./bottom-nav-offset.js";
 import initOverlayAutofocus from "./overlay-focus.js";
 
+// Каждая подсистема запускается отдельно: ошибка в одной не мешает остальным.
+function safeInit(name, fn) {
+  try {
+    fn();
+  } catch (error) {
+    console.error(`my.js: ${name} failed`, error);
+  }
+}
+
 // Инициализация Lenis (плавный скролл)
 const lenis = new Lenis({
   autoRaf: true,
@@ -61,28 +70,35 @@ function syncDrawerContainerBounds() {
 // Закрытие drawer при клике по анкорной ссылке (#...),
 // затем скролл к цели через Lenis
 document.addEventListener("click", async (e) => {
-  const link = e.target.closest('.drawer a[href^="#"]');
+  const link = e.target?.closest?.('.drawer a[href^="#"]');
   if (!link) return;
 
   const drawerEl = link.closest(".drawer");
-  const drawer = Drawer.getOrCreateInstance(drawerEl);
+  if (!drawerEl) return;
+
   const href = link.getAttribute("href");
   if (!href || href === "#") return;
 
   e.preventDefault();
-  lenis.start();
-  await drawer.hide();
-  history.replaceState(null, "", href);
-  lenis.scrollTo(href, { userData: { isAnchor: true } });
+
+  try {
+    const drawer = Drawer.getOrCreateInstance(drawerEl);
+    lenis.start();
+    await drawer.hide();
+    history.replaceState(null, "", href);
+    lenis.scrollTo(href, { userData: { isAnchor: true } });
+  } catch (error) {
+    console.error("my.js: drawer anchor navigation failed", error);
+  }
 });
 
 // Инициализация при загрузке DOM-дерева
 document.addEventListener("DOMContentLoaded", () => {
-  initTelMasks();
-  initScrollAnimations();
-  initSmartSticky(lenis);
-  initBottomNavOffset();
-  initOverlayAutofocus();
+  safeInit("tel masks", initTelMasks);
+  safeInit("scroll animations", initScrollAnimations);
+  safeInit("smart sticky", () => initSmartSticky(lenis));
+  safeInit("bottom nav offset", initBottomNavOffset);
+  safeInit("overlay autofocus", initOverlayAutofocus);
 
   syncDrawerContainerBounds();
   window.addEventListener("resize", syncDrawerContainerBounds);
@@ -102,16 +118,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const dataSpyList = document.querySelectorAll('[data-bs-spy="scroll"]');
   dataSpyList.forEach((dataSpyEl) => {
-    ScrollSpy.getInstance(dataSpyEl)?.dispose();
-    new ScrollSpy(dataSpyEl, {
-      threshold: [0.1, 0.5, 0.9],
+    safeInit("scrollspy", () => {
+      ScrollSpy.getInstance(dataSpyEl)?.dispose();
+      new ScrollSpy(dataSpyEl, {
+        threshold: [0.1, 0.5, 0.9],
+      });
     });
   });
 
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => initTightLists(".prose"));
+    document.fonts.ready.then(() =>
+      safeInit("tight lists", () => initTightLists(".prose")),
+    );
   } else {
-    window.addEventListener("load", () => initTightLists(".prose"));
+    window.addEventListener("load", () =>
+      safeInit("tight lists", () => initTightLists(".prose")),
+    );
   }
 });
 
@@ -201,6 +223,11 @@ function btnCopyHandler(e) {
     .trim();
 
   // Копируем в буфер обмена
+  if (!navigator.clipboard) {
+    console.error("Буфер обмена недоступен");
+    return;
+  }
+
   navigator.clipboard
     .writeText(formattedText)
     .then(() => {
@@ -223,6 +250,7 @@ function btnCopyHandler(e) {
 
 const checkWindowSize = () => {
   const windowSize = document.querySelector(".window-size");
+  if (!windowSize) return;
   windowSize.textContent = window.innerWidth;
 };
 

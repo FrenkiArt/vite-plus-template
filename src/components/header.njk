@@ -7,17 +7,19 @@
       </a>
 
       <dialog class="drawer drawer-end" id="drawerNavbar" aria-labelledby="drawerNavbarLabel" data-lenis-prevent>
-        <div class="drawer-header">
-          <h5 class="drawer-title" id="drawerNavbarLabel">Навигация</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Закрыть меню"></button>
+        <button type="button" class="btn-close ms-auto mt-5 me-5 position-absolute top-0 end-0 lg:d-none" data-bs-dismiss="drawer" aria-label="Закрыть меню"></button>
+
+        <div class="drawer-header pb-4">
+          <h5 class="drawer-title h3" id="drawerNavbarLabel">Навигация</h5>
         </div>
-        <div class="drawer-body d-flex flex-column lg:flex-row lg:align-items-center  gap-3">
+
+        <div class="drawer-body pt-6 lg:pt-0 d-flex flex-column lg:flex-row lg:align-items-center gap-3">
           <a class="navbar-brand d-none lg:d-inline-block" href="{{ logo.link | default('') }}">
             <img src="{{ logo.url | default('') }}" alt="{{ logo.title | default('') }}" width="auto" height="auto" class="d-inline-block">
             {{ logo.title | default('') }}
           </a>
 
-          <div class="wrap-slider-nav wrap-slider-nav--fade flex-grow-1 lg:mx-0  px-2 lg:px-0 lg:py-1" >
+          <div class="wrap-slider-nav wrap-slider-nav--fade flex-grow-1 lg:mx-0  lg:px-2 lg:px-0 lg:py-1" >
             <ul class="navbar-nav list-unstyled overflow-auto invisible-scrollbar-friendly horizontal-scroll" data-xscroll>
               {% for item in menu2 %}{% if not item.hidden %}
               <li class="nav-item">
@@ -32,8 +34,7 @@
           </div>
 
           <div class="scale-wrapper">
-
-            <a href="tel:{{ contacts.phone_link }}" class="nav-link header-link d-inline-block text-nowrap fw-medium px-2 py-1 me-auto lg:me-3 lg:ms-3">
+            <a href="tel:{{ contacts.phone_link }}" class="nav-link header-link d-inline-block text-nowrap fw-medium px-2 py-1 me-auto lg:me-3 lg:ms-3 mb-1 lg:mb-0">
               {{ contacts.phone_display }}
             </a>
           </div>
@@ -73,12 +74,12 @@
         </div>
       </dialog>
 
-      <a href="tel:{{ contacts.phone_link }}" class="glass-chip d-inline-block lg:d-none text-nowrap ms-auto me-4 fw-semibold px-2 py-1">
+      <a href="tel:{{ contacts.phone_link }}" class="header-link d-inline-block lg:d-none text-nowrap ms-auto me-4 fw-semibold px-2 py-1">
         {{ contacts.phone_display }}
       </a>
 
       <button
-        class="btn btn-subtle theme-secondary btn-icon navbar-toggler"
+        class="btn btn-subtle theme-secondary btn-icon navbar-toggler glass-chip"
         type="button"
         data-bs-toggle="drawer"
         data-bs-target="#drawerNavbar"
