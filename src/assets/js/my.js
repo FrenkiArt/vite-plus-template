@@ -19,11 +19,42 @@ const lenis = new Lenis({
 // Синхронизация Lenis + ScrollTrigger
 lenis.on("scroll", () => ScrollTrigger.update());
 
-// Стоп Lenis при открытии drawer/dialog, старт при закрытии
-document.addEventListener("show.bs.drawer", () => lenis.stop());
+// Стоп Lenis при открытии drawer/dialog, старт при закрытии.
+// Перед открытием обновляем границы контейнера для боковых drawer.
+const syncOverlayLayout = () => {
+  syncDrawerContainerBounds();
+  lenis.stop();
+};
+document.addEventListener("show.bs.drawer", syncOverlayLayout);
 document.addEventListener("hidden.bs.drawer", () => lenis.start());
-document.addEventListener("show.bs.dialog", () => lenis.stop());
+document.addEventListener("show.bs.dialog", syncOverlayLayout);
 document.addEventListener("hidden.bs.dialog", () => lenis.start());
+
+// Привязка боковых drawer к внутренним краям .container, а не к viewport.
+// В modal-режиме top-layer остаётся шириной во весь viewport, а контейнер
+// после scroll-lock сохраняет позицию за счёт padding-right у html.
+function syncDrawerContainerBounds() {
+  const container =
+    document.querySelector(".header .container") ||
+    document.querySelector(".container");
+  if (!container) return;
+
+  const style = getComputedStyle(container);
+  const rect = container.getBoundingClientRect();
+  const paddingLeft = parseFloat(style.paddingLeft) || 0;
+  const paddingRight = parseFloat(style.paddingRight) || 0;
+  const start = rect.left + paddingLeft;
+  const end = window.innerWidth - (rect.right - paddingRight);
+
+  document.documentElement.style.setProperty(
+    "--drawer-container-start",
+    `${Math.max(0, start)}px`,
+  );
+  document.documentElement.style.setProperty(
+    "--drawer-container-end",
+    `${Math.max(0, end)}px`,
+  );
+}
 
 // Закрытие drawer при клике по анкорной ссылке (#...),
 // затем скролл к цели через Lenis
@@ -48,6 +79,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initTelMasks();
   initScrollAnimations();
   initSmartSticky(lenis);
+
+  syncDrawerContainerBounds();
+  window.addEventListener("resize", syncDrawerContainerBounds);
 
   enableHorizontalScroll("[data-xscroll]");
 
