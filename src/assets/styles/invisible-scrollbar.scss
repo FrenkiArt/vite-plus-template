@@ -83,7 +83,7 @@
 
   // Модификатор: плавное растворение у краёв в прозрачность (без blur).
   &--fade {
-    --edge: calc(var(--navbar-nav-link-padding-x) * 4);
+    --edge: calc(var(--navbar-nav-link-padding-x) * 2);
 
     mask-image: linear-gradient(
       to right,
@@ -103,6 +103,7 @@
 }
 
 .navbar-nav {
+  --nav-link-padding-x: .25rem;
   padding-left: var(--navbar-nav-link-padding-x);
   padding-right: var(--navbar-nav-link-padding-x);
 

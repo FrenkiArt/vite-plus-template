@@ -231,7 +231,8 @@ $accent-contrast: accent.contrast($accent-color);
     //--btn-input-font-size: var(--body-font-size),
     --btn-input-font-weight: 500,
     //--btn-input-line-height: var(--body-line-height),
-    --btn-input-border-radius: 0.375rem,
+    //--btn-input-border-radius: 0.375rem,
+    --btn-input-border-radius: 0.625rem,
   ),
 );
 
@@ -274,11 +275,20 @@ $accent-contrast: accent.contrast($accent-color);
 @forward "bootstrap/scss/layout";
 
 // Forms: disable individual modules as needed.
-@forward "bootstrap/scss/forms/labels";
-@forward "bootstrap/scss/forms/form-text";
+@forward "bootstrap/scss/forms/labels" with(
+  $form-label-tokens: (
+    //--label-margin-bottom: calc(var(--spacer) / 2),
+  ),
+);
+@forward "bootstrap/scss/forms/form-text" with(
+  $form-text-tokens: (
+    //--form-text-font-size: var(--font-size-sm),
+  ),
+);
 @forward "bootstrap/scss/forms/form-control" with (
   $form-control-tokens: (
     --control-transition-timing: var(--transition-timing-control),
+    --control-border-radius: var(--btn-input-border-radius),
   ),
 );
 @forward "bootstrap/scss/forms/check" with (
@@ -335,7 +345,8 @@ $accent-contrast: accent.contrast($accent-color);
   $button-tokens: (
     --btn-font-weight: 600,
     //--btn-line-height: var(--btn-input-line-height),
-    --btn-border-radius: 0.375rem,
+    //--btn-border-radius: 0.375rem,
+    --btn-border-radius: var(--btn-input-border-radius),
     --btn-transition-timing: var(--transition-timing-control),
   ),
 );
@@ -505,7 +516,7 @@ $accent-contrast: accent.contrast($accent-color);
     //--nav-link-padding-x: .75rem,
     //--nav-link-padding-y: .375rem,
     //--nav-link-color: var(--fg-2),
-    //--nav-link-hover-color: var(--fg-1),
+    --nav-link-hover-color: var(--link-hover-color),
     //--nav-link-hover-bg: var(--bg-1),
     //--nav-link-active-color: var(--fg-body),
     //--nav-link-active-bg: var(--bg-2),

@@ -150,3 +150,7 @@
     animation: none;
   }
 }
+
+[data-gallery] [data-src] {
+  cursor: zoom-in;
+}
