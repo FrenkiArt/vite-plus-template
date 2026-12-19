@@ -7,6 +7,8 @@ import Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import initSmartSticky from "./sticky-smart.js";
 import initScrollAnimations from "./scroll-animations.js";
+import initBottomNavOffset from "./bottom-nav-offset.js";
+import initOverlayAutofocus from "./overlay-focus.js";
 
 // Инициализация Lenis (плавный скролл)
 const lenis = new Lenis({
@@ -79,6 +81,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initTelMasks();
   initScrollAnimations();
   initSmartSticky(lenis);
+  initBottomNavOffset();
+  initOverlayAutofocus();
 
   syncDrawerContainerBounds();
   window.addEventListener("resize", syncDrawerContainerBounds);

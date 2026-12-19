@@ -11,6 +11,17 @@
   // Height of the fixed top fade (veil).
   --veil-top-height: 132px;
 
+  // Занятое снизу место видимой fixed/sticky #bottom-nav (обновляет JS).
+  --bottom-nav-offset: 0px;
+
+  // Универсальный нижний отступ для плавающих элементов (cookie-баннер и т.п.):
+  // высота нижней навигации или safe-area, если навигации нет.
+  // Высота bottom-nav уже включает её padding-bottom с safe-area.
+  --bottom-ui-offset: max(
+    var(--bottom-nav-offset, 0px),
+    env(safe-area-inset-bottom, 0px)
+  );
+
 
   // Swiper defaults.
   --swiper-theme-color: var(--primary-base);

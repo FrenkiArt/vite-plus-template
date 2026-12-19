@@ -2,4 +2,7 @@
   margin-top: auto;
   //background-color: $white;
   position: relative;
+  // Футер выше фиксированной вуали (.veil-bottom, z-index 20),
+  // чтобы градиент не перекрывал его текст.
+  z-index: 30;
 }
