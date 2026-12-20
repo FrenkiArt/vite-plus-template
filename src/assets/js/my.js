@@ -30,16 +30,20 @@ const lenis = new Lenis({
 // Синхронизация Lenis + ScrollTrigger
 lenis.on("scroll", () => ScrollTrigger.update());
 
-// Стоп Lenis при открытии drawer/dialog, старт при закрытии.
-// Перед открытием обновляем границы контейнера для боковых drawer.
+// Блокируем жесты Lenis при открытии drawer/dialog через lock()/unlock().
+// stop() добавляет lenis-stopped с overflow: clip и скрывает скроллбар раньше,
+// чем Bootstrap scroll-lock успеет измерить его ширину для padding-right.
+// Перед открытием обновляем границы контейнера для боковых drawer и
+// останавливаем текущий glide, чтобы страница не доскролливалась под оверлеем.
 const syncOverlayLayout = () => {
   syncDrawerContainerBounds();
-  lenis.stop();
+  lenis.reset();
+  lenis.lock();
 };
 document.addEventListener("show.bs.drawer", syncOverlayLayout);
-document.addEventListener("hidden.bs.drawer", () => lenis.start());
+document.addEventListener("hidden.bs.drawer", () => lenis.unlock());
 document.addEventListener("show.bs.dialog", syncOverlayLayout);
-document.addEventListener("hidden.bs.dialog", () => lenis.start());
+document.addEventListener("hidden.bs.dialog", () => lenis.unlock());
 
 // Привязка боковых drawer к внутренним краям .container, а не к viewport.
 // В modal-режиме top-layer остаётся шириной во весь viewport, а контейнер
@@ -79,12 +83,15 @@ document.addEventListener("click", async (e) => {
   const href = link.getAttribute("href");
   if (!href || href === "#") return;
 
+  // Обрабатываем переход сами: не даём Lenis.anchors запустить scrollTo
+  // под ещё открытым drawer (lock() не блокирует программный scrollTo).
   e.preventDefault();
+  e.stopPropagation();
 
   try {
     const drawer = Drawer.getOrCreateInstance(drawerEl);
-    lenis.start();
     await drawer.hide();
+    lenis.unlock();
     history.replaceState(null, "", href);
     lenis.scrollTo(href, { userData: { isAnchor: true } });
   } catch (error) {

@@ -39,13 +39,6 @@ html {
   }
 }
 
-// Не даём Lenis скрывать скроллбар раньше, чем Bootstrap scroll-lock
-// измерит его ширину для компенсации padding-right при открытии drawer/dialog.
-// Класс dialog-open общий для Drawer и Dialog (DialogBase -> lockScroll).
-html.lenis.lenis-stopped:not(.dialog-open) {
-  overflow: visible;
-}
-
 * {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in oklch, var(--primary-base) 75%, transparent)
