@@ -1,0 +1,127 @@
+@use "sass:meta";
+
+// Универсальные анимации: тайминги, кривые и генераторы @keyframes.
+// Генераторы принимают имя кадра, поэтому один и тот же кадр можно
+// переиспользовать под разными именами (например, когда JS ждёт
+// animationend по конкретному animationName).
+
+$motion-fast: 180ms;
+$motion-base: 200ms;
+$motion-slow: 340ms;
+$motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+$motion-ease-soft: cubic-bezier(0, 0, 0.5, 1);
+$motion-max-height: 10rem;
+
+// Появление: fade + сдвиг из точки ($x, $y).
+@mixin kf-enter($name, $x: 0, $y: 0) {
+  @keyframes #{$name} {
+    from {
+      opacity: 0;
+      transform: translate($x, $y);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+// Только fade.
+@mixin kf-fade($name) {
+  @keyframes #{$name} {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+// Выход: сначала затухание и сдвиг, потом схлопывание высоты.
+// $fade-at — момент, когда элемент уже прозрачный (по умолчанию 47%).
+@mixin kf-leave($name, $x: 0, $max-height: $motion-max-height, $fade-at: 47%) {
+  @keyframes #{$name} {
+    0% {
+      opacity: 1;
+      transform: none;
+      max-height: $max-height;
+    }
+    #{$fade-at} {
+      opacity: 0;
+      transform: translateX($x);
+      max-height: $max-height;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX($x);
+      max-height: 0;
+    }
+  }
+}
+
+// Короткий «толчок» при обновлении значения.
+@mixin kf-pulse($name, $peak: 1.06) {
+  @keyframes #{$name} {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale($peak);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+// Применение кадров к элементу: один вызов вместо трёх свойств.
+@mixin motion-enter($name: motion-enter, $duration: $motion-base, $easing: $motion-ease) {
+  animation: #{$name} #{$duration} #{$easing};
+}
+
+@mixin motion-leave($name: motion-leave, $duration: $motion-slow, $easing: $motion-ease) {
+  overflow: hidden;
+  pointer-events: none;
+  animation: #{$name} #{$duration} #{$easing} forwards;
+}
+
+@mixin motion-pulse($name: motion-pulse, $duration: 160ms, $easing: $motion-ease) {
+  animation: #{$name} #{$duration} #{$easing};
+}
+
+@mixin motion-fade($name: motion-fade, $duration: $motion-base, $easing: $motion-ease) {
+  animation: #{$name} #{$duration} #{$easing};
+}
+
+// Отключение движения для prefers-reduced-motion.
+@mixin motion-off {
+  animation: none !important;
+  transition: none !important;
+}
+
+// Плавный cross-fade с сохранением места в потоке (нет display: none).
+// $hidden — класс скрытого состояния, $scale — масштаб в покое.
+@mixin motion-crossfade(
+  $duration: $motion-fast,
+  $easing: $motion-ease,
+  $hidden: ".is-hidden",
+  $scale: 0.9
+) {
+  visibility: visible;
+  transition:
+    opacity #{$duration} #{$easing},
+    scale #{$duration} #{$easing},
+    visibility 0s linear 0s;
+
+  &#{$hidden} {
+    opacity: 0;
+    scale: $scale;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity #{$duration} #{$easing},
+      scale #{$duration} #{$easing},
+      visibility 0s linear #{$duration};
+  }
+}

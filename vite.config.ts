@@ -6,6 +6,7 @@ import { visualizer } from "rollup-plugin-visualizer";
 import viteCompression from "vite-plugin-compression";
 import webfontDownload from "vite-plugin-webfont-dl";
 import VitePluginSvgSpritemap from "@spiriit/vite-plugin-svg-spritemap";
+import { formatNumber, formatPrice } from "./src/assets/js/format.js";
 
 const IMAGE_EXTS = ["png", "jpg", "jpeg", "gif", "avif", "webp"];
 const FONT_EXTS = ["eot", "ttf", "otf", "woff2", "woff"];
@@ -64,6 +65,11 @@ export default defineConfig(({ mode }) => ({
       root: "./src",
       globals: {
         currentYear: new Date().getFullYear(),
+      },
+      // Тот же вывод чисел, что в JS: 2220 -> "2220", 15640 -> "15 640" (U+202F).
+      filters: {
+        num: (value: number | string) => formatNumber(value),
+        rub: (value: number | string) => formatPrice(value),
       },
     }),
 

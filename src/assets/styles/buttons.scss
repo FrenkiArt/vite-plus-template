@@ -2,6 +2,82 @@
   letter-spacing: 0.0225em;
 }
 
+// Кнопка-ссылка: подчёркивание как у ссылок (см. links.scss) —
+// полупрозрачное в покое, полное при наведении и фокусе.
+.btn-link {
+  text-decoration-color: color-mix(in oklch, currentColor 33%, transparent);
+  text-decoration-thickness: auto;
+  text-underline-offset: var(--link-underline-offset);
+  transition:
+    color 0.15s var(--transition-timing-control),
+    background-color 0.15s var(--transition-timing-control),
+    border-color 0.15s var(--transition-timing-control),
+    text-decoration-color 0.15s var(--transition-timing-control),
+    text-underline-offset 0.15s var(--transition-timing-control);
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-color: currentColor;
+  }
+}
+
+// Отступ подчёркивания — как у ссылок (--link-underline-offset).
+.btn-text {
+  text-underline-offset: var(--link-underline-offset);
+}
+
+// Увеличивает область нажатия на 0.5em во все стороны, не меняя размер.
+.btn-hit {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -0.5em;
+  }
+}
+
+/* .theme-primary {
+  --btn-color: #ffffff;
+} */
+
+// Универсальная анимация нажатия: подключается классом .btn-press
+// к кнопке или другому кликабельному элементу. Использует отдельное
+// свойство scale, поэтому не конфликтует с transform-анимациями компонентов.
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .btn-press {
+      --btn-press-scale: 0.94;
+      --btn-press-hover-scale: 1;
+      --btn-press-duration: 0.15s;
+      --btn-press-timing: ease;
+
+      scale: 1;
+      transition:
+        color var(--btn-transition-duration, var(--btn-press-duration))
+          var(--btn-transition-timing, var(--btn-press-timing)),
+        background-color
+          var(--btn-transition-duration, var(--btn-press-duration))
+          var(--btn-transition-timing, var(--btn-press-timing)),
+        border-color var(--btn-transition-duration, var(--btn-press-duration))
+          var(--btn-transition-timing, var(--btn-press-timing)),
+        box-shadow var(--btn-transition-duration, var(--btn-press-duration))
+          var(--btn-transition-timing, var(--btn-press-timing)),
+        scale var(--btn-press-duration) var(--btn-press-timing);
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          scale: var(--btn-press-hover-scale);
+        }
+      }
+
+      &:active {
+        scale: var(--btn-press-scale);
+      }
+    }
+  }
+}
+
 .btn-remove {
   aspect-ratio: 1 / 1;
   border-radius: 0;
@@ -15,7 +91,7 @@
 
   &::after {
     content: "";
-    inset: -0.3lh -0.5lh;
+    inset: -0.5lh -0.5lh;
     position: absolute;
     //background-color: pink;
   }

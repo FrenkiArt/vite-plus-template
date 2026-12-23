@@ -1,0 +1,252 @@
+@use "mixins" as mix;
+
+// Строка товара в корзине: левая зона (название + количество) сжимается,
+// правая (сумма + удаление) всегда прижата к правому краю.
+.cart-item {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  justify-content: space-between;
+  // Широкий зазор между зонами: нужен при длинном названии,
+  // двузначном количестве и крупной сумме одновременно.
+  gap: 0.75rem;
+  min-width: 0;
+  // Плотная разрядка строки: -4% от размера шрифта = -0.04em.
+  // Наследуется на название, количество и сумму, поэтому отдельные
+  // классы не нужны. Одна переменная — одно место для настройки.
+  --cart-item-tracking: -0.04em;
+  letter-spacing: var(--cart-item-tracking);
+}
+
+.cart-item-main {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.cart-item-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cart-item-qty {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.cart-item-aside {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.65rem;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.cart-item-sum {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+// Пустое состояние корзины: тёплая скруглённая карточка-заглушка.
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 1rem 1.5rem;
+  text-align: center;
+  color: var(--fg-3);
+  background-color: color-mix(in oklch, var(--primary-base) 8%, var(--bg-body));
+  // Тот же squircle-коэффициент, что у .form-control и .rounded-5 (radius-5 = 8px).
+  @include mix.smooth-br(var(--radius-5, 0.5rem), $k: 1.81);
+}
+
+.cart-empty__icon {
+  color: currentColor;
+  opacity: 0.7;
+  margin-block-end: 0.25rem;
+}
+
+.cart-empty__title {
+  color: var(--fg-body);
+  font-weight: 600;
+}
+
+.cart-empty__hint {
+  font-size: 0.875em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+// --- Анимации корзины ------------------------------------------------------
+// Кадры и тайминги берутся из универсальных генераторов mixins/_motion.scss.
+// Имя cart-item-leave не менять: cart.js ждёт animationend по animationName.
+@include mix.kf-enter(cart-item-enter, $x: 10px);
+@include mix.kf-leave(cart-item-leave, $x: 8px);
+@include mix.kf-pulse(cart-item-pulse, 1.06);
+@include mix.kf-fade(cart-group-enter);
+@include mix.kf-leave(cart-group-leave);
+@include mix.kf-enter(cart-fade-enter, $y: 4px);
+
+.cart-item.is-entering {
+  @include mix.motion-enter(cart-item-enter);
+}
+
+.cart-item.is-leaving {
+  @include mix.motion-leave(cart-item-leave);
+}
+
+.cart-item-qty.is-updated,
+.cart-item-sum.is-updated {
+  @include mix.motion-pulse(cart-item-pulse);
+}
+
+.cart-group.is-entering {
+  @include mix.motion-enter(cart-group-enter);
+}
+
+.cart-group.is-leaving {
+  pointer-events: none;
+}
+
+.cart-group.is-leaving > :first-child {
+  overflow: hidden;
+  animation: cart-group-leave mix.$motion-slow mix.$motion-ease forwards;
+}
+
+.cart-empty.is-entering {
+  @include mix.motion-enter(cart-fade-enter);
+}
+
+// Кнопки «Очистить» / «Вернуть» лежат в одной ячейке grid: во время
+// cross-fade они накладываются друг на друга и не сдвигают строку влево.
+.cart-actions {
+  display: grid;
+  justify-items: end;
+  margin-inline-start: auto;
+}
+
+.cart-actions > * {
+  grid-area: 1 / 1;
+}
+
+// Кнопки «Очистить» / «Вернуть»: плавное появление и исчезновение.
+// Кнопки не выключаются из потока (нет display: none): обе постоянно лежат
+// в одной ячейке grid и занимают одинаковое место, поэтому при переключении
+// вёрстка не дёргается ни по ширине, ни по высоте. Скрытая кнопка
+// недоступна для фокуса и скринридеров через visibility: hidden.
+.cart-action-btn {
+  @include mix.motion-crossfade;
+}
+
+// «Итого» и форма заявки: плавно скрываются при пустой корзине и
+// плавно возвращаются при появлении товара или отмене.
+[data-cart-summary],
+[data-cart-checkout] {
+  transition:
+    opacity 200ms mix.$motion-ease,
+    translate 200ms mix.$motion-ease,
+    display 200ms allow-discrete;
+}
+
+[data-cart-summary].is-hidden,
+[data-cart-checkout].is-hidden {
+  display: none;
+  opacity: 0;
+  translate: 0 4px;
+}
+
+@starting-style {
+  [data-cart-summary]:not(.is-hidden),
+  [data-cart-checkout]:not(.is-hidden) {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+// Число в бейдже: моноширинные цифры; начертание задаёт .fw-medium в разметке.
+[data-cart-count] {
+  font-variant-numeric: tabular-nums;
+}
+
+// Бейдж количества: плавное появление/исчезновение вместо d-none.
+[data-cart-badge] {
+  @include mix.motion-crossfade($hidden: ".is-empty", $scale: 0.6);
+}
+
+// --- Отправка заявки -------------------------------------------------------
+
+// Кнопка «Отправить заявку»: пока идёт запрос, текст скрыт, вместо него спиннер.
+// Текст не удаляется из разметки, поэтому ширина кнопки не прыгает.
+.cart-submit {
+  position: relative;
+
+  .cart-submit__label {
+    transition: opacity 160ms mix.$motion-ease;
+  }
+
+  &.is-loading {
+    cursor: progress;
+    pointer-events: none;
+
+    .cart-submit__label {
+      opacity: 0;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      width: 1.1em;
+      height: 1.1em;
+      margin: -0.55em 0 0 -0.55em;
+      border: 2px solid color-mix(in oklch, currentColor 30%, transparent);
+      border-block-start-color: currentColor;
+      border-radius: 50%;
+      animation: cart-submit-spin 700ms linear infinite;
+    }
+  }
+}
+
+@keyframes cart-submit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Карточка «Заявка отправлена»: тот же блок, что .cart-empty, другой акцент.
+.cart-sent__icon {
+  color: var(--primary-base);
+  opacity: 1;
+}
+
+// Текст ошибки отправки: появляется под формой, скрытый места не занимает.
+[data-cart-error] {
+  animation: cart-fade-enter mix.$motion-base mix.$motion-ease;
+}
+
+[data-cart-error].is-hidden {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-item,
+  .cart-group,
+  .cart-group > :first-child,
+  .cart-empty,
+  .cart-item-qty,
+  .cart-item-sum,
+  .cart-action-btn,
+  [data-cart-summary],
+  [data-cart-checkout],
+  [data-cart-badge] {
+    @include mix.motion-off;
+  }
+}

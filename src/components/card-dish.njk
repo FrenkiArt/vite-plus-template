@@ -1,0 +1,62 @@
+{# Карточка блюда: dish = { id, name, weight, quantity, halal, spicy, desc, price, images: [{ src, alt }] }; category — необязательное название раздела для корзины #}
+{% macro dishCard(dish, category) %}
+  {% set dishCategory = category or dish.category or "Другое" %}
+  <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
+    <article class="card card-dish">
+      <div class="product-gallery ratio-4x5 lg:ratio-1x1" data-gallery>
+        {% if dish.images and dish.images | length %}
+          <div class="product-gallery__track">
+            {% for image in dish.images %}
+              <img
+                loading="lazy"
+                src="{{ image.src }}"
+                alt="{{ image.alt }}"
+                {% if not loop.first %}loading="lazy"{% endif %}
+                {% if loop.first %}class="is-active"{% endif %}
+              />
+            {% endfor %}
+          </div>
+          <div class="product-gallery__zones" aria-hidden="true"></div>
+          <div class="product-gallery__dots" aria-hidden="true"></div>
+        {% endif %}
+        <button
+          type="button"
+          class="btn btn-solid theme-primary btn-icon btn-styled btn-press product-gallery__add"
+          aria-label="Добавить в корзину"
+          data-add-to-cart
+          data-id="{{ dish.id }}"
+          data-title="{{ dish.name }}"
+          data-category="{{ dishCategory }}"
+          data-price="{{ dish.price }}"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+      </div>
+      <div class="card-body pt-4">
+        <h4 class="card-title">
+          {{ dish.name }}
+
+          {% if dish.spicy %}
+            <svg class="product-spicy-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 16C11.314 16 14 14 14 10.5C14 9 13.5 6.5 11.5 4.5C11.75 6 10.25 6.5 10.25 6.5C11 4 9 0.5 6 0C6.357 2 6.5 4 4 6C2.75 7 2 8.729 2 10.5C2 14 4.686 16 8 16ZM8 15C6.343 15 5 14 5 12.25C5 11.5 5.25 10.25 6.25 9.25C6.125 10 7 10.5 7 10.5C6.625 9.25 7.5 7.25 9 7C8.821 8 8.75 9 10 10C10.625 10.5 11 11.364 11 12.25C11 14 9.657 15 8 15Z"/>
+            </svg>
+          {% endif %}
+        </h4>
+        {% if dish.weight or dish.quantity or dish.halal or dish.spicy %}
+          <div class="fs-sm">
+            {% if dish.weight %}{{ dish.weight }}{% endif %}
+            {% if dish.quantity %}{% if dish.weight %} · {% endif %}{{ dish.quantity }}{% endif %}
+            {% if dish.halal %}{% if dish.weight or dish.quantity %} · {% endif %}<span class="fw-bold fg-success">Halal</span>{% endif %}
+            {# {% if dish.spicy %}{% if dish.weight or dish.quantity or dish.halal %} · {% endif %}<span class="fw-bold fg-danger">Острое</span>{% endif %} #}
+          </div>
+        {% endif %}
+        <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">{{ dish.desc }}</p>
+        <div class="fw-bold">
+          <span class="text-lg">{{ dish.price | num }}</span> <span class="fg-4">₽</span>
+        </div>
+      </div>
+    </article>
+  </div>
+{% endmacro %}

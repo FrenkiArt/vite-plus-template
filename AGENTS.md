@@ -120,6 +120,29 @@
 - `overflow-auto invisible-scrollbar` на `<ul>` — горизонтальный скролл nav-меню
 - Селектор для `enableHorizontalScroll` уже поддерживает `[data-xscroll]`
 
+## Корзина (`cart.js` + `cart.scss`)
+
+- Логика — `src/assets/js/cart.js`, модуль, вход `safeInit("cart", initCart)` в `my.js`. Стили — `cart.scss` (`@use "cart"` в `main.scss`).
+- Связь только через `data-*`: `[data-add-to-cart]`, `[data-cart-items]`, `[data-cart-count]`, `[data-cart-total]`, `[data-cart-clear]`, `[data-cart-undo]`, `[data-cart-badge]`, `[data-cart-summary]`, `form[data-cart-checkout]`, `[data-cart-submit]`, `[data-cart-error]`.
+- Ключ хранилища `food_delivery_cart_v1`; событие `cart:change` → `{ items, count, total }`.
+- Отправка заявки: команды `beginCheckout` / `completeCheckout` / `failCheckout`. Заявка уходит либо на `data-cart-endpoint` формы, либо через событие `cart:checkout` (страница отменяет его и зовёт `detail.complete()` / `detail.fail()`). Клик по кнопке статус не меняет.
+- Карточка «Заявка отправлена» — `li.cart-empty.cart-sent`, живёт `SENT_TTL` 8 с.
+- Имя кадра `cart-item-leave` менять нельзя: `cart.js` ловит `animationend` по `animationName`.
+- Строка `.cart-item`: зазор между зонами `0.75rem`, внутри `main` — `0.35rem`, внутри `aside` — `0.65rem`; `--cart-item-tracking: -0.04em` (плотная разрядка, наследуется).
+
+## Числа и суммы (`format.js`)
+
+- Один модуль `src/assets/js/format.js`: до 4 цифр без разделителя (`2220`), от 5 цифр разряды через U+202F (`15 640`), перед `₽` тот же U+202F.
+- В шаблонах — фильтры `num` и `rub` (подключены в `vite.config.ts`, используют те же функции). Пример: `{{ dish.price | num }}`.
+- В `data-price` пиши сырое число: корзина читает его через `Number()`.
+
+## Анимации (`mixins/_motion.scss` + `motion.scss`)
+
+- Генераторы кадров с параметром-именем: `kf-enter`, `kf-fade`, `kf-leave`, `kf-pulse`.
+- Миксины применения: `motion-enter`, `motion-leave`, `motion-pulse`, `motion-fade`, `motion-crossfade($hidden, $scale)`, `motion-off` (для `prefers-reduced-motion`).
+- Готовые классы: `.motion-enter`, `.motion-leave`, `.motion-pulse`, `.motion-fade`.
+- Тайминги: `$motion-fast: 180ms`, `$motion-base: 200ms`, `$motion-slow: 340ms`, `$motion-ease: cubic-bezier(0.22, 1, 0.36, 1)`. Литералы в новом коде не писать.
+
 ## Полезные команды
 
 | Команда    | Описание               |

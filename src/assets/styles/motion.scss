@@ -1,0 +1,36 @@
+@use "mixins" as mix;
+
+// Переиспользуемые анимации: готовые кадры + классы-утилиты.
+// Как пользоваться: добавь класс .motion-enter при вставке узла,
+// .motion-leave перед удалением (JS ждёт animationend),
+// .motion-pulse при обновлении значения, .motion-fade для мягкого появления.
+
+@include mix.kf-enter(motion-enter, $x: 10px);
+@include mix.kf-enter(motion-fade, $y: 4px);
+@include mix.kf-leave(motion-leave, $x: 8px);
+@include mix.kf-pulse(motion-pulse);
+
+.motion-enter {
+  @include mix.motion-enter;
+}
+
+.motion-leave {
+  @include mix.motion-leave;
+}
+
+.motion-pulse {
+  @include mix.motion-pulse;
+}
+
+.motion-fade {
+  @include mix.motion-fade;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-enter,
+  .motion-leave,
+  .motion-pulse,
+  .motion-fade {
+    @include mix.motion-off;
+  }
+}

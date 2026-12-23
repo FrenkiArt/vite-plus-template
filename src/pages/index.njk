@@ -1,5 +1,7 @@
 {% extends "layouts/base.njk" %}
 
+{% from "components/card-dish.njk" import dishCard %}
+
 {% set title = "Главная страница — Мой сайт" %}
 {% set description = "Главная страница сайта. Тестовые компоненты, элементы Bootstrap и демонстрация стилей." %}
 {% set pageUrl = "/" %}
@@ -133,110 +135,112 @@
             <div class="col-12">
               <h2 id="sushi-burger"><a href="#sushi-burger">Суши бургеры</a></h2>
             </div>
-            <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
-              <article class="card card-dish" >
-                <img src="assets/img/og-image.jpg" loading="lazy" class="card-img-top ratio-4x5 lg:ratio-1x1" alt="">
-                <div class="card-body pt-4">
-                  <h4 class="card-title">Чесночная</h4>
-                  <div class="fs-sm">570 г · 30 см</div>
-                  <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">сыр "моцарелла", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут</p>
-                  <div class="fw-bold">
-                    <span class="text-lg">760</span> <span class="fg-4">₽</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
-              <article class="card card-dish" >
-                <img src="assets/img/og-image.jpg" loading="lazy" class="card-img-top ratio-4x5 lg:ratio-1x1" alt="">
-                <div class="card-body pt-4">
-                  <h4 class="card-title">Мясная</h4>
-                  <div class="fs-sm">570 г · 30 см</div>
-                  <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">сыр "моцарелла", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут</p>
-                  <div class="fw-bold">
-                    <span class="text-lg">760</span> <span class="fg-4">₽</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
-              <article class="card card-dish" >
-                <img src="assets/img/og-image.jpg" loading="lazy" class="card-img-top ratio-4x5 lg:ratio-1x1" alt="">
-                <div class="card-body pt-4">
-                  <h4 class="card-title">Цезарь</h4>
-                  <div class="fs-sm">570 г · 30 см</div>
-                  <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">сыр "моцарелла", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут</p>
-                  <div class="fw-bold">
-                    <span class="text-lg">760</span> <span class="fg-4">₽</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
-              <article class="card card-dish" >
-                <img src="assets/img/og-image.jpg" loading="lazy" class="card-img-top ratio-4x5 lg:ratio-1x1" alt="">
-                <div class="card-body pt-4">
-                  <h4 class="card-title">C копчёной курицей</h4>
-                  <div class="fs-sm">570 г · 30 см</div>
-                  <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">сыр "моцарелла", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут</p>
-                  <div class="fw-bold">
-                    <span class="text-lg">760</span> <span class="fg-4">₽</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
-              <article class="card card-dish" >
-                <img src="assets/img/og-image.jpg" loading="lazy" class="card-img-top ratio-4x5 lg:ratio-1x1" alt="">
-                <div class="card-body pt-4">
-                  <h4 class="card-title">Чесночная</h4>
-                  <div class="fs-sm">570 г · 30 см</div>
-                  <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">сыр "моцарелла", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут</p>
-                  <div class="fw-bold">
-                    <span class="text-lg">760</span> <span class="fg-4">₽</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
-              <article class="card card-dish" >
-                <img src="assets/img/og-image.jpg" loading="lazy" class="card-img-top ratio-4x5 lg:ratio-1x1" alt="">
-                <div class="card-body pt-4">
-                  <h4 class="card-title">Со снежным крабом</h4>
-                  <div class="fs-sm">570 г · 30 см</div>
-                  <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">сыр "моцарелла", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут</p>
-                  <div class="fw-bold">
-                    <span class="text-lg">760</span> <span class="fg-4">₽</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
-              <article class="card card-dish" >
-                <img src="assets/img/og-image.jpg" loading="lazy" class="card-img-top ratio-4x5 lg:ratio-1x1" alt="">
-                <div class="card-body pt-4">
-                  <h4 class="card-title">Чесночная</h4>
-                  <div class="fs-sm">570 г · 30 см</div>
-                  <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">сыр "моцарелла", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут</p>
-                  <div class="fw-bold">
-                    <span class="text-lg">760</span> <span class="fg-4">₽</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
-              <article class="card card-dish" >
-                <img src="assets/img/og-image.jpg" loading="lazy" class="card-img-top ratio-4x5 lg:ratio-1x1" alt="">
-                <div class="card-body pt-4">
-                  <h4 class="card-title">Чесночная</h4>
-                  <div class="fs-sm">570 г · 30 см</div>
-                  <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">сыр "моцарелла", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут</p>
-                  <div class="fw-bold">
-                    <span class="text-lg">760</span> <span class="fg-4">₽</span>
-                  </div>
-                </div>
-              </article>
-            </div>
+            {% set sushiBurgers = [
+              {
+                id: "sb-garlic",
+                name: "Чесночная",
+                weight: "570 г",
+                quantity: "30 см",
+                halal: true,
+                desc: "сыр \"моцарелла\", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут",
+                price: 760,
+                images: [
+                  { src: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=500&h=500&q=80", alt: "Суши бургер «Чесночная», вид 1" },
+                  { src: "https://images.unsplash.com/photo-1617196035154-1e7e6e28b0db?auto=format&fit=crop&w=500&h=500&q=80", alt: "Суши бургер «Чесночная», вид 2" },
+                  { src: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=500&h=500&q=80", alt: "Суши бургер «Чесночная», вид 3" }
+                ]
+              },
+              {
+                id: "sb-meat",
+                name: "Мясная",
+                weight: "590 г",
+                quantity: "30 см",
+                halal: true,
+                desc: "говяжий фарш, сыр «чеддер», томаты, маринованные огурцы, соус BBQ, кунжут",
+                price: 820,
+                images: []
+              },
+              {
+                id: "sb-caesar",
+                name: "Цезарь",
+                weight: "520 г",
+                quantity: "28 см",
+                halal: true,
+                desc: "куриное филе, салат айсберг, сыр \"пармезан\", томаты, соус \"Цезарь\", кунжут",
+                price: 740,
+                images: [
+                  { src: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=500&h=500&q=80", alt: "Суши бургер «Цезарь»" }
+                ]
+              },
+              {
+                id: "sb-smoked-chicken",
+                name: "С копчёной курицей",
+                weight: "560 г",
+                quantity: "30 см",
+                halal: true,
+                desc: "копчёное куриное филе, сыр «гауда», томаты, красный лук, кисло-сладкий соус, кунжут",
+                price: 790,
+                images: [
+                  { src: "https://images.unsplash.com/photo-1607301405390-d831c242f59b?auto=format&fit=crop&w=500&h=500&q=80", alt: "Суши бургер «С копчёной курицей», вид 1" },
+                  { src: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&h=500&q=80", alt: "Суши бургер «С копчёной курицей», вид 2" }
+                ]
+              },
+              {
+                id: "sb-salmon",
+                name: "Лососевая",
+                weight: "500 г",
+                quantity: "28 см",
+                halal: true,
+                spicy: true,
+                desc: "лосось, сыр «Филадельфия», огурец, авокадо, соус «Спайси», кунжут",
+                price: 890,
+                images: [
+                  { src: "https://images.unsplash.com/photo-1777891258119-22e5aa698b8a?auto=format&fit=crop&w=500&h=500&q=80", alt: "Суши бургер «Лососевая», вид 1" },
+                  { src: "https://images.unsplash.com/photo-1774635804786-5ebb8f88dcdf?auto=format&fit=crop&w=500&h=500&q=80", alt: "Суши бургер «Лососевая», вид 2" },
+                  { src: "https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=500&h=500&q=80", alt: "Суши бургер «Лососевая», вид 3" },
+                  { src: "https://images.unsplash.com/photo-1774635800472-41eaa93c1453?auto=format&fit=crop&w=500&h=500&q=80", alt: "Суши бургер «Лососевая», вид 4" }
+                ]
+              },
+              {
+                id: "sb-snow-crab",
+                name: "Со снежным крабом",
+                weight: "480 г",
+                quantity: "28 см",
+                halal: true,
+                desc: "снежный краб, сыр «моцарелла», огурец, салат айсберг, соус «Ясай», кунжут",
+                price: 940,
+                images: [
+                  { src: "https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=500&h=500&q=80", alt: "Суши бургер «Со снежным крабом»" }
+                ]
+              },
+              {
+                id: "sb-spicy",
+                name: "Острая",
+                weight: "540 г",
+                quantity: "30 см",
+                halal: true,
+                spicy: true,
+                desc: "куриное филе, сыр «моцарелла», томаты, перец халапеньо, соус «Спайси», кунжут",
+                price: 780,
+                images: []
+              },
+              {
+                id: "sb-veg",
+                name: "Вегетарианская",
+                weight: "450 г",
+                quantity: "28 см",
+                halal: true,
+                desc: "сыр «моцарелла», огурец, авокадо, салат айсберг, болгарский перец, соус «Терияки», кунжут",
+                price: 690,
+                images: [
+                  { src: "https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=500&h=500&q=80", alt: "Суши бургер «Вегетарианская», вид 1" },
+                  { src: "https://images.unsplash.com/photo-1562802378-063ec186a863?auto=format&fit=crop&w=500&h=500&q=80", alt: "Суши бургер «Вегетарианская», вид 2" }
+                ]
+              }
+            ] %}
+            {% for dish in sushiBurgers %}
+              {{ dishCard(dish, "Суши бургеры") }}
+            {% endfor %}
 
             <div class="col-12">
               <div class="py-3"></div>
@@ -245,84 +249,89 @@
             <div class="col-12">
               <h2 id="baked-rolls"><a href="#baked-rolls">Роллы запечённые</a></h2>
             </div>
-            <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
-              <article class="card card-dish" >
-                <img src="assets/img/og-image.jpg" loading="lazy" class="card-img-top ratio-4x5 lg:ratio-1x1" alt="">
-                <div class="card-body pt-4">
-                  <h4 class="card-title">Цезарь</h4>
-                  <div class="fs-sm">570 г · 30 см</div>
-                  <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">сыр "моцарелла", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут</p>
-                  <div class="fw-bold">
-                    <span class="text-lg">760</span> <span class="fg-4">₽</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
-              <article class="card card-dish" >
-                <img src="assets/img/og-image.jpg" loading="lazy" class="card-img-top ratio-4x5 lg:ratio-1x1" alt="">
-                <div class="card-body pt-4">
-                  <h4 class="card-title">C копчёной курицей</h4>
-                  <div class="fs-sm">570 г · 30 см</div>
-                  <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">сыр "моцарелла", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут</p>
-                  <div class="fw-bold">
-                    <span class="text-lg">760</span> <span class="fg-4">₽</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
-              <article class="card card-dish" >
-                <img src="assets/img/og-image.jpg" loading="lazy" class="card-img-top ratio-4x5 lg:ratio-1x1" alt="">
-                <div class="card-body pt-4">
-                  <h4 class="card-title">Чесночная</h4>
-                  <div class="fs-sm">570 г · 30 см</div>
-                  <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">сыр "моцарелла", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут</p>
-                  <div class="fw-bold">
-                    <span class="text-lg">760</span> <span class="fg-4">₽</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
-              <article class="card card-dish" >
-                <img src="assets/img/og-image.jpg" loading="lazy" class="card-img-top ratio-4x5 lg:ratio-1x1" alt="">
-                <div class="card-body pt-4">
-                  <h4 class="card-title">Со снежным крабом</h4>
-                  <div class="fs-sm">570 г · 30 см</div>
-                  <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">сыр "моцарелла", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут</p>
-                  <div class="fw-bold">
-                    <span class="text-lg">760</span> <span class="fg-4">₽</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
-              <article class="card card-dish" >
-                <img src="assets/img/og-image.jpg" loading="lazy" class="card-img-top ratio-4x5 lg:ratio-1x1" alt="">
-                <div class="card-body pt-4">
-                  <h4 class="card-title">Чесночная</h4>
-                  <div class="fs-sm">570 г · 30 см</div>
-                  <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">сыр "моцарелла", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут</p>
-                  <div class="fw-bold">
-                    <span class="text-lg">760</span> <span class="fg-4">₽</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
-              <article class="card card-dish" >
-                <img src="assets/img/og-image.jpg" loading="lazy" class="card-img-top ratio-4x5 lg:ratio-1x1" alt="">
-                <div class="card-body pt-4">
-                  <h4 class="card-title">Чесночная</h4>
-                  <div class="fs-sm">570 г · 30 см</div>
-                  <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">сыр "моцарелла", пицца соус, томаты, копченое куриное филе,сливочно-чесночный соус,кунжут</p>
-                  <div class="fw-bold">
-                    <span class="text-lg">760</span> <span class="fg-4">₽</span>
-                  </div>
-                </div>
-              </article>
-            </div>
+            {% set rollsBaked = [
+              {
+                id: "roll-caesar",
+                name: "Цезарь",
+                                weight: "260 г",
+                quantity: "8 шт",
+                halal: true,
+                desc: "куриное филе, сыр \"пармезан\", салат айсберг, соус \"Цезарь\", кунжут",
+                price: 540,
+                images: [
+                  { src: "https://images.unsplash.com/photo-1617196034183-421b4917c92d?auto=format&fit=crop&w=500&h=500&q=80", alt: "Запечённый ролл «Цезарь»" }
+                ]
+              },
+              {
+                id: "roll-smoked-chicken",
+                name: "С копчёной курицей",
+                                weight: "270 г",
+                quantity: "8 шт",
+                halal: true,
+                desc: "копчёное куриное филе, сыр «гауда», томаты, кисло-сладкий соус, кунжут",
+                price: 560,
+                images: [
+                  { src: "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=500&h=500&q=80", alt: "Запечённый ролл «С копчёной курицей», вид 1" },
+                  { src: "https://images.unsplash.com/photo-1607301405390-d831c242f59b?auto=format&fit=crop&w=500&h=500&q=80", alt: "Запечённый ролл «С копчёной курицей», вид 2" },
+                  { src: "https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=500&h=500&q=80", alt: "Запечённый ролл «С копчёной курицей», вид 3" }
+                ]
+              },
+              {
+                id: "roll-garlic",
+                name: "Чесночная",
+                                weight: "250 г",
+                quantity: "8 шт",
+                halal: true,
+                desc: "куриное филе, сыр «моцарелла», сливочно-чесночный соус, кунжут",
+                price: 520,
+                images: []
+              },
+              {
+                id: "roll-snow-crab",
+                name: "Со снежным крабом",
+                                weight: "240 г",
+                quantity: "8 шт",
+                halal: true,
+                spicy: true,
+                desc: "снежный краб, сыр «моцарелла», огурец, соус «Спайси», тобико",
+                price: 660,
+                images: [
+                  { src: "https://images.unsplash.com/photo-1562802378-063ec186a863?auto=format&fit=crop&w=500&h=500&q=80", alt: "Запечённый ролл «Со снежным крабом», вид 1" },
+                  { src: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=500&h=500&q=80", alt: "Запечённый ролл «Со снежным крабом», вид 2" }
+                ]
+              },
+              {
+                id: "roll-salmon",
+                name: "С лососем",
+                                weight: "230 г",
+                quantity: "8 шт",
+                halal: true,
+                spicy: true,
+                desc: "лосось, сыр «Филадельфия», авокадо, соус «Спайси», кунжут",
+                price: 690,
+                images: [
+                  { src: "https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=500&h=500&q=80", alt: "Запечённый ролл «С лососем», вид 1" },
+                  { src: "https://images.unsplash.com/photo-1777891258119-22e5aa698b8a?auto=format&fit=crop&w=500&h=500&q=80", alt: "Запечённый ролл «С лососем», вид 2" },
+                  { src: "https://images.unsplash.com/photo-1774635804786-5ebb8f88dcdf?auto=format&fit=crop&w=500&h=500&q=80", alt: "Запечённый ролл «С лососем», вид 3" },
+                  { src: "https://images.unsplash.com/photo-1774635800472-41eaa93c1453?auto=format&fit=crop&w=500&h=500&q=80", alt: "Запечённый ролл «С лососем», вид 4" }
+                ]
+              },
+              {
+                id: "roll-eel",
+                name: "С угрём",
+                                weight: "250 г",
+                quantity: "8 шт",
+                halal: true,
+                desc: "угорь, сыр «моцарелла», огурец, соус «Унаги», кунжут",
+                price: 720,
+                images: [
+                  { src: "https://images.unsplash.com/photo-1736885978380-8d7d9f7d7880?auto=format&fit=crop&w=500&h=500&q=80", alt: "Запечённый ролл «С угрём»" }
+                ]
+              }
+            ] %}
+            {% for dish in rollsBaked %}
+              {{ dishCard(dish, "Роллы запечённые") }}
+            {% endfor %}
 
             <div class="col-12">
               <div class="py-3"></div>
@@ -331,135 +340,70 @@
         </div>
 
         <div class="col-auto">
-          <aside id="korzina" class="aside-sticky aside-korzina">
-            <div class="hstack">
-              <h3 class="">
+          <aside id="korzina" class="aside-sticky aside-korzina" data-cart>
+            <div class="hstack mb-5">
+              <h3 class="mb-0 fg-3">
                 Корзина
               </h3>
 
-              <span class="position-relative ms-6">
+              <span class="position-relative ms-6 is-empty" aria-hidden="true" data-cart-badge>
                 <span class="badge  theme-primary position-absolute top-0 start-100 translate-middle">
-                  3
-                  <span class="visually-hidden">позиций в заказе</span>
+                  <span class="fw-medium" data-cart-count>0</span>
+                  <span class="visually-hidden">шт в корзине</span>
                 </span>
+              </span>
+
+              <span class="ms-auto cart-actions">
+                <button type="button" class="btn btn-link btn-sm p-0 theme-secondary is-hidden min-h-0 mt--1 btn-hit text-nowrap cart-action-btn" data-cart-clear>
+                  Очистить
+                </button>
+                <button type="button" class="btn btn-link btn-sm p-0 theme-secondary is-hidden min-h-0 mt--1 btn-hit text-nowrap cart-action-btn" data-cart-undo>
+                  Вернуть
+                </button>
               </span>
             </div>
             <div class="aside-scroll">
-              <ul class="list-unstyled vstack gap-6">
-                <li class="vstack gap-2">
-                  <div class="h6 mb-0 fw-bold fg-3">Пицца</div>
-                  <div class="hstack gap-1 lh-1">
-                    <span class="text-truncate" title="Мясная">Мясная</span>
-                    <span class="me-1">× 1 шт</span>
-                    <span class="font-tabular-nums ms-auto">980 <span class="fg-4">₽</span></span>
-                    <button type="button" class="btn-text theme-secondary btn-remove ms-1" aria-label="Удалить из корзины">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="hstack gap-1 lh-1">
-                    <span class="text-truncate" title="Чесночная">Чесночная</span>
-                    <span class="me-1">× 1 шт</span>
-                    <span class="font-tabular-nums ms-auto">760 <span class="fg-4">₽</span></span>
-                    <button type="button" class="btn-text theme-secondary btn-remove ms-1" aria-label="Удалить из корзины">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="hstack gap-1 lh-1">
-                    <span class="text-truncate" title="Цезарь">Цезарь</span>
-                    <span class="me-1">× 10 шт</span>
-                    <span class="font-tabular-nums ms-auto">820 <span class="fg-4">₽</span></span>
-                    <button type="button" class="btn-text theme-secondary btn-remove ms-1" aria-label="Удалить из корзины">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>
-                      </svg>
-                    </button>
-                  </div>
-                </li>
-                <li class="vstack gap-2">
-                  <div class="h6 mb-0 fw-bold fg-3">Роллы запечённые</div>
-                  <div class="hstack gap-1 lh-1">
-                    <span class="text-truncate" title="С копченой курицей">С копченой курицей</span>
-                    <span class="me-1">× 1 шт</span>
-                    <span class="font-tabular-nums ms-auto">520 <span class="fg-4">₽</span></span>
-                    <button type="button" class="btn-text theme-secondary btn-remove ms-1" aria-label="Удалить из корзины">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="hstack gap-1 lh-1">
-                    <span class="text-truncate" title="Со снежным крабом">Со снежным крабом</span>
-                    <span class="me-1">× 1 шт</span>
-                    <span class="font-tabular-nums ms-auto">530 <span class="fg-4">₽</span></span>
-                    <button type="button" class="btn-text theme-secondary btn-remove ms-1" aria-label="Удалить из корзины">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="hstack gap-1 lh-1">
-                    <span class="text-truncate" title="Филадельфия запечённая">Филадельфия запечённая</span>
-                    <span class="me-1">× 10 шт</span>
-                    <span class="font-tabular-nums ms-auto">590 <span class="fg-4">₽</span></span>
-                    <button type="button" class="btn-text theme-secondary btn-remove ms-1" aria-label="Удалить из корзины">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>
-                      </svg>
-                    </button>
-                  </div>
-                </li>
-                <li class="vstack gap-2">
-                  <div class="h6 mb-0 fw-bold fg-3">Коктейли молочные</div>
-                  <div class="hstack gap-1 lh-1">
-                    <span class="text-truncate" title="Молочный мохито">Молочный мохито</span>
-                    <span class="me-1">× 1 шт</span>
-                    <span class="font-tabular-nums ms-auto">290 <span class="fg-4">₽</span></span>
-                    <button type="button" class="btn-text theme-secondary btn-remove ms-1" aria-label="Удалить из корзины">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>
-                      </svg>
-                    </button>
-                  </div>
-                  <div class="hstack gap-1 lh-1">
-                    <span class="text-truncate" title="Фирменный Skandilove">Фирменный Skandilove</span>
-                    <span class="me-1">× 1 шт</span>
-                    <span class="font-tabular-nums ms-auto">340 <span class="fg-4">₽</span></span>
-                    <button type="button" class="btn-text theme-secondary btn-remove ms-1" aria-label="Удалить из корзины">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>
-                      </svg>
-                    </button>
-                  </div>
-                </li>
-                <li class="vstack gap-2">
-                  <div class="hstack lh-1 align-items-baseline">
-                    <span class="fw-semibold fg-3 ms-auto">Итого </span>
-                    <span class="text-lg fw-bold font-tabular-nums ms-2">15 640 </span>
-                    <span class="fg-4 fw-bold">₽</span>
-                  </div>
+              <ul class="list-unstyled vstack gap-6" data-cart-items>
+                <li class="cart-empty">
+                  <svg class="cart-empty__icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 7h12l1 13H5L6 7z" />
+                    <path d="M9 7a3 3 0 0 1 6 0" />
+                    <path d="M9.5 12.5c1.2.8 3.8.8 5 0" />
+                  </svg>
+                  <div class="cart-empty__title">Корзина пока пуста</div>
+                  <div class="cart-empty__hint">Нажмите «+» на карточке блюда, чтобы собрать заказ</div>
                 </li>
               </ul>
-              <form action="#" method="post" class="vstack gap-2 mt-7">
+
+              <div class="hstack lh-1 align-items-baseline mt-6 is-hidden" data-cart-summary>
+                <span class="fw-semibold fg-3 ms-auto me-2">Итого</span>
+                <span class="text-lg fw-bold font-tabular-nums ms-2" data-cart-total>0</span> <span class="fg-4 fw-bold">₽</span>
+              </div>
+
+              <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-cart-undo-bar>
+                <span data-cart-undo-text></span>
+              </div>
+
+              <form action="#" method="post" class="cart-checkout vstack gap-2 mt-7 is-hidden" data-cart-checkout>
                 <div class="form-group gap-6">
                   <div class="form-field">
-                    <label class="form-label" for="orderPhone">Телефон</label>
-                    <input type="tel" class="form-control" id="orderPhone" name="phone" autocomplete="tel" required>
+                    <label class="form-label" for="cartPhone">Телефон</label>
+                    <input type="tel" class="form-control" id="cartPhone" name="phone" autocomplete="tel" required>
                     {# <div class="form-text lh-1 mt--1">
                       Для обратной связи
                     </div> #}
                   </div>
                   <div class="form-field">
-                    <label for="fieldComment" class="form-label">Комментарий</label>
-                    <textarea placeholder="Например: адрес доставки или к кому обращаться?" class="form-control" id="fieldComment" rows="2"></textarea>
+                    <label for="cartComment" class="form-label">Комментарий</label>
+                    <textarea placeholder="Например: адрес доставки или к кому обращаться?" class="form-control" id="cartComment" rows="2"></textarea>
                     {# <div class="form-text lh-1 mt--1">
                       Укажите детали или пожелания
                     </div> #}
                   </div>
-                  <button type="submit" class="btn btn-solid theme-primary w-100 mt-1">Отправить заявку</button>
+                  <button type="submit" class="btn btn-solid theme-primary w-100 mt-1 cart-submit" data-cart-submit>
+                    <span class="cart-submit__label">Отправить заявку</span>
+                  </button>
+                  <p class="fw-medium fg-danger mb-0 is-hidden" data-cart-error role="alert"></p>
                 </div>
               </form>
             </div>

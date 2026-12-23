@@ -9,6 +9,8 @@ import initSmartSticky from "./sticky-smart.js";
 import initScrollAnimations from "./scroll-animations.js";
 import initBottomNavOffset from "./bottom-nav-offset.js";
 import initOverlayAutofocus from "./overlay-focus.js";
+import initProductGalleries from "./product-gallery.js";
+import initCart from "./cart.js";
 
 // Каждая подсистема запускается отдельно: ошибка в одной не мешает остальным.
 function safeInit(name, fn) {
@@ -109,6 +111,8 @@ document.addEventListener("DOMContentLoaded", () => {
   safeInit("smart sticky", () => initSmartSticky(lenis));
   safeInit("bottom nav offset", initBottomNavOffset);
   safeInit("overlay autofocus", initOverlayAutofocus);
+  safeInit("product galleries", initProductGalleries);
+  safeInit("cart", initCart);
 
   syncDrawerContainerBounds();
   window.addEventListener("resize", syncDrawerContainerBounds);

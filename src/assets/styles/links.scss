@@ -1,5 +1,7 @@
 a {
   text-decoration-color: color-mix(in oklch, currentColor 33%, transparent);
+  // text-decoration-thickness: 0.5px;
+  text-decoration-thickness: auto;
   transition:
     background-color 0.15s var(--transition-timing-control),
     border-color 0.15s var(--transition-timing-control),

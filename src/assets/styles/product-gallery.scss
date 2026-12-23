@@ -1,0 +1,158 @@
+@use "mixins" as mix;
+
+@layer components {
+  .product-gallery {
+    /* Блеклая подложка в цвет primary: видна, пока фото грузится или если оно не загрузилось */
+    --product-gallery-fallback: color-mix(
+      in srgb,
+      var(--primary-base, var(--bs-primary)) 16%,
+      var(--bg-2, var(--bg-1))
+    );
+    --product-gallery-radius: calc(var(--btn-input-border-radius) + 0.25rem);
+    /* Точки узора: цвет берём от текста (работает в тёмной теме), шаг — от --spacer */
+    --product-gallery-pattern-color: color-mix(in oklch, var(--fg-body) 7%, transparent);
+    --product-gallery-pattern-size: calc(var(--spacer) * 1.125);
+
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+    background-color: var(--product-gallery-fallback);
+    /* 0.875rem (14px) → коэффициент 1.855 по политике 40px */
+    @include mix.smooth-br(var(--product-gallery-radius), $k: 1.855);
+    background-image: radial-gradient(
+      circle,
+      var(--product-gallery-pattern-color) 1px,
+      transparent 1.5px
+    );
+    background-size: var(--product-gallery-pattern-size) var(--product-gallery-pattern-size);
+    background-position: center;
+  }
+
+  .product-gallery__track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-gallery__track img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+    background: var(--product-gallery-fallback);
+    color: transparent;
+    font-size: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out;
+  }
+
+  .product-gallery__track img.is-active {
+    opacity: 1;
+  }
+
+  /* Если фото не загрузилось, вместо иконки битого изображения остаётся подложка */
+  .product-gallery__track img.is-error {
+    opacity: 0;
+  }
+
+  /* Один слайд: точки и зоны наведения не нужны (скрыты сразу, ещё до запуска JS) */
+  .product-gallery:has(> .product-gallery__track > :only-child) {
+    .product-gallery__dots,
+    .product-gallery__zones {
+      display: none;
+    }
+  }
+
+  .product-gallery__zones {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: none;
+  }
+
+  /* Точки слева снизу */
+  .product-gallery__dots {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+  }
+
+  .product-gallery__dot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .product-gallery__dot.is-active {
+    background: #fff;
+    transform: scale(1.25);
+  }
+
+  /* Кнопка «+» справа снизу: визуал и состояния — Bootstrap .btn/.btn-solid */
+  .product-gallery__add {
+    --product-gallery-add-inset: 0.65rem;
+    --btn-min-height: 0;
+    --btn-press-hover-scale: 1.06;
+
+    position: absolute;
+    inset-block-end: var(--product-gallery-add-inset);
+    inset-inline-end: var(--product-gallery-add-inset);
+    z-index: 3;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    min-height: 0;
+    touch-action: manipulation;
+
+    /* Расширяем область наведения до краёв галереи, не меняя размеров кнопки */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: calc(var(--product-gallery-add-inset) * -1.1);
+    }
+  }
+
+  /* Hover-зоны включаем только там, где реально есть мышь */
+  @media (hover: hover) and (pointer: fine) {
+    .product-gallery__zones {
+      display: flex;
+    }
+
+    .product-gallery__zone {
+      flex: 1;
+      height: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-gallery__track img,
+    .product-gallery__dot {
+      transition: none;
+    }
+  }
+
+  .product-spicy-icon {
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin-left: 0.1em;
+    vertical-align: -0.1em;
+    color: var(--bs-danger-text-emphasis, #9a2f2f);
+  }
+
+}
