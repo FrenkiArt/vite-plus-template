@@ -148,6 +148,14 @@
 .aside-scroll {
   max-height: 50%;
   overflow-y: auto;
+  // Фон дорожки скроллбара прозрачный: остаётся только ползунок.
+  // Значения ползунка — те же, что в глобальном правиле в base.scss.
+  scrollbar-color: color-mix(in oklch, var(--primary-base) 75%, transparent)
+    transparent;
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
   // По умолчанию (auto) колесо после конца списка продолжает скроллить страницу.
   // Lenis c allowNestedScroll так и передаёт остаток жеста странице.
   overflow-x: initial;

@@ -1,15 +1,15 @@
 # Handoff сессии — vite-plus-template
 
 ## Статус одной строкой
-Сделана корзина на ванильном JS в боковой колонке `index.njk`: состояние в localStorage, группировка по категориям, Undo, анимированный список, отправка заявки со спиннером и карточкой «Заявка отправлена», плюс общий модуль вывода чисел и универсальные анимации. Всё собирается; логика корзины и отправки проверена в браузере на `dist`. Не закоммичено.
+Сделана корзина на ванильном JS в боковой колонке `index.njk`: состояние в localStorage, группировка по категориям, Undo, анимированный список, отправка заявки со спиннером и карточкой «Заявка отправлена», плюс общий модуль вывода чисел и универсальные анимации. Всё собирается; логика корзины и отправки проверена в браузере на `dist`. Закоммичено и запушено (см. `git log -1`).
 
 ## Git
 - Проект: `D:/sites/vite-plus-template`, ветка `master`
-- HEAD: `4052051 feat: update layout and styles, enable nested Lenis scroll`
+- HEAD перед коммитом этой сессии: `1b9b844 feat: add cart with undo, checkout states and shared formatting`
 - Remote: `origin` → `https://github.com/FrenkiArt/vite-plus-template.git`
-- В этой сессии коммитов не было: всё лежит в рабочем дереве.
+- Коммиты этой сессии: `4052051..1b9b844` (корзина, формат чисел, анимации, документация) и следующий коммит с прозрачной дорожкой скроллбара `.aside-scroll`. Оба запушены в `origin/master`.
 - Работа прошлой сессии (cookie-баннер, `bottom-nav-offset`, автофокус в drawer/dialog) уже в коммите `4052051`; её описание заменено этим файлом, детали — в `git show 4052051`.
-- `git status` (ключевое): изменены `src/assets/js/my.js`, `src/assets/styles/{main,added-styles,buttons,links,mixins/_index}.scss`, `src/pages/{index,article,catalog,product}.njk`, `vite.config.ts`; новые файлы — `src/assets/js/{cart,format,product-gallery}.js`, `src/assets/styles/{cart,motion,product-gallery}.scss`, `src/assets/styles/mixins/_motion.scss`, `src/components/card-dish.njk`.
+- Что вошло в коммиты: изменены `src/assets/js/my.js`, `src/assets/styles/{main,added-styles,buttons,links,mixins/_index}.scss`, `src/pages/{index,article,catalog,product}.njk`, `vite.config.ts`; новые файлы — `src/assets/js/{cart,format,product-gallery}.js`, `src/assets/styles/{cart,motion,product-gallery}.scss`, `src/assets/styles/mixins/_motion.scss`, `src/components/card-dish.njk`.
 - Сборка: `export PATH="/c/nvm/v22.9.0:$HOME/AppData/Roaming/npm:$PATH" && cd /d/sites/vite-plus-template && npx vp build` → exit 0.
 - Dev-сервер пользователя на `http://localhost:5173/` — не убивать.
 
@@ -51,6 +51,7 @@
 - `.cart-item-aside`: `flex: 0 0 auto; white-space: nowrap; gap: 0.65rem`. `.cart-item-sum`: `tabular-nums`, `text-align: right`.
 - Кнопки «Очистить»/«Вернуть» — одна grid-ячейка `.cart-actions`, скрытие через `visibility`/`opacity`, без `display: none`.
 - `.cart-sent__icon` — акцент `var(--primary-base)`; `[data-cart-error].is-hidden` — `display: none`.
+- `.aside-scroll` (в `added-styles.scss`): `scrollbar-color` с прозрачной дорожкой + `::-webkit-scrollbar-track { background: transparent }`; ползунок остаётся цветным. Фон дорожки глобально красит `*` в `base.scss`, поэтому правило точечное.
 - `buttons.scss`: `.btn-link` с полупрозрачным подчёркиванием, `.btn-text`, `.btn-hit::before { inset: -0.5em }`.
 - `product-gallery.scss`: squircle `$k: 1.855`, кнопка «+» 2.25rem; разметка карточки — `src/components/card-dish.njk` (0–4 фото, метки Halal / Острое, `data-*` для корзины).
 - Данные блюд — массив в `index.njk`: 14 позиций (8 суши-бургеров `sb-*`, 6 роллов `roll-*`), `halal: true` у всех, `spicy: true` у четырёх.
@@ -62,6 +63,7 @@
 - Через 8.5 с карточка сама вернулась к `kind=empty`.
 - Сумма 760 × 20 = `15 200 ₽`: U+202F между разрядами и перед `₽`. Четырёхзначные без разделителя.
 - Шрифт 15px, `letter-spacing` −0.6px (= −4%) на `.cart-item`, `.cart-item-title`, `.cart-item-qty`, `.cart-item-sum`.
+- Окно 1280×620, 14 товаров: `.aside-scroll` прокручивается (842 при 469), ширина полосы 11px, `scrollbar-color` с прозрачной дорожкой, `trackBg = rgba(0,0,0,0)`.
 
 ## Открыто
 - Реальный бэкенд не подключён: у формы нет `data-cart-endpoint`, обработчика `cart:checkout` нет. Без них кнопка «Отправить заявку» даёт текст «Отправка не настроена…».
@@ -71,6 +73,7 @@
 - На 320/390px есть pre-existing горизонтальный overflow страницы — не чинили.
 - Визуально не проверены: карточки блюд с 0–4 фото, метки Halal/Острое, toast/Undo-баннер, `product-gallery`, формы в Drawer/контактах/каталоге.
 - Сборка `npx vp build` проходит, но `vp lint` / `vp fmt` в этой сессии не запускал.
+- Скроллбар `.aside-scroll` глазами не смотрел: проверены вычисленные стили и факт прокрутки.
 
 ## Дельта памяти
 - Обновлён `HANDOFF.md`; в `AGENTS.md` добавлены разделы про корзину, числа и анимации.
