@@ -1,5 +1,7 @@
-// Global typography refinements. Sizes and margins come from Bootstrap tokens.
+@use 'sass:list';
+@use 'sass:selector';
 
+// Global typography refinements. Sizes and margins come from Bootstrap tokens.
 h1,
 .h1 {
   font-size: var(--font-size-4xl);
@@ -12,7 +14,7 @@ h2,
 .h2 {
   font-size: var(--font-size-2xl);
   font-weight: 500;
-  line-height: 1.18;
+  line-height: 1.1;
   letter-spacing: -0.035em;
 }
 
@@ -20,42 +22,51 @@ h3,
 .h3 {
   font-size: var(--font-size-xl);
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 h4,
 .h4 {
   font-size: var(--font-size-lg);
   font-weight: 600;
-  line-height: 1.333;
-  letter-spacing: normal;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+
+
 }
 
 h5,
 .h5 {
   font-size: var(--font-size-md);
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: normal;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
 h6,
 .h6 {
+  --heading-margin-bottom: 0.75em;
   font-size: var(--font-size-sm);
-  font-weight: 700;
-  line-height: 1.5;
+  font-weight: 600;
+  line-height: 1.25;
   letter-spacing: normal;
 }
 
 .lead {
+  font-size: var(--font-size-lg);
   line-height: 1.2;
 }
 
 h1, .h1,  h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
   text-wrap: balance;
+
+  & > a {
+    color: inherit;
+  }
 }
 
+/*
 // Progressive enhancement: trim font ascender/descender space for precise
 // vertical alignment. Browsers without text-box keep normal line boxes.
 @supports (text-box: trim-both) {
@@ -93,12 +104,45 @@ h1, .h1,  h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
     text-box: trim-both ex alphabetic;
   }
 }
+*/
+
+
+@mixin bs6-text-trim-ex($selectors, $layer: utilities) {
+  @supports (text-box: trim-both ex alphabetic) {
+    @layer #{$layer} {
+      :where(#{$selectors}) {
+        text-box: trim-both ex alphabetic;
+      }
+    }
+  }
+}
+
+$user-text-selectors: selector.parse(
+  'h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6, p, .lead, blockquote, .blockquote, figcaption, .figure-caption, address, small'
+);
+
+$bs6-font-size-selectors: selector.parse(
+  '.fs-xs, .fs-sm, .fs-md, .fs-lg, .fs-xl, .fs-2xl, .fs-3xl, .fs-4xl, .fs-5xl, .fs-6xl, .text-xs, .text-sm, .text-md, .text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl'
+);
+
+// Опционально: если всё же нужны кнопки/таблицы/код — раскомментируй и добавь в list.join
+$extra-controls-selectors: selector.parse(
+  'button, .btn, label, legend, th, td, pre, code, li, dt, dd'
+);
+
+$all-text-selectors: list.join(
+  list.join($user-text-selectors, $bs6-font-size-selectors, $separator: comma),
+  $extra-controls-selectors,
+  $separator: comma
+);
+
+@include bs6-text-trim-ex($all-text-selectors);
 
 // Russian editorial dashes for plain and explicitly tight lists.
 // Unclassed UL = editorial dash list; utility classes opt out.
 ul:not([class]),
 ul.tight {
-  padding-inline-start: 1.3em;
+  //padding-inline-start: 1.3em;
   list-style: none;
 
   li::marker {

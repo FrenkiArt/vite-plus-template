@@ -22,6 +22,9 @@ function safeInit(name, fn) {
 // Инициализация Lenis (плавный скролл)
 const lenis = new Lenis({
   autoRaf: true,
+  // Не перехватываем колесо над вложенными скролл-контейнерами
+  // (.aside-scroll и т.п.): они скроллятся нативно, пока реально прокручиваются.
+  allowNestedScroll: true,
   anchors: {
     userData: { isAnchor: true },
   },

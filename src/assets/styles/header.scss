@@ -9,6 +9,18 @@
 }
 
 .header  {
+  isolation: isolate;
+
+  a, button {
+    //filter: drop-shadow(0 0 0px var(--bg-body)) drop-shadow(0 0 4px var(--bg-body)) drop-shadow(0 0 2px var(--bg-body));
+  }
+
+  & :is(a, button, [role="button"], .title) {
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 10px color-mix(in oklch, var(--bg-body) 55%, transparent);
+  }
+
   .navbar {
     background-color: transparent;
   }
@@ -25,7 +37,7 @@
   // Модификатор: Вуаль вместо фона
   // header--veil
   &--veil {
-    background-image: linear-gradient(
+    /* background-image: linear-gradient(
     to bottom,
     var(--bg-body) 0%,
     color-mix(in oklch, var(--bg-body) 72.9%, transparent) 10%,
@@ -66,7 +78,53 @@
         mask-image: linear-gradient(to bottom, black 33%, transparent 100%);
         pointer-events: none;
         transition: background 0.3s ease;
+    } */
+
+    // Единая oklch-кривая: держим плотность в зоне текста, дальше — плавный хвост
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--bg-body) 98%, transparent) 0%,
+      color-mix(in oklch, var(--bg-body) 92%, transparent) 28%,
+      color-mix(in oklch, var(--bg-body) 72%, transparent) 48%,
+      color-mix(in oklch, var(--bg-body) 34.3%, transparent) 64%,
+      color-mix(in oklch, var(--bg-body) 21.6%, transparent) 73%,
+      color-mix(in oklch, var(--bg-body) 12.5%, transparent) 81%,
+      color-mix(in oklch, var(--bg-body) 6.4%, transparent) 88%,
+      color-mix(in oklch, var(--bg-body) 2.7%, transparent) 93%,
+      color-mix(in oklch, var(--bg-body) 0.8%, transparent) 97%,
+      oklch(0 0 0 / 0) 100%
+    );
+
+    &::before {
+      // Лёгкий акцентный тинт
+      background-image: linear-gradient(
+        color-mix(in oklch, var(--primary-base) 9%, transparent) 0%,
+        color-mix(in oklch, var(--primary-base) 3%, transparent) 55%,
+        oklch(0 0 0 / 0) 100%
+      );
+
+      // Блюр держится дольше в зоне текста, затем уходит в ноль без ступеньки
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      mask-image: linear-gradient(
+        to bottom,
+        oklch(0 0 0 / 1) 0%,
+        oklch(0 0 0 / 0.96) 52%,
+        oklch(0 0 0 / 0.62) 76%,
+        oklch(0 0 0 / 0.22) 92%,
+        oklch(0 0 0 / 0) 100%
+      );
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        oklch(0 0 0 / 1) 0%,
+        oklch(0 0 0 / 0.96) 52%,
+        oklch(0 0 0 / 0.62) 76%,
+        oklch(0 0 0 / 0.22) 92%,
+        oklch(0 0 0 / 0) 100%
+      );
     }
+
+
   }
 
   // Модификатор: размытый полупрозрачный градиентный фон с мягким фирменным
@@ -104,7 +162,7 @@
 .header-link  {
   font-size: 1.125rem;
   text-decoration-line: underline;
-  filter: drop-shadow(0 0 8px var(--bg-body)) drop-shadow(0 0 4px var(--bg-body)) drop-shadow(0 0 2px var(--bg-body));
+  //filter: drop-shadow(0 0 0px var(--bg-body)) drop-shadow(0 0 4px var(--bg-body)) drop-shadow(0 0 2px var(--bg-body));
 
   @media (width >= 1024px) {
     text-decoration-line: none;

@@ -2,6 +2,36 @@
   letter-spacing: 0.0225em;
 }
 
+.btn-remove {
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+  height: 1lh;
+  line-height: 1;
+  min-height: initial;
+  padding: 0;
+  position: relative;
+  color: light-dark(var(--gray-300), var(--gray-700));
+
+
+  &::after {
+    content: "";
+    inset: -0.3lh -0.5lh;
+    position: absolute;
+    //background-color: pink;
+  }
+
+  svg, img {
+    transform: scale(1.3);
+    transform-origin: center center;
+  }
+
+  &:hover, &:focus-visible {
+    background: transparent;
+    color: light-dark(var(--red-700), var(--red-300));
+  }
+
+}
+
 .copied {
   position: relative;
 
@@ -18,5 +48,31 @@
     font-size: 12px;
     white-space: nowrap;
     z-index: 10;
+  }
+}
+
+// Увеличивает область клика у .btn-close до 44×44px, не меняя размер иконки.
+// Иконку рисуем через ::before, потому что mask-image у самого .btn-close
+// обрезает всё, включая псевдоэлементы, до размеров кнопки 20×20.
+.btn-close {
+  position: relative;
+  background-color: transparent;
+  mask-image: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentcolor;
+    mask-image: var(--btn-close-icon);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: calc((2.75rem - var(--btn-close-size)) / -2);
   }
 }

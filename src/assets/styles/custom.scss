@@ -7,6 +7,7 @@
     "auto": auto,
     "1x1": #{"1 / 1"},
     "4x3": #{"4 / 3"},
+    "4x5": #{"4 / 5"},
     "16x9": #{"16 / 9"},
     "21x9": #{"21 / 9"},
   ),
@@ -80,10 +81,8 @@ $accent-contrast: accent.contrast($accent-color);
   $border-width: 0.5px,
   $border-widths: (
     keyline: .5px,
+    0: 0px,
     1: 1px,
-    2: 2px,
-    3: 3px,
-    4: 4px,
     5: 5px
   ),
   $border-color: color-mix(in oklch, var(--gray-100), var(--gray-200)),
@@ -95,23 +94,23 @@ $accent-contrast: accent.contrast($accent-color);
     ),
     "sm": (
       "font-size": 0.875rem,
-      "line-height": 1.5,
+      "line-height": 1.25,
     ),
     "md": (
       "font-size": 1rem,
-      "line-height": 1.2,
+      "line-height": 1.35,
     ),
     "lg": (
       "font-size": clamp(1.125rem, 1rem + 0.625vw, 1.25rem),
-      "line-height": 1.333,
+      "line-height": 1.1,
     ),
     "xl": (
       "font-size": clamp(1.5rem, 1.1rem + 0.75vw, 1.75rem),
-      "line-height": 1.25,
+      "line-height": 1.15,
     ),
     "2xl": (
       "font-size": clamp(1.75rem, 1.3rem + 1vw, 2rem),
-      "line-height": 1.18,
+      "line-height": 1.1,
     ),
     "3xl": (
       "font-size": clamp(2rem, 1.5rem + 1.875vw, 2.5rem),
@@ -129,6 +128,8 @@ $accent-contrast: accent.contrast($accent-color);
       "font-size": clamp(3.75rem, 2.5rem + 6.25vw, 5rem),
       "line-height": 1,
     ),
+    /* "5xl": null,
+    "6xl": null, */
   ),
   $utilities: project-utilities.$overrides,
 );
@@ -198,6 +199,8 @@ $accent-contrast: accent.contrast($accent-color);
 
 @forward "bootstrap/scss/root" with (
   $root-tokens: (
+    //--black: #{$black},
+    //--white: #{$white},
     --body-font-family: #{'"Inter", sans-serif'},
     --body-font-size: 1rem,
     --body-line-height: 1.5,
@@ -239,15 +242,18 @@ $accent-contrast: accent.contrast($accent-color);
 // Content: disable individual modules as needed.
 @forward "bootstrap/scss/content/reboot" with (
   $type-tokens: (
-    --heading-margin-bottom: var(--spacer-2),
+    //--heading-margin-bottom: var(--spacer-5),
+    --heading-margin-bottom: max(0.6em, 0.875rem),
     --heading-font-family: #{'"Nunito", "Inter", sans-serif'},
     //--heading-font-style: null,
     //--heading-line-height: 1.2,
-    --paragraph-margin-bottom: var(--spacer),
+    //--paragraph-margin-bottom: var(--spacer),
+    --paragraph-margin-bottom: 1em,
     //--legend-margin-bottom: var(--spacer-2),
     //--legend-font-size: 1.5rem,
     //--legend-font-weight: null,
     //--list-padding-x: var(--spacer-7),
+    --list-padding-x: 1.3em,
   ),
 );
 @forward "bootstrap/scss/content/lists";
@@ -278,17 +284,47 @@ $accent-contrast: accent.contrast($accent-color);
 @forward "bootstrap/scss/forms/labels" with(
   $form-label-tokens: (
     //--label-margin-bottom: calc(var(--spacer) / 2),
+    //--label-font-size: null,
+    //--label-font-style: null,
+    --label-font-weight: 600,
+    --label-color: var(--fg-4),
   ),
 );
 @forward "bootstrap/scss/forms/form-text" with(
   $form-text-tokens: (
     //--form-text-font-size: var(--font-size-sm),
+    //--form-text-font-style: null,
+    //--form-text-font-weight: null,
+    //--form-text-color: var(--fg-2),
   ),
 );
 @forward "bootstrap/scss/forms/form-control" with (
   $form-control-tokens: (
-    --control-transition-timing: var(--transition-timing-control),
+    //--control-min-height: var(--btn-input-min-height),
+    //--control-padding-y: var(--btn-input-padding-y),
+    //--control-padding-x: var(--btn-input-padding-x),
+    //--control-font-size: var(--btn-input-font-size),
+    //--control-line-height: var(--btn-input-line-height),
+    //--control-fg: var(--btn-input-fg),
+    //--control-bg: var(--btn-input-bg),
+    //--control-border-width: var(--border-width),
+    //--control-border-color: var(--border-color),
     --control-border-radius: var(--btn-input-border-radius),
+    //--control-box-shadow: var(--box-shadow-inset),
+    //--control-action-bg: var(--bg-1),
+    //--control-action-hover-bg: var(--bg-2),
+    //--control-transition-property: "border-color, box-shadow",
+    //--control-transition-duration: .15s,
+    --control-transition-timing: var(--transition-timing-control),
+    //--control-placeholder-color: var(--fg-3),
+    --control-placeholder-color: var(--fg-4),
+    //--control-disabled-color: var(--control-fg),
+    //--control-disabled-bg: var(--bg-2),
+    //--control-disabled-border-color: var(--control-border-color),
+    //--control-select-bg: #{escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='#00000080' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/></svg>"))},
+    //--control-select-bg-position: right .75rem center,
+    //--control-select-bg-size: 16px 12px,
+    //--control-select-bg-dark: #{escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='#ffffff80' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/></svg>"))},
   ),
 );
 @forward "bootstrap/scss/forms/check" with (
@@ -395,7 +431,20 @@ $accent-contrast: accent.contrast($accent-color);
 );
 //@forward "bootstrap/scss/alert";
 //@forward "bootstrap/scss/avatar";
-//@forward "bootstrap/scss/badge";
+@forward "bootstrap/scss/badge" with (
+  $badge-tokens: (
+    //--badge-gap: .375em,
+    //--badge-padding-x: .625em,
+    //--badge-padding-y: .25em,
+    //--badge-font-size: clamp(12px, .75em, .75em),
+    --badge-font-weight: var(--font-weight-medium),
+    //--badge-color: inherit,
+    //--badge-bg: var(--bg-2),
+    //--badge-border-width: var(--border-width),
+    //--badge-border-color: transparent,
+    //--badge-border-radius: var(--radius-7),
+  ),
+);
 @forward "bootstrap/scss/breadcrumb" with (
   $breadcrumb-tokens: (
     //--breadcrumb-font-size: inherit,
@@ -437,11 +486,15 @@ $accent-contrast: accent.contrast($accent-color);
 @forward "bootstrap/scss/card" with (
   $card-tokens: (
     //--card-spacer-y: var(--spacer-6),
+    --card-spacer-y: var(--spacer-6),
     //--card-spacer-x: var(--spacer-6),
+    --card-spacer-x: var(--spacer-0),
     //--card-subtitle-color: inherit,
     //--card-border-width: var(--border-width),
+    --card-border-width: 0,
     //--card-border-color: var(--border-color),
     //--card-border-radius: var(--radius-7),
+    --card-border-radius: 0,
     //--card-box-shadow: none,
     //--card-inner-border-radius: calc(var(--card-border-radius) - var(--border-width)),
     //--card-cap-padding-y: var(--spacer-3),
@@ -454,6 +507,7 @@ $accent-contrast: accent.contrast($accent-color);
     //--card-img-overlay-padding: var(--card-spacer-y),
     //--card-group-margin: #{$grid-gutter-x * .5},
     //--card-body-gap: calc(var(--card-spacer-y) * .5),
+    --card-body-gap: calc(var(--card-spacer-y) * .5),
   )
 );
 //@forward "bootstrap/scss/carousel";

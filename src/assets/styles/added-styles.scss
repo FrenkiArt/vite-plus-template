@@ -20,15 +20,14 @@
   }
 }
 
+.veil-top,
 .veil-bottom {
   position: fixed;
-  inset: auto 0 0;
-  z-index: 20;
-  height: var(--veil-height);
+  left: 0;
+  right: 0;
+  z-index: 19; // ниже .header (20)
   pointer-events: none;
-  transform: scaleY(-1);
-  background: linear-gradient(
-    to bottom,
+  /* --veil-curve:
     var(--bg-body) 0%,
     color-mix(in oklch, var(--bg-body) 72.9%, transparent) 10%,
     color-mix(in oklch, var(--bg-body) 51.2%, transparent) 20%,
@@ -39,33 +38,78 @@
     color-mix(in oklch, var(--bg-body) 2.7%, transparent) 70%,
     color-mix(in oklch, var(--bg-body) 0.8%, transparent) 80%,
     color-mix(in oklch, var(--bg-body) 0.1%, transparent) 90%,
-    transparent 100%
-  );
+    oklch(0 0 0 / 0) 100%; */
+  --veil-curve:
+    color-mix(in oklch, var(--bg-body) 90%, transparent) 0%,
+    color-mix(in oklch, var(--bg-body) 72.9%, transparent) 12%,
+    color-mix(in oklch, var(--bg-body) 51.2%, transparent) 24%,
+    color-mix(in oklch, var(--bg-body) 34.3%, transparent) 36%,
+    color-mix(in oklch, var(--bg-body) 21.6%, transparent) 48%,
+    color-mix(in oklch, var(--bg-body) 12.5%, transparent) 60%,
+    color-mix(in oklch, var(--bg-body) 6.4%, transparent) 72%,
+    color-mix(in oklch, var(--bg-body) 2.7%, transparent) 83%,
+    color-mix(in oklch, var(--bg-body) 0.8%, transparent) 92%,
+    color-mix(in oklch, var(--bg-body) 0.1%, transparent) 97%,
+    oklch(0 0 0 / 0) 100%;
 }
 
-// Увеличивает область клика у .btn-close до 44×44px, не меняя размер иконки.
-// Иконку рисуем через ::before, потому что mask-image у самого .btn-close
-// обрезает всё, включая псевдоэлементы, до размеров кнопки 20×20.
-.btn-close {
-  position: relative;
-  background-color: transparent;
-  mask-image: none;
+.veil-top {
+  top: 0;
+  height: var(--veil-top-height);
+  background-image: linear-gradient(to bottom, var(--veil-curve));
+}
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: currentcolor;
-    mask-image: var(--btn-close-icon);
-    mask-repeat: no-repeat;
-    mask-position: center;
-    mask-size: contain;
+.veil-bottom {
+  bottom: 0;
+  height: var(--veil-height);
+  background-image: linear-gradient(to top, var(--veil-curve));
+}
+
+.aside-korzina {
+  min-width: 20ch;
+  max-width: 28ch;
+}
+
+.row {
+  border-left: 0.5px solid pink;
+  border-right: 0.5px solid pink;
+}
+
+@layer typography-fixes {
+
+  :is(.text-6xl, .fs-6xl):not(.text-center):not(.no-shift) {
+    margin-inline-start: -0.07em;
+  }
+  :is(.text-5xl, .fs-5xl):not(.text-center):not(.no-shift) {
+    margin-inline-start: -0.07em;
+  }
+  :is(h1, .h1, .text-4xl, .fs-4xl):not(.text-center):not(.no-shift) {
+    margin-inline-start: -0.06em;
+  }
+  :is(.text-3xl, .fs-3xl):not(.text-center):not(.no-shift) {
+    margin-inline-start: -0.06em;
+  }
+  :is(h2, .h2, .text-2xl, .fs-2xl):not(.text-center):not(.no-shift) {
+    margin-inline-start: -0.05em;
+  }
+  :is(h3, .h3, .text-xl, .fs-xl):not(.text-center):not(.no-shift) {
+    margin-inline-start: -0.05em;
+  }
+  :is(h4, .h4, .text-lg, .fs-lg):not(.text-center):not(.no-shift) {
+    margin-inline-start: -0.05em;
+  }
+  :is(h5, .h5, .text-md, .fs-md):not(.text-center):not(.no-shift) {
+    margin-inline-start: -0.05em;
   }
 
-  &::after {
-    content: "";
-    position: absolute;
-    inset: calc((2.75rem - var(--btn-close-size)) / -2);
+}
+
+.card-dish {
+
+
+  .card-title {
+    line-height: 0.9;
+    margin-bottom: 0.05em;
   }
 }
 
@@ -83,27 +127,28 @@
   }
 }
 
-.veil-top {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 20;
-  height: var(--veil-top-height);
-  pointer-events: none;
-  background-image: linear-gradient(
-    to bottom,
-    var(--bg-body) 0%,
-    color-mix(in oklch, var(--bg-body) 72.9%, transparent) 10%,
-    color-mix(in oklch, var(--bg-body) 51.2%, transparent) 20%,
-    color-mix(in oklch, var(--bg-body) 34.3%, transparent) 30%,
-    color-mix(in oklch, var(--bg-body) 21.6%, transparent) 40%,
-    color-mix(in oklch, var(--bg-body) 12.5%, transparent) 50%,
-    color-mix(in oklch, var(--bg-body) 6.4%, transparent) 60%,
-    color-mix(in oklch, var(--bg-body) 2.7%, transparent) 70%,
-    color-mix(in oklch, var(--bg-body) 0.8%, transparent) 80%,
-    color-mix(in oklch, var(--bg-body) 0.1%, transparent) 90%,
-    transparent 100%
-  );
+.aside-sticky {
+  position: sticky;
+  top: var(--header-height, 0px);
+  max-height: calc(100dvh - var(--header-height, 0px) - var(--bottom-ui-offset, 0px));
+
+  margin-bottom: 1em;
+  display: flex;
+  flex-direction: column;
+  z-index: 22;
 }
+
+.aside-scroll {
+  max-height: 50%;
+  overflow-y: auto;
+  // По умолчанию (auto) колесо после конца списка продолжает скроллить страницу.
+  // Lenis c allowNestedScroll так и передаёт остаток жеста странице.
+  overflow-x: initial;
+  //scrollbar-gutter: stable;
+  margin-right: -1em;
+  padding: 0.5em 1em 0.5em 0;
+}
+
 
 .window-size {
   position: fixed;
@@ -159,6 +204,10 @@
   position: absolute;
 }
 
+.mt--125 {
+  margin-block-start: calc(var(--spacer) * -0.125);
+}
+
 .mt--1 {
   margin-block-start: calc(var(--spacer) * -0.25);
 }
@@ -168,12 +217,8 @@
 }
 
 .order-drawer {
-  align-self: auto;
-  inset: auto var(--drawer-inset) var(--drawer-inset) auto;
-  //width: auto;
+  align-self: flex-end;
   height: auto;
-  --drawer-closed-transform: translateY(calc(100% + var(--drawer-inset)));
-  transform-origin: center bottom;
 
   @media (width >= 1024px) {
     align-self: flex-start;
