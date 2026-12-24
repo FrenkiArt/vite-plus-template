@@ -220,16 +220,20 @@ export function resetCart() {
   sync();
 }
 
-function sync() {
-  // Ручное изменение корзины (или сброс) возвращает обычную заглушку.
-  hideSentCard();
-  saveCart();
-  renderCart();
+function dispatchChange() {
   document.dispatchEvent(
     new CustomEvent(CHANGE_EVENT, {
       detail: { items: getCartItems(), ...getCartTotals() },
     }),
   );
+}
+
+function sync() {
+  // Ручное изменение корзины (или сброс) возвращает обычную заглушку.
+  hideSentCard();
+  saveCart();
+  renderCart();
+  dispatchChange();
 }
 
 // --- Отмена действия (Undo) ------------------------------------------------
@@ -303,7 +307,7 @@ function createIconButton(action, pathData, label) {
   svg.setAttribute("viewBox", "0 0 16 16");
   svg.setAttribute("fill", "none");
   svg.setAttribute("stroke", "currentColor");
-  svg.setAttribute("stroke-width", "2.5");
+  svg.setAttribute("stroke-width", "2");
   svg.setAttribute("stroke-linecap", "round");
   svg.setAttribute("aria-hidden", "true");
 
@@ -437,11 +441,11 @@ function updateRow(row, item) {
 
 function createGroup(category) {
   const groupEl = document.createElement("li");
-  groupEl.className = "cart-group vstack gap-2";
+  groupEl.className = "cart-group vstack gap-1";
   groupEl.dataset.cartGroup = category;
 
-  const titleEl = document.createElement("div");
-  titleEl.className = "h6 mb-0 fw-bold fg-3";
+  const titleEl = document.createElement("h6");
+  titleEl.className = "h6 mb-0 fw-bold";
   titleEl.textContent = category;
   groupEl.append(titleEl);
 
@@ -917,11 +921,7 @@ function handleStorage(event) {
   cancelUndo();
   loadCart();
   renderCart();
-  document.dispatchEvent(
-    new CustomEvent(CHANGE_EVENT, {
-      detail: { items: getCartItems(), ...getCartTotals() },
-    }),
-  );
+  dispatchChange();
 }
 
 // Точка входа: загружает корзину из localStorage, рисует её и вешает обработчики.
@@ -931,6 +931,9 @@ export default function initCart() {
 
   loadCart();
   renderCart();
+  // Начальное состояние корзины тоже сообщаем подписчикам (кнопки карточек,
+  // другие скрипты): они могли инициализироваться раньше.
+  dispatchChange();
 
   document.addEventListener("click", handleDocumentClick);
   document.addEventListener("submit", handleSubmit);

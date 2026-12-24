@@ -16,6 +16,7 @@
   // классы не нужны. Одна переменная — одно место для настройки.
   --cart-item-tracking: -0.04em;
   letter-spacing: var(--cart-item-tracking);
+
 }
 
 .cart-item-main {
@@ -25,7 +26,8 @@
   gap: 0.35rem;
   flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
+  //overflow: hidden;
+
 }
 
 .cart-item-title {
@@ -247,7 +249,7 @@
 // В drawer край корзины совпадает с краем контента; не даём
 // расширенной области кнопки удаления создавать горизонтальный overflow.
 .cart-drawer .cart-item-aside .btn-remove::after {
-  inset-inline-end: 0;
+  //inset-inline-end: 0;
 }
 
 .cart-drawer__head {
@@ -266,10 +268,15 @@
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
+  margin-right: -1em;
   min-height: 0;
+  overflow: auto;
+  padding-right: 0.5em;
 
   @media (width >= 1024px) {
-
+    margin-right: 0;
+    overflow: initial;
+    padding-right: 0;
   }
 }
 

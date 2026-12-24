@@ -81,12 +81,12 @@
 .btn-remove {
   aspect-ratio: 1 / 1;
   border-radius: 0;
+  color: light-dark(var(--gray-300), var(--gray-700));
   height: 1lh;
   line-height: 1;
   min-height: initial;
   padding: 0;
   position: relative;
-  color: light-dark(var(--gray-300), var(--gray-700));
 
 
   &::after {
@@ -132,24 +132,24 @@
 // Иконку рисуем через ::before, потому что mask-image у самого .btn-close
 // обрезает всё, включая псевдоэлементы, до размеров кнопки 20×20.
 .btn-close {
-  position: relative;
   background-color: transparent;
   mask-image: none;
+  position: relative;
 
   &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
     background-color: currentcolor;
+    content: "";
+    inset: 0;
     mask-image: var(--btn-close-icon);
-    mask-repeat: no-repeat;
     mask-position: center;
+    mask-repeat: no-repeat;
     mask-size: contain;
+    position: absolute;
   }
 
   &::after {
     content: "";
-    position: absolute;
     inset: calc((2.75rem - var(--btn-close-size)) / -2);
+    position: absolute;
   }
 }

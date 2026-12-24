@@ -1,5 +1,9 @@
 @use "mixins" as mix;
 
+// Кадры кнопки добавления: микро-отклик на клик и на смену числа.
+@include mix.kf-pulse(product-add-pop, 1.12);
+@include mix.kf-pulse(product-add-count-pulse, 1.18);
+
 @layer components {
   .product-gallery {
     /* Блеклая подложка в цвет primary: видна, пока фото грузится или если оно не загрузилось */
@@ -113,10 +117,13 @@
     --btn-min-height: 0;
     --btn-press-hover-scale: 1.06;
 
+    align-items: center;
     block-size: 2.25rem;
+    display: grid;
     inline-size: 2.25rem;
     inset-block-end: var(--product-gallery-add-inset);
     inset-inline-end: var(--product-gallery-add-inset);
+    justify-items: center;
     min-height: 0;
     position: absolute;
     touch-action: manipulation;
@@ -128,6 +135,55 @@
       position: absolute;
       inset: calc(var(--product-gallery-add-inset) * -1.1);
     }
+  }
+
+  /* Иконка и число лежат в одной ячейке и плавно сменяют друг друга */
+  .product-gallery__add-icon,
+  .product-gallery__add-count {
+    align-items: center;
+    display: flex;
+    grid-area: 1 / 1;
+    justify-content: center;
+    transition:
+      opacity mix.$motion-fast mix.$motion-ease,
+      scale mix.$motion-fast mix.$motion-ease;
+  }
+
+  .product-gallery__add-icon {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .product-gallery__add-count {
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    scale: 0.6;
+  }
+
+  /* Число товара в корзине: иконка уходит, число появляется */
+  .product-gallery__add[data-cart-state="count"] {
+    .product-gallery__add-icon {
+      opacity: 0;
+      scale: 0.6;
+    }
+
+    .product-gallery__add-count {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  .product-gallery__add-icon.is-popping {
+    @include mix.motion-pulse(product-add-pop);
+  }
+
+  .product-gallery__add-count.is-updated {
+    @include mix.motion-pulse(product-add-count-pulse);
   }
 
   /* Hover-зоны включаем только там, где реально есть мышь */
@@ -144,8 +200,15 @@
 
   @media (prefers-reduced-motion: reduce) {
     .product-gallery__track img,
-    .product-gallery__dot {
+    .product-gallery__dot,
+    .product-gallery__add-icon,
+    .product-gallery__add-count {
       transition: none;
+    }
+
+    .product-gallery__add-icon.is-popping,
+    .product-gallery__add-count.is-updated {
+      @include mix.motion-off;
     }
   }
 
