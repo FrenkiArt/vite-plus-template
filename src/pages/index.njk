@@ -341,21 +341,7 @@
 
         <div class="col-12 lg:col-auto">
           <div id="korzina" class="cart-aside aside-korzina">
-            <button type="button" class="cart-drawer-toggle btn btn-solid theme-primary btn-press w-100 lg:d-none" data-bs-toggle="drawer" data-bs-target="#drawerCart" aria-controls="drawerCart">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 7h12l1 13H5L6 7z" />
-                <path d="M9 7a3 3 0 0 1 6 0" />
-              </svg>
-              <span>Корзина</span>
-              <span class="cart-drawer-toggle__badge is-empty" aria-hidden="true" data-cart-badge>
-                <span class="badge theme-secondary">
-                  <span class="fw-medium" data-cart-count>0</span>
-                  <span class="visually-hidden">шт в корзине</span>
-                </span>
-              </span>
-            </button>
-
-            <dialog class="lg:drawer drawer-end cart-drawer" id="drawerCart" data-cart data-lenis-prevent aria-labelledby="cartDrawerTitle">
+            <dialog class="lg:drawer drawer-end cart-drawer" id="drawerCart" data-cart aria-labelledby="cartDrawerTitle">
               <button type="button" class="btn-close position-absolute top-0 end-0 mt-5 me-5 lg:d-none" data-bs-dismiss="drawer" aria-label="Закрыть корзину"></button>
 
               <div class="cart-drawer__head hstack mb-5">
@@ -382,48 +368,52 @@
               <div class="cart-drawer__body">
                 <div class="aside-scroll">
                   <ul class="list-unstyled vstack gap-6" data-cart-items>
-                <li class="cart-empty">
-                  <svg class="cart-empty__icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M6 7h12l1 13H5L6 7z" />
-                    <path d="M9 7a3 3 0 0 1 6 0" />
-                    <path d="M9.5 12.5c1.2.8 3.8.8 5 0" />
-                  </svg>
-                  <div class="cart-empty__title">Корзина пока пуста</div>
-                  <div class="cart-empty__hint">Нажмите «+» на карточке блюда, чтобы собрать заказ</div>
-                </li>
-              </ul>
+                    <li class="cart-empty">
+                      <svg class="cart-empty__icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 7h12l1 13H5L6 7z" />
+                        <path d="M9 7a3 3 0 0 1 6 0" />
+                        <path d="M9.5 12.5c1.2.8 3.8.8 5 0" />
+                      </svg>
+                      <div class="cart-empty__title">Корзина пока пуста</div>
+                      <div class="cart-empty__hint">Нажмите «+» на карточке блюда, чтобы собрать заказ</div>
+                    </li>
+                  </ul>
 
-              <div class="hstack lh-1 align-items-baseline mt-6 is-hidden" data-cart-summary>
-                <span class="fw-semibold fg-3 ms-auto me-2">Итого</span>
-                <span class="text-lg fw-bold font-tabular-nums ms-2" data-cart-total>0</span> <span class="fg-4 fw-bold">₽</span>
-              </div>
-
-              <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-cart-undo-bar>
-                <span data-cart-undo-text></span>
-              </div>
-
-              <form action="#" method="post" class="cart-checkout vstack gap-2 mt-7 is-hidden" data-cart-checkout>
-                <div class="form-group gap-6">
-                  <div class="form-field">
-                    <label class="form-label" for="cartPhone">Телефон</label>
-                    <input type="tel" class="form-control" id="cartPhone" name="phone" autocomplete="tel" required>
-                    {# <div class="form-text lh-1 mt--1">
-                      Для обратной связи
-                    </div> #}
+                  <div class="hstack lh-1 align-items-baseline mt-6 is-hidden" data-cart-summary>
+                    <span class="fw-semibold fg-3 ms-auto me-2">Итого</span>
+                    <span class="text-lg fw-bold font-tabular-nums ms-2" data-cart-total>0</span> <span class="fg-4 fw-bold">₽</span>
                   </div>
-                  <div class="form-field">
-                    <label for="cartComment" class="form-label">Комментарий</label>
-                    <textarea placeholder="Например: адрес доставки или к кому обращаться?" class="form-control" id="cartComment" rows="2"></textarea>
-                    {# <div class="form-text lh-1 mt--1">
-                      Укажите детали или пожелания
-                    </div> #}
+
+                  <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-cart-undo-bar>
+                    <span data-cart-undo-text></span>
                   </div>
-                  <button type="submit" class="btn btn-solid theme-primary w-100 mt-1 cart-submit" data-cart-submit>
-                    <span class="cart-submit__label">Отправить заявку</span>
-                  </button>
-                  <p class="fw-medium fg-danger mb-0 is-hidden" data-cart-error role="alert"></p>
-                </div>
-              </form>
+
+                  <form action="#" method="post" class="cart-checkout vstack gap-2 mt-7 is-hidden" data-cart-checkout>
+                    <div class="form-group gap-6">
+                      <div class="form-field">
+                        <label class="form-label" for="cartPhone">Телефон</label>
+                        <input type="tel" class="form-control" id="cartPhone" name="phone" autocomplete="tel" required>
+                        {# <div class="form-text lh-1 mt--1">
+                          Для обратной связи
+                        </div> #}
+                      </div>
+                      <div class="form-field">
+                        <label for="cartComment" class="form-label">Комментарий</label>
+                        <textarea placeholder="Например: адрес доставки или к кому обращаться?" class="form-control" id="cartComment" rows="2"></textarea>
+                        {# <div class="form-text lh-1 mt--1">
+                          Укажите детали или пожелания
+                        </div> #}
+                      </div>
+                      <button type="submit" class="btn btn-solid btn-press theme-primary w-100 mt-1 cart-submit" data-cart-submit>
+                        <span class="cart-submit__label">Отправить заявку</span>
+                      </button>
+                      <p class="fw-medium fg-danger mb-0 is-hidden" data-cart-error role="alert"></p>
+                    </div>
+                  </form>
+
+                  <div style="height: 1em;">
+                    {# просто заглука для скролла, чтобы при скролле не было пустого места снизу, а без скролла норм выглядело #}
+                  </div>
                 </div>
               </div>
             </dialog>
@@ -911,5 +901,19 @@
       </div>
     </div>
   </section>
+
+  <button type="button" class="cart-drawer-toggle btn btn-solid theme-primary btn-press align-self-center lg:d-none" data-bs-toggle="drawer" data-bs-target="#drawerCart" aria-controls="drawerCart">
+    {# <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 7h12l1 13H5L6 7z" />
+      <path d="M9 7a3 3 0 0 1 6 0" />
+    </svg> #}
+    <span>Корзина</span>
+    <span class="cart-drawer-toggle__badge is-empty" aria-hidden="true" data-cart-badge>
+      <span class="badge theme-secondary">
+        <span class="fw-medium" data-cart-count>0</span>
+        <span class="visually-hidden">шт в корзине</span>
+      </span>
+    </span>
+  </button>
 
 {% endblock %}

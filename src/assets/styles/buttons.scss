@@ -91,9 +91,10 @@
 
   &::after {
     content: "";
-    inset: -0.5lh -0.5lh;
+    inset: -0.5lh -0.8lh;
     position: absolute;
     //background-color: pink;
+    //opacity: 0.5;
   }
 
   svg, img {

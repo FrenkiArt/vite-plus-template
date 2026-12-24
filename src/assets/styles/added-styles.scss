@@ -66,16 +66,16 @@
 }
 
 .aside-korzina {
-  min-width: 28ch;
-  max-width: 28ch;
+  @media (width >= 1024px) {
+    min-width: 28ch;
+    max-width: 28ch;
+  }
 }
 
 .row {
   border-left: 0.5px solid pink;
   border-right: 0.5px solid pink;
 }
-
-
 
 @layer typography-fixes {
 
@@ -112,6 +112,53 @@
 }
 
 .card-dish {
+  --btn-size: 2.25rem;
+  --btn-gap: 0.35rem;
+
+  // «Ниша» в правом нижнем углу
+  // .card-dish__corner
+  &__corner {
+    background-color: var(--bg-body);
+    border-top-left-radius: var(--product-gallery-radius);
+    bottom: 0;
+    height: calc(var(--btn-size) + var(--btn-gap));
+    padding: var(--btn-gap) 0 0 var(--btn-gap);
+    position: absolute;
+    right: 0;
+    width: calc(var(--btn-size) + var(--btn-gap));
+    z-index: 2;
+
+    /* Верхнее вогнутое скругление (над нишей, вдоль правого края) */
+    &::before,
+    &::after {
+      content: "";
+      height: var(--btn-input-border-radius);
+      pointer-events: none;
+      position: absolute;
+      width: var(--btn-input-border-radius);
+    }
+
+    &::before {
+      right: 0;
+      bottom: 100%;
+      background: radial-gradient(
+        circle at 0 0,
+        transparent var(--btn-input-border-radius),
+        var(--bg-body) var(--btn-input-border-radius)
+      );
+    }
+
+    /* Левое вогнутое скругление (слева от ниши, вдоль нижнего края) */
+    &::after {
+      right: 100%;
+      bottom: 0;
+      background: radial-gradient(
+        circle at 0 0,
+        transparent var(--btn-input-border-radius),
+        var(--bg-body) var(--btn-input-border-radius)
+      );
+    }
+  }
 
 
   .card-title {
@@ -119,6 +166,8 @@
     margin-bottom: 0.05em;
   }
 }
+
+
 
 // Общая «стеклянная плашка» для элементов поверх контента (шапка и т.п.):
 // полупрозрачный фон в покое, полный фон при наведении/фокусе.
@@ -146,7 +195,7 @@
 }
 
 .aside-scroll {
-  max-height: 50%;
+  //flex: 0 0 auto;
   overflow-y: auto;
   // Фон дорожки скроллбара прозрачный: остаётся только ползунок.
   // Значения ползунка — те же, что в глобальном правиле в base.scss.
@@ -158,10 +207,16 @@
   }
   // По умолчанию (auto) колесо после конца списка продолжает скроллить страницу.
   // Lenis c allowNestedScroll так и передаёт остаток жеста странице.
-  overflow-x: initial;
+  overflow-x: hidden;
   //scrollbar-gutter: stable;
-  margin-right: -1em;
-  padding: 0.5em 1em 0.5em 0;
+  margin-right: 0;
+  padding: 0.5em 0.125em 0em 0.25em;
+
+
+  @media (width >= 1024px) {
+    margin-right: -0.25em;
+    padding: 0.5em 0.125em 0em 0.25em;
+  }
 }
 
 

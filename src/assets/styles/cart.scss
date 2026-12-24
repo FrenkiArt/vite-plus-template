@@ -190,11 +190,6 @@
   flex-direction: column;
   width: 100%;
 
-  &.aside-korzina {
-    min-width: 0;
-    max-width: none;
-  }
-
   @media (width >= 1024px) {
     position: sticky;
     top: var(--header-height, 0px);
@@ -203,25 +198,24 @@
     );
     margin-bottom: 1em;
     z-index: 22;
-
-    &.aside-korzina {
-      min-width: 28ch;
-      max-width: 28ch;
-    }
   }
 }
 
 .cart-drawer-toggle {
-  justify-content: center;
+  //justify-content: center;
+  bottom: 1em;
+  //padding-bottom: env(safe-area-inset-bottom, 0);
+  position: sticky;
+  z-index: 1020;
 }
 
 .cart-drawer-toggle__badge {
-  position: absolute;
+  /* position: absolute;
   inset-block-start: 50%;
   inset-inline-end: 0.75rem;
   display: inline-flex;
   align-items: center;
-  translate: 0 -50%;
+  translate: 0 -50%; */
 }
 
 .cart-drawer {
@@ -272,39 +266,14 @@
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  margin-right: -1em;
   min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding-bottom: 1em;
-  padding-right: 1em;
 
   @media (width >= 1024px) {
-    overflow: hidden;
-    margin-right: 0;
-    padding-bottom: 0;
-    padding-right: 0;
+
   }
 }
 
-.cart-drawer .aside-scroll {
-  flex: 0 0 auto;
-  max-height: none;
-  overflow: visible;
-  margin-right: 0em;
-  padding: 0.5em 0em 0em 0;
 
-  @media (width >= 1024px) {
-    flex: 0 1 auto;
-    min-height: 0;
-    max-height: 50%;
-    overflow-x: hidden;
-    overflow-y: auto;
-    margin-right: -1em;
-    padding: 0.5em 1em 0.5em 0;
-  }
-}
 
 // --- Отправка заявки -------------------------------------------------------
 
