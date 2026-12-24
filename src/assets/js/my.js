@@ -7,7 +7,7 @@ import Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import initSmartSticky from "./sticky-smart.js";
 import initScrollAnimations from "./scroll-animations.js";
-import initBottomNavOffset from "./bottom-nav-offset.js";
+import initBottomUiOffset from "./bottom-ui-offset.js";
 import initOverlayAutofocus from "./overlay-focus.js";
 import initProductGalleries from "./product-gallery.js";
 import initCart from "./cart.js";
@@ -98,7 +98,13 @@ document.addEventListener("click", async (e) => {
     await drawer.hide();
     lenis.unlock();
     history.replaceState(null, "", href);
-    lenis.scrollTo(href, { userData: { isAnchor: true } });
+    // Плавный старт и торможение: без duration/easing Lenis использует
+    // экспоненциальный lerp и первый кадр резко прыгает к цели.
+    lenis.scrollTo(href, {
+      userData: { isAnchor: true },
+      duration: 0.9,
+      easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2),
+    });
   } catch (error) {
     console.error("my.js: drawer anchor navigation failed", error);
   }
@@ -109,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
   safeInit("tel masks", initTelMasks);
   safeInit("scroll animations", initScrollAnimations);
   safeInit("smart sticky", () => initSmartSticky(lenis));
-  safeInit("bottom nav offset", initBottomNavOffset);
+  safeInit("bottom ui offset", initBottomUiOffset);
   safeInit("overlay autofocus", initOverlayAutofocus);
   safeInit("product galleries", initProductGalleries);
   safeInit("cart", initCart);

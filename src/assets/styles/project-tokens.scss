@@ -11,14 +11,15 @@
   // Height of the fixed top fade (veil).
   --veil-top-height: 132px;
 
-  // Занятое снизу место видимой fixed/sticky #bottom-nav (обновляет JS).
-  --bottom-nav-offset: 0px;
+  // Занятое снизу место видимых fixed/sticky элементов с [data-bottom-ui]
+  // (bottom-nav, bottom-float-nav и т.п.). Обновляет bottom-ui-offset.js.
+  --bottom-ui-stack: 0px;
 
-  // Универсальный нижний отступ для плавающих элементов (cookie-баннер и т.п.):
-  // высота нижней навигации или safe-area, если навигации нет.
-  // Высота bottom-nav уже включает её padding-bottom с safe-area.
+  // Универсальный нижний отступ для потребителей (cookie-баннер, drawer и т.п.):
+  // место нижних панелей или safe-area, если панелей нет.
+  // Высота нижней панели уже может включать её padding-bottom с safe-area.
   --bottom-ui-offset: max(
-    var(--bottom-nav-offset, 0px),
+    var(--bottom-ui-stack, 0px),
     env(safe-area-inset-bottom, 0px)
   );
 

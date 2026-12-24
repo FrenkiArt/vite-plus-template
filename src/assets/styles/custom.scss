@@ -476,7 +476,7 @@ $accent-contrast: accent.contrast($accent-color);
     //--chip-dismiss-opacity: .65,
     //--chip-dismiss-hover-opacity: 1,
     //--chip-color: var(--theme-fg, var(--fg-body)),
-    //--chip-bg: var(--theme-bg-subtle, var(--bg-2)),
+    --chip-bg: var(--theme-bg-subtle, var(--bg-2)),
     //--chip-border-color: transparent,
     //--chip-selected-color: var(--theme-contrast, var(--primary-contrast)),
     //--chip-selected-bg: var(--theme-bg, var(--primary-bg)),

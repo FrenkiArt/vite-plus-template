@@ -195,9 +195,8 @@
   @media (width >= 1024px) {
     position: sticky;
     top: var(--header-height, 0px);
-    max-height: calc(
-      100dvh - var(--header-height, 0px) - var(--bottom-ui-offset, 0px)
-    );
+    //max-height: calc(100dvh - var(--header-height, 0px) - var(--bottom-ui-offset, 0px));
+    max-height: calc(100dvh - var(--header-height, 0px));
     margin-bottom: 1em;
     z-index: 22;
   }

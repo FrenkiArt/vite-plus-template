@@ -51,12 +51,12 @@
         {% if dish.weight or dish.quantity or dish.halal or dish.spicy %}
           <div class="fs-sm">
             {% if dish.weight %}{{ dish.weight }}{% endif %}
-            {% if dish.quantity %}{% if dish.weight %} · {% endif %}{{ dish.quantity }}{% endif %}
-            {% if dish.halal %}{% if dish.weight or dish.quantity %} · {% endif %}<span class="fw-bold fg-success">Halal</span>{% endif %}
-            {# {% if dish.spicy %}{% if dish.weight or dish.quantity or dish.halal %} · {% endif %}<span class="fw-bold fg-danger">Острое</span>{% endif %} #}
+            {% if dish.quantity %}{% if dish.weight %} · {% endif %}{{ dish.quantity }}{% endif %}
+            {% if dish.halal %}{% if dish.weight or dish.quantity %} · {% endif %}<span class="fw-bold fg-success">Halal</span>{% endif %}
+            {# {% if dish.spicy %}{% if dish.weight or dish.quantity or dish.halal %} · {% endif %}<span class="fw-bold fg-danger">Острое</span>{% endif %} #}
           </div>
         {% endif %}
-        <p class="card-text text-sm mt-1 mb-3 fg-body fg-opacity-66">{{ dish.desc }}</p>
+        <p class="card-text text-sm mt-1 mb-2 fg-body fg-opacity-66">{{ dish.desc }}</p>
         <div class="fw-bold">
           <span class="text-lg">{{ dish.price | num }}</span> <span class="fg-4">₽</span>
         </div>

@@ -167,8 +167,6 @@
   }
 }
 
-
-
 // Общая «стеклянная плашка» для элементов поверх контента (шапка и т.п.):
 // полупрозрачный фон в покое, полный фон при наведении/фокусе.
 .glass-chip {
@@ -187,7 +185,8 @@
   display: flex;
   flex-direction: column;
   margin-bottom: 1em;
-  max-height: calc(100dvh - var(--header-height, 0px) - var(--bottom-ui-offset, 0px));
+  //max-height: calc(100dvh - var(--header-height, 0px) - var(--bottom-ui-offset, 0px));
+  max-height: calc(100dvh - var(--header-height, 0px));
   position: sticky;
   top: var(--header-height, 0px);
   z-index: 22;
@@ -328,8 +327,24 @@
 }
 
 .menu-list-drawer {
+  //max-height: calc(100dvh - var(--header-height, 0px) - var(--bottom-ui-offset, 0px));
+  max-height: calc(100dvh - var(--header-height, 0px));
+
   @media (width >= 1024px) {
      align-self: flex-end;
+  }
+
+  .nav-link {
+    --nav-link-justify: flex-start;
+  }
+
+  .drawer-body {
+    scrollbar-color: color-mix(in oklch, var(--primary-base) 75%, transparent)
+      transparent;
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
   }
 }
 
