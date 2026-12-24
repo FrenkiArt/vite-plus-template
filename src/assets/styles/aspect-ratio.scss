@@ -17,8 +17,8 @@ $custom-aspect-ratios: (
     @if $min-width != 0 {
       $prefix: bs-breakpoints.breakpoint-prefix($breakpoint, $grid-breakpoints);
 
-      @media (width >= #{$min-width}) {
-        .#{$prefix}ar-#{$name} {
+      .#{$prefix}ar-#{$name} {
+        @media (width >= #{$min-width}) {
           aspect-ratio: #{$ratio};
         }
       }
