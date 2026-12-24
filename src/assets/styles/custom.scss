@@ -464,25 +464,25 @@ $accent-contrast: accent.contrast($accent-color);
     //--breadcrumb-link-border-radius: var(--radius-7),
   )
 );
-/* @forward "bootstrap/scss/chip" with (
+@forward "bootstrap/scss/chip" with (
   $chip-tokens: (
-    --chip-height: 1.75rem,
-    --chip-padding-x: .625rem,
-    --chip-gap: .3125rem,
-    --chip-border-radius: var(--radius-pill),
-    --chip-img-size: 1.25rem,
-    --chip-icon-size: 1rem,
-    --chip-dismiss-size: 1rem,
-    --chip-dismiss-opacity: .65,
-    --chip-dismiss-hover-opacity: 1,
-    --chip-color: var(--theme-fg, var(--fg-body)),
-    --chip-bg: var(--theme-bg-subtle, var(--bg-2)),
-    --chip-border-color: transparent,
-    --chip-selected-color: var(--theme-contrast, var(--primary-contrast)),
-    --chip-selected-bg: var(--theme-bg, var(--primary-bg)),
-    --chip-selected-border-color: var(--theme-bg, var(--primary-bg)),
+    //--chip-height: 1.75rem,
+    //--chip-padding-x: .625rem,
+    //--chip-gap: .3125rem,
+    //--chip-border-radius: var(--radius-pill),
+    //--chip-img-size: 1.25rem,
+    //--chip-icon-size: 1rem,
+    //--chip-dismiss-size: 1rem,
+    //--chip-dismiss-opacity: .65,
+    //--chip-dismiss-hover-opacity: 1,
+    //--chip-color: var(--theme-fg, var(--fg-body)),
+    //--chip-bg: var(--theme-bg-subtle, var(--bg-2)),
+    //--chip-border-color: transparent,
+    //--chip-selected-color: var(--theme-contrast, var(--primary-contrast)),
+    //--chip-selected-bg: var(--theme-bg, var(--primary-bg)),
+    //--chip-selected-border-color: var(--theme-bg, var(--primary-bg)),
   ),
-); */
+);
 @forward "bootstrap/scss/card" with (
   $card-tokens: (
     //--card-spacer-y: var(--spacer-6),

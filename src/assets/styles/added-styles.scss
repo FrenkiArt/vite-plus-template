@@ -216,18 +216,34 @@
   }
 }
 
-.fast-links {
-  position: sticky;
-  //top: calc(var(--header-height) / 2);
-  //top: 100dvh;
-  //transform: translate(0, -100%);
-  bottom: 1em;
-  background-color: var(--bg-body);
-  z-index: 1060;
 
-  .active {
-    background-color: pink;
+
+.bottom-float-nav {
+  bottom: 1em;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  position: sticky;
+  z-index: 1020;
+
+  .container {
+    align-items: flex-end;
+    display: flex;
+    gap: 0.5em;
+    height: 0px;
+    transform: translate(0, -1rem);
   }
+}
+
+.cart-drawer-toggle {
+
+}
+
+.cart-drawer-toggle__badge {
+  /* position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  translate: 0 -50%; */
 }
 
 .window-size {

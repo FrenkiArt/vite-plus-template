@@ -129,7 +129,28 @@
           <h2>Заголовок секции</h2>
         </div>
 
-
+        <div class="col-12">
+          <div class="d-flex flex-wrap gap-1 mb-5">
+            <a class="chip" href="#sushi-burger">Суши бургеры</a>
+            <a class="chip" href="#baked-rolls">Роллы-запеченные</a>
+            <a class="chip" href="#simple-list-item-3">Пицца</a>
+            <a class="chip" href="#simple-list-item-4">Горячие Шеф роллы</a>
+            <a class="chip" href="#simple-list-item-5">Роллы-холодные</a>
+            <a class="chip" href="#simple-list-item-5">Горячие роллы</a>
+            <a class="chip" href="#simple-list-item-5">Роллы-мини</a>
+            <a class="chip" href="#simple-list-item-5">Салаты</a>
+            <a class="chip" href="#simple-list-item-5">Фастфуд</a>
+            <a class="chip" href="#simple-list-item-5">Десерты</a>
+            <a class="chip" href="#simple-list-item-5">Горячие напитки</a>
+            <a class="chip" href="#simple-list-item-5">Коктейли-молочные</a>
+            <a class="chip" href="#simple-list-item-5">Смузи</a>
+            <a class="chip" href="#simple-list-item-5">Фирменные-напитки</a>
+            <a class="chip" href="#simple-list-item-5">Холодные-напитки</a>
+            <a class="chip" href="#simple-list-item-5">Сеты</a>
+            <a class="chip" href="#simple-list-item-5">Комбо набор </a>
+            <a class="chip" href="#simple-list-item-5">Услуги</a>
+          </div>
+        </div>
 
         <div class="col-12 lg:col">
           <div class="row g-3 lg:g-4" data-bs-spy="scroll" data-bs-target="#list-menu" data-bs-smooth-scroll="true" tabindex="0">
@@ -338,29 +359,8 @@
               <div class="py-3"></div>
             </div>
 
-            <div id="list-menu" class="d-flex flex-wrap gap-0 mb-5 fast-links">
-              <a class="" href="#sushi-burger">Суши бургеры</a>
-              <a class="" href="#baked-rolls">Роллы-запеченные</a>
-              <a class="" href="#simple-list-item-3">Пицца</a>
-              <a class="" href="#simple-list-item-4">Горячие Шеф роллы</a>
-              <a class="" href="#simple-list-item-5">Роллы-холодные</a>
-              <a class="" href="#simple-list-item-5">Горячие роллы</a>
-              <a class="" href="#simple-list-item-5">Роллы-мини</a>
-              <a class="" href="#simple-list-item-5">Салаты</a>
-              <a class="" href="#simple-list-item-5">Фастфуд</a>
-              <a class="" href="#simple-list-item-5">Десерты</a>
-              <a class="" href="#simple-list-item-5">Горячие напитки</a>
-              <a class="" href="#simple-list-item-5">Коктейли-молочные</a>
-              <a class="" href="#simple-list-item-5">Смузи</a>
-              <a class="" href="#simple-list-item-5">Фирменные-напитки</a>
-              <a class="" href="#simple-list-item-5">Холодные-напитки</a>
-              <a class="" href="#simple-list-item-5">Сеты</a>
-              <a class="" href="#simple-list-item-5">Комбо набор </a>
-              <a class="" href="#simple-list-item-5">Услуги</a>
-            </div>
+
           </div>
-
-
         </div>
 
         <div class="col-12 lg:col-auto">
@@ -926,18 +926,28 @@
     </div>
   </section>
 
-  <button type="button" class="cart-drawer-toggle btn btn-solid theme-primary btn-press align-self-center lg:d-none" data-bs-toggle="drawer" data-bs-target="#drawerCart" aria-controls="drawerCart">
-    {# <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M6 7h12l1 13H5L6 7z" />
-      <path d="M9 7a3 3 0 0 1 6 0" />
-    </svg> #}
-    <span>Корзина</span>
-    <span class="cart-drawer-toggle__badge is-empty" aria-hidden="true" data-cart-badge>
-      <span class="badge theme-secondary">
-        <span class="fw-medium" data-cart-count>0</span>
-        <span class="visually-hidden">шт в корзине</span>
-      </span>
-    </span>
-  </button>
+  <div class="bottom-float-nav">
+    <div class="container">
+      <button type="button" class="float-nav-toggle btn btn-subtle theme-primary btn-press align-self-center w-100 sm:w-auto" data-bs-toggle="drawer" data-bs-target="#drawerCart" aria-controls="drawerCart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h10"/>
+        </svg>
+        <span>Навигация</span>
+      </button>
+      <button type="button" class="cart-drawer-toggle btn btn-solid theme-primary btn-press align-self-center lg:d-none w-100 sm:w-auto" data-bs-toggle="drawer" data-bs-target="#drawerCart" aria-controls="drawerCart">
+        {# <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 7h12l1 13H5L6 7z" />
+          <path d="M9 7a3 3 0 0 1 6 0" />
+        </svg> #}
+        <span>Корзина</span>
+        <span class="cart-drawer-toggle__badge is-empty" aria-hidden="true" data-cart-badge>
+          <span class="badge theme-secondary">
+            <span class="fw-medium" data-cart-count>0</span>
+            <span class="visually-hidden">шт в корзине</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
 
 {% endblock %}

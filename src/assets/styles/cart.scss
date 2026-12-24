@@ -203,23 +203,6 @@
   }
 }
 
-.cart-drawer-toggle {
-  //justify-content: center;
-  bottom: 1em;
-  //padding-bottom: env(safe-area-inset-bottom, 0);
-  position: sticky;
-  z-index: 1020;
-}
-
-.cart-drawer-toggle__badge {
-  /* position: absolute;
-  inset-block-start: 50%;
-  inset-inline-end: 0.75rem;
-  display: inline-flex;
-  align-items: center;
-  translate: 0 -50%; */
-}
-
 .cart-drawer {
   align-self: flex-end;
   flex-direction: column;
