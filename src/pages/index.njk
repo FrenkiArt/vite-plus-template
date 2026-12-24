@@ -339,31 +339,49 @@
           </div>
         </div>
 
-        <div class="col-auto">
-          <aside id="korzina" class="aside-sticky aside-korzina" data-cart>
-            <div class="hstack mb-5">
-              <h3 class="mb-0 fg-3">
-                Корзина
-              </h3>
-
-              <span class="position-relative ms-6 is-empty" aria-hidden="true" data-cart-badge>
-                <span class="badge  theme-primary position-absolute top-0 start-100 translate-middle">
+        <div class="col-12 lg:col-auto">
+          <div id="korzina" class="cart-aside aside-korzina">
+            <button type="button" class="cart-drawer-toggle btn btn-solid theme-primary btn-press w-100 lg:d-none" data-bs-toggle="drawer" data-bs-target="#drawerCart" aria-controls="drawerCart">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 7h12l1 13H5L6 7z" />
+                <path d="M9 7a3 3 0 0 1 6 0" />
+              </svg>
+              <span>Корзина</span>
+              <span class="cart-drawer-toggle__badge is-empty" aria-hidden="true" data-cart-badge>
+                <span class="badge theme-secondary">
                   <span class="fw-medium" data-cart-count>0</span>
                   <span class="visually-hidden">шт в корзине</span>
                 </span>
               </span>
+            </button>
 
-              <span class="ms-auto cart-actions">
-                <button type="button" class="btn btn-link btn-sm p-0 theme-secondary is-hidden min-h-0 mt--1 btn-hit text-nowrap cart-action-btn" data-cart-clear>
-                  Очистить
-                </button>
-                <button type="button" class="btn btn-link btn-sm p-0 theme-secondary is-hidden min-h-0 mt--1 btn-hit text-nowrap cart-action-btn" data-cart-undo>
-                  Вернуть
-                </button>
-              </span>
-            </div>
-            <div class="aside-scroll">
-              <ul class="list-unstyled vstack gap-6" data-cart-items>
+            <dialog class="lg:drawer drawer-end cart-drawer" id="drawerCart" data-cart data-lenis-prevent aria-labelledby="cartDrawerTitle">
+              <button type="button" class="btn-close position-absolute top-0 end-0 mt-5 me-5 lg:d-none" data-bs-dismiss="drawer" aria-label="Закрыть корзину"></button>
+
+              <div class="cart-drawer__head hstack mb-5">
+                <h3 class="mb-0 fg-3" id="cartDrawerTitle">
+                  Корзина
+                </h3>
+
+                <span class="position-relative ms-8 sm:ms-6 is-empty" aria-hidden="true" data-cart-badge>
+                  <span class="badge  theme-primary position-absolute top-0 start-100 translate-middle">
+                    <span class="fw-medium" data-cart-count>0</span>
+                    <span class="visually-hidden">шт в корзине</span>
+                  </span>
+                </span>
+
+                <span class="ms-auto cart-actions">
+                  <button type="button" class="btn btn-link btn-sm p-0 theme-secondary is-hidden min-h-0 mt--1 btn-hit text-nowrap cart-action-btn" data-cart-clear>
+                    Очистить
+                  </button>
+                  <button type="button" class="btn btn-link btn-sm p-0 theme-secondary is-hidden min-h-0 mt--1 btn-hit text-nowrap cart-action-btn" data-cart-undo>
+                    Вернуть
+                  </button>
+                </span>
+              </div>
+              <div class="cart-drawer__body">
+                <div class="aside-scroll">
+                  <ul class="list-unstyled vstack gap-6" data-cart-items>
                 <li class="cart-empty">
                   <svg class="cart-empty__icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M6 7h12l1 13H5L6 7z" />
@@ -406,8 +424,10 @@
                   <p class="fw-medium fg-danger mb-0 is-hidden" data-cart-error role="alert"></p>
                 </div>
               </form>
-            </div>
-          </aside>
+                </div>
+              </div>
+            </dialog>
+          </div>
         </div>
       </div>
     </div>

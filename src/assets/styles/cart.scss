@@ -180,6 +180,132 @@
   @include mix.motion-crossfade($hidden: ".is-empty", $scale: 0.6);
 }
 
+// --- Сайдбар корзины и мобильный drawer -------------------------------------
+
+// На мобильных корзина живёт в drawer, а на месте сайдбара остаётся кнопка.
+// На ≥lg тот же <dialog> штатным Bootstrap-классом lg:drawer становится
+// inline-сайдбаром со sticky-поведением прежней корзины.
+.cart-aside {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  &.aside-korzina {
+    min-width: 0;
+    max-width: none;
+  }
+
+  @media (width >= 1024px) {
+    position: sticky;
+    top: var(--header-height, 0px);
+    max-height: calc(
+      100dvh - var(--header-height, 0px) - var(--bottom-ui-offset, 0px)
+    );
+    margin-bottom: 1em;
+    z-index: 22;
+
+    &.aside-korzina {
+      min-width: 28ch;
+      max-width: 28ch;
+    }
+  }
+}
+
+.cart-drawer-toggle {
+  justify-content: center;
+}
+
+.cart-drawer-toggle__badge {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  translate: 0 -50%;
+}
+
+.cart-drawer {
+  align-self: flex-end;
+  flex-direction: column;
+  height: auto;
+  max-height: 89dvh;
+  overflow: hidden;
+  padding: var(--drawer-padding-y) var(--drawer-padding-x) 0;
+
+  @media (width >= 1024px) {
+    align-self: initial;
+    flex: 0 1 auto;
+    max-height: initial;
+    min-height: 0;
+    overflow: visible;
+    padding: 0;
+    width: 100% !important;
+  }
+}
+
+// Перебиваем .drawer-end { max-width: 78% } из added-styles.scss
+.cart-drawer.drawer-end {
+  @media (width >= 1024px) {
+    max-width: none;
+  }
+}
+
+// В drawer край корзины совпадает с краем контента; не даём
+// расширенной области кнопки удаления создавать горизонтальный overflow.
+.cart-drawer .cart-item-aside .btn-remove::after {
+  inset-inline-end: 0;
+}
+
+.cart-drawer__head {
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+  padding-inline-end: 2.5rem;
+
+  @media (width >= 1024px) {
+    flex-wrap: nowrap;
+    padding-inline-end: 0;
+  }
+}
+
+.cart-drawer__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  margin-right: -1em;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 1em;
+  padding-right: 1em;
+
+  @media (width >= 1024px) {
+    overflow: hidden;
+    margin-right: 0;
+    padding-bottom: 0;
+    padding-right: 0;
+  }
+}
+
+.cart-drawer .aside-scroll {
+  flex: 0 0 auto;
+  max-height: none;
+  overflow: visible;
+  margin-right: 0em;
+  padding: 0.5em 0em 0em 0;
+
+  @media (width >= 1024px) {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: 50%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin-right: -1em;
+    padding: 0.5em 1em 0.5em 0;
+  }
+}
+
 // --- Отправка заявки -------------------------------------------------------
 
 // Кнопка «Отправить заявку»: пока идёт запрос, текст скрыт, вместо него спиннер.
