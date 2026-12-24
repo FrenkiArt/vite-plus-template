@@ -312,7 +312,7 @@
   margin-block-start: calc(var(--spacer) * -0.5);
 }
 
-.order-drawer {
+.order-drawer, .menu-list-drawer {
   align-self: flex-end;
   height: auto;
 
@@ -320,6 +320,19 @@
     align-self: flex-start;
   }
 }
+
+.order-drawer {
+  @media (width >= 1024px) {
+    align-self: flex-start;
+  }
+}
+
+.menu-list-drawer {
+  @media (width >= 1024px) {
+     align-self: flex-end;
+  }
+}
+
 
 .drawer-start, .drawer-end {
   max-width: 78%;
