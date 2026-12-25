@@ -1,0 +1,33 @@
+.spacer-view {
+  height: var(--view, 100dvh);
+}
+
+@layer components {
+  .mn-edge {
+    margin-inline: var(--value, calc(var(--gutter-x, 0px) * -0.5));
+  }
+}
+
+.window-size {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  background-color: var(--white);
+  z-index: 1050;
+}
+
+.btn-close.position-absolute {
+  position: absolute;
+}
+
+.mt--125 {
+  margin-block-start: calc(var(--spacer) * -0.125);
+}
+
+.mt--1 {
+  margin-block-start: calc(var(--spacer) * -0.25);
+}
+
+.mt--2 {
+  margin-block-start: calc(var(--spacer) * -0.5);
+}

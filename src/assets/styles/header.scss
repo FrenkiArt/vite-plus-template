@@ -232,4 +232,18 @@
   }
 }
 
+// Общая «стеклянная плашка» для элементов поверх контента (шапка и т.п.):
+// полупрозрачный фон в покое, полный фон при наведении/фокусе.
+.glass-chip {
+  background-color: color-mix(in oklch, var(--bg-body) 60%, transparent);
+  border-radius: var(--radius-5);
+  transition: background-color var(--control-transition-duration) var(--transition-timing-control);
+
+  &:hover,
+  &:focus,
+  &:focus-visible {
+    background-color: var(--bg-body);
+  }
+}
+
 

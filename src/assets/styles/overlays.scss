@@ -1,0 +1,173 @@
+.order-drawer, .menu-list-drawer {
+  align-self: flex-end;
+  height: auto;
+
+  @media (width >= 1024px) {
+    align-self: flex-start;
+  }
+}
+
+.order-drawer {
+  @media (width >= 1024px) {
+    align-self: flex-start;
+  }
+}
+
+.menu-list-drawer {
+  //max-height: calc(100dvh - var(--header-height, 0px) - var(--bottom-ui-offset, 0px));
+  max-height: calc(100dvh - var(--header-height, 0px));
+
+  @media (width >= 1024px) {
+     align-self: flex-end;
+  }
+
+  .nav-link {
+    --nav-link-justify: flex-start;
+  }
+
+  .drawer-body {
+    scrollbar-color: color-mix(in oklch, var(--primary-base) 75%, transparent)
+      transparent;
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  }
+}
+
+
+.drawer-start, .drawer-end {
+  max-width: 78%;
+}
+
+// Боковые drawer выравниваем по контенту .container, а не по краям viewport.
+// Закрытая панель стартует не от края окна, а сразу за своим контуром
+// (ширина панели + drawer-inset), поэтому на широких экранах не летит
+// через всю пустую область. Далёкий отступ контейнера маскируется прозрачностью.
+.drawer-start:not(.drawer-fullscreen):not(.drawer-sheet) {
+  --drawer-side-inset: var(--drawer-container-start, var(--drawer-inset));
+  --drawer-side-scale: 0.96;
+  --drawer-transition-property: transform, opacity, visibility;
+  inset-inline-start: var(--drawer-side-inset);
+  --drawer-closed-transform: translateX(calc(-100% - var(--drawer-inset)))
+    scale(var(--drawer-side-scale));
+  transform-origin: left center;
+}
+
+.drawer-end:not(.drawer-fullscreen):not(.drawer-sheet) {
+  --drawer-side-inset: var(--drawer-container-end, var(--drawer-inset));
+  --drawer-side-scale: 0.96;
+  --drawer-transition-property: transform, opacity, visibility;
+  inset-inline-end: var(--drawer-side-inset);
+  --drawer-closed-transform: translateX(calc(100% + var(--drawer-inset)))
+    scale(var(--drawer-side-scale));
+  transform-origin: right center;
+}
+
+.drawer-start:not(.drawer-fullscreen):not(.drawer-sheet):dir(rtl) {
+  --drawer-closed-transform: translateX(calc(100% + var(--drawer-inset)))
+    scale(var(--drawer-side-scale));
+  transform-origin: right center;
+}
+
+.drawer-end:not(.drawer-fullscreen):not(.drawer-sheet):dir(rtl) {
+  --drawer-closed-transform: translateX(calc(-100% - var(--drawer-inset)))
+    scale(var(--drawer-side-scale));
+  transform-origin: left center;
+}
+
+// Верхние и нижние drawer: по горизонтали выравниваем по контенту .container,
+// как боковые. Движение — по вертикали: закрытая панель стартует сразу за своим
+// контуром (высота панели + inset), scale сжимает её к краю, обращённому к центру экрана.
+.drawer-top:not(.drawer-fullscreen):not(.drawer-sheet),
+.drawer-bottom:not(.drawer-fullscreen):not(.drawer-sheet) {
+  inset-inline-start: var(--drawer-container-start, var(--drawer-inset));
+  inset-inline-end: var(--drawer-container-end, var(--drawer-inset));
+  width: auto;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.drawer-top:not(.drawer-fullscreen):not(.drawer-sheet) {
+  --drawer-vertical-scale: 0.96;
+  --drawer-transition-property: transform, opacity, visibility;
+  --drawer-closed-transform: translateY(calc(-100% - var(--drawer-inset)))
+    scale(var(--drawer-vertical-scale));
+  transform-origin: center top;
+}
+
+.drawer-bottom:not(.drawer-fullscreen):not(.drawer-sheet) {
+  --drawer-vertical-scale: 0.96;
+  --drawer-transition-property: transform, opacity, visibility;
+  --drawer-closed-transform: translateY(calc(100% + var(--drawer-inset)))
+    scale(var(--drawer-vertical-scale));
+  transform-origin: center bottom;
+}
+
+// Плавное появление/исчезновение боковых и вертикальных drawer.
+// Не трогаем обычное (inline) состояние: в раскрытом navbar оно без [open].
+.drawer-start:not(.drawer-fullscreen):not(.drawer-sheet):not(.drawer-instant),
+.drawer-end:not(.drawer-fullscreen):not(.drawer-sheet):not(.drawer-instant),
+.drawer-top:not(.drawer-fullscreen):not(.drawer-sheet):not(.drawer-instant),
+.drawer-bottom:not(.drawer-fullscreen):not(.drawer-sheet):not(.drawer-instant) {
+  &[open]:not(.hiding) {
+    opacity: 1;
+  }
+
+  &[open].hiding {
+    opacity: 0;
+  }
+}
+
+@starting-style {
+  .drawer-start:not(.drawer-fullscreen):not(.drawer-sheet):not(.drawer-instant)[open]:not(.hiding),
+  .drawer-end:not(.drawer-fullscreen):not(.drawer-sheet):not(.drawer-instant)[open]:not(.hiding),
+  .drawer-top:not(.drawer-fullscreen):not(.drawer-sheet):not(.drawer-instant)[open]:not(.hiding),
+  .drawer-bottom:not(.drawer-fullscreen):not(.drawer-sheet):not(.drawer-instant)[open]:not(.hiding) {
+    opacity: 0;
+  }
+}
+
+
+
+// Модальные dialog центрированы в top-layer, поэтому вместо сдвига от края
+// стартуют из лёгкого scale(0.96) + fade (fade уже даёт Bootstrap).
+// Scale композируется со штатными slide-down/slide-up и не ломает
+// static-bounce. Fullscreen и instant-варианты не трогаем.
+.dialog:not(.dialog-instant):not([class*="dialog-fullscreen"]) {
+  --dialog-modal-scale: 0.96;
+  transform: scale(var(--dialog-modal-scale));
+}
+
+.dialog.dialog-slide-down:not(.dialog-instant):not([class*="dialog-fullscreen"]) {
+  transform: translateY(-3rem) scale(var(--dialog-modal-scale));
+}
+
+.dialog.dialog-slide-up:not(.dialog-instant):not([class*="dialog-fullscreen"]) {
+  transform: translateY(3rem) scale(var(--dialog-modal-scale));
+}
+
+// Bootstrap задаёт открытое состояние в @layer components, а правила выше —
+// unlayered, поэтому открытую трансформацию возвращаем явно здесь же.
+.dialog:not(.dialog-instant):not([class*="dialog-fullscreen"])[open]:not(.hiding) {
+  transform: none;
+}
+
+.dialog.dialog-static:not(.dialog-instant):not([class*="dialog-fullscreen"])[open]:not(.hiding) {
+  transform: scale(1.02);
+}
+
+@starting-style {
+  .dialog:not(.dialog-instant):not([class*="dialog-fullscreen"])[open]:not(.hiding) {
+    opacity: 0;
+    transform: scale(var(--dialog-modal-scale));
+  }
+
+  .dialog.dialog-slide-down:not(.dialog-instant):not([class*="dialog-fullscreen"])[open]:not(.hiding) {
+    transform: translateY(-3rem) scale(var(--dialog-modal-scale));
+  }
+
+  .dialog.dialog-slide-up:not(.dialog-instant):not([class*="dialog-fullscreen"])[open]:not(.hiding) {
+    transform: translateY(3rem) scale(var(--dialog-modal-scale));
+  }
+}

@@ -57,3 +57,24 @@
     }
   }
 }
+
+.bottom-float-nav {
+  bottom: 1em;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  position: sticky;
+  z-index: 1020;
+
+  .container {
+    align-items: flex-end;
+    display: flex;
+    gap: 0.5em;
+    height: 0px;
+    transform: translate(0, -1rem);
+  }
+
+  .btn {
+    box-shadow:
+    0 2px 6px oklch(from var(--primary-base) 0.28 0.04 h / 0.10),
+    0 10px 24px oklch(from var(--primary-base) l c h / 0.32);
+  }
+}

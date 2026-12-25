@@ -24,7 +24,7 @@
     /* 0.875rem (14px) → коэффициент 1.855 по политике 40px */
     @include mix.smooth-br(var(--product-gallery-radius), $k: 1.855);
     // нижний правый угл не скругляем, там кнопка "доабвить в корзину"
-    border-bottom-right-radius: 0;
+    //border-bottom-right-radius: 0;
     background-image: radial-gradient(
       circle,
       var(--product-gallery-pattern-color) 1px,
@@ -221,4 +221,8 @@
     color: var(--bs-danger-text-emphasis, #9a2f2f);
   }
 
+}
+
+[data-gallery] [data-src] {
+  cursor: zoom-in;
 }

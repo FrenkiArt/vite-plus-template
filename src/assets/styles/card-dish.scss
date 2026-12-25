@@ -1,0 +1,74 @@
+.card-dish {
+  --btn-size: 2.25rem;
+  --btn-gap: 0.35rem;
+
+  // «Ниша» в правом нижнем углу
+  // .card-dish__corner
+  &__corner {
+    background-color: var(--bg-body);
+    border-top-left-radius: var(--product-gallery-radius);
+    bottom: 0;
+    height: calc(var(--btn-size) + var(--btn-gap));
+    padding: var(--btn-gap) 0 0 var(--btn-gap);
+    position: absolute;
+    right: 0;
+    width: calc(var(--btn-size) + var(--btn-gap));
+    z-index: 2;
+
+    /* Верхнее вогнутое скругление (над нишей, вдоль правого края) */
+    &::before,
+    &::after {
+      content: "";
+      height: var(--btn-input-border-radius);
+      pointer-events: none;
+      position: absolute;
+      width: var(--btn-input-border-radius);
+    }
+
+    &::before {
+      right: 0;
+      bottom: 100%;
+      background: radial-gradient(
+        circle at 0 0,
+        transparent var(--btn-input-border-radius),
+        var(--bg-body) var(--btn-input-border-radius)
+      );
+    }
+
+    /* Левое вогнутое скругление (слева от ниши, вдоль нижнего края) */
+    &::after {
+      right: 100%;
+      bottom: 0;
+      background: radial-gradient(
+        circle at 0 0,
+        transparent var(--btn-input-border-radius),
+        var(--bg-body) var(--btn-input-border-radius)
+      );
+    }
+  }
+
+
+  .card-title {
+    line-height: 0.9;
+    margin-bottom: 0.05em;
+  }
+
+  .product-gallery img {
+    filter: contrast(1.04) saturate(1.08) brightness(1.02);
+    transition:
+      filter var(--control-transition-duration) var(--transition-timing-control),
+      opacity 180ms ease-out;
+  }
+
+  &:hover, &:focus-visible {
+    .product-gallery img {
+      filter: contrast(1.06) saturate(1.12) brightness(1.03);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-gallery img {
+      transition: none;
+    }
+  }
+}

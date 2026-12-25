@@ -1,0 +1,6 @@
+@layer typography-fixes {
+  textarea.form-control {
+    --control-line-height: 1.3;
+    padding-bottom: calc(var(--btn-input-padding-y) + 0.3rem);
+  }
+}
