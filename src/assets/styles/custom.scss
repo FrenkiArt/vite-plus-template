@@ -14,7 +14,8 @@
 );
 
 $spacer: 1rem;
-$accent-color: #f97b06;
+$accent-color: #ec6a1c;
+//$accent-color: #e87a24;
 $accent-contrast: accent.contrast($accent-color);
 
 @forward "bootstrap/scss/banner";
@@ -67,10 +68,17 @@ $accent-contrast: accent.contrast($accent-color);
   $container-max-widths: (
     sm: 100%,
     md: 100%,
-    lg: 960px,
+    lg: 100%,
     xl: 1200px,
     2xl: 1440px,
   ),
+  /* $container-max-widths: (
+    sm: 100%,
+    md: 100%,
+    lg: 960px,
+    xl: 1200px,
+    2xl: 1440px,
+  ), */
 
   $position-values: (
     0: 0,

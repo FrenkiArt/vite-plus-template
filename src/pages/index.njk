@@ -130,7 +130,7 @@
         </div>
 
         <div class="col-12">
-          <div class="d-flex flex-wrap gap-1 mb-5">
+          <div class="d-flex flex-wrap gap-1 mb-5" data-float-nav-chips>
             <a class="chip" href="#sushi-burger">Суши бургеры</a>
             <a class="chip" href="#baked-rolls">Роллы-запеченные</a>
             <a class="chip" href="#simple-list-item-3">Пицца</a>
@@ -153,8 +153,8 @@
         </div>
 
         <div class="col-12 lg:col">
-          <div class="row g-3 lg:g-4" data-bs-spy="scroll" data-bs-target="#list-menu" tabindex="0">
-            <div class="col-12">
+          <div class="row g-3 lg:g-4 2xl:row-cols-5" data-bs-spy="scroll" data-bs-target="#list-menu" tabindex="0">
+            <div class="col-12 w-100">
               <h2 id="sushi-burger"><a href="#sushi-burger">Суши бургеры</a></h2>
             </div>
             {% set sushiBurgers = [
@@ -268,7 +268,7 @@
               <div class="py-3"></div>
             </div>
 
-            <div class="col-12">
+            <div class="col-12 w-100">
               <h2 id="baked-rolls"><a href="#baked-rolls">Роллы запечённые</a></h2>
             </div>
             {% set rollsBaked = [
@@ -423,13 +423,13 @@
                       </div>
                       <div class="form-field">
                         <label for="cartComment" class="form-label">Комментарий</label>
-                        <textarea placeholder="Например: адрес доставки или к кому обращаться?" class="form-control" id="cartComment" rows="2"></textarea>
+                        <textarea placeholder="Адрес, домофон, имя" class="form-control" id="cartComment" rows="2"></textarea>
                         {# <div class="form-text lh-1 mt--1">
                           Укажите детали или пожелания
                         </div> #}
                       </div>
                       <button type="submit" class="btn btn-solid btn-press theme-primary w-100 mt-1 cart-submit" data-cart-submit>
-                        <span class="cart-submit__label">Отправить заявку</span>
+                        <span class="cart-submit__label">Заказать</span>
                       </button>
                       <p class="fw-medium fg-danger mb-0 is-hidden" data-cart-error role="alert"></p>
                     </div>

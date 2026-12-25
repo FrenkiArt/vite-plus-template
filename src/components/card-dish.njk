@@ -1,7 +1,7 @@
 {# Карточка блюда: dish = { id, name, weight, quantity, halal, spicy, desc, price, images: [{ src, alt }] }; category — необязательное название раздела для корзины #}
 {% macro dishCard(dish, category) %}
   {% set dishCategory = category or dish.category or "Другое" %}
-  <div class="col-6 sm:col-4 md:col-3 lg:col-4 xl:col-3">
+  <div class="col-6 sm:col-4 md:col-3 lg:col-3 xl:col-3 2xl:col ">
     <article class="card card-dish">
       <div class="product-gallery ratio-4x5 lg:ratio-1x1" data-gallery>
         {% if dish.images and dish.images | length %}

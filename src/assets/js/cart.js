@@ -325,7 +325,8 @@ const ICON_PATHS = {
 
 // Между «×» и числом — неразрывный пробел, между числом и «шт» — тонкий.
 function getQtyText(qty) {
-  return `×\u00A0${qty}${THIN_SPACE}шт`;
+  //return `×\u00A0${qty}${THIN_SPACE}шт`;
+  return `×${THIN_SPACE}${qty}`;
 }
 
 // Заполняет сумму строки: число + тонкий пробел + знак рубля.
@@ -359,7 +360,7 @@ function createItemRow(item) {
   // Кнопки «−» и «+» в разметке не выводятся, но обработчик data-cart-action
   // (inc/dec) и changeQty() оставлены: их можно включить на другой странице.
   const qty = document.createElement("span");
-  qty.className = "cart-item-qty";
+  qty.className = "cart-item-qty fg-4";
   qty.textContent = getQtyText(item.qty);
 
   main.append(name, qty);
@@ -688,6 +689,16 @@ function renderCart() {
 
   document.querySelectorAll("[data-cart-total]").forEach((el) => {
     el.textContent = formatNumber(total);
+  });
+
+  // Сумма в кнопке заказа обновляется в том же проходе, что и «Итого».
+  // Для пустой корзины — нейтральный текст без «0 ₽» (сама форма скрыта).
+  const submitText = total > 0 ? `Заказать на ${formatPrice(total)}` : "Заказать";
+  document.querySelectorAll("[data-cart-submit]").forEach((button) => {
+    const label = button.querySelector(".cart-submit__label") || button;
+    if (label.textContent !== submitText) {
+      label.textContent = submitText;
+    }
   });
 
   syncCartChrome({ isEmpty, count, canUndo });

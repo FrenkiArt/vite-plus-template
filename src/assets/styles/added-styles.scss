@@ -165,6 +165,25 @@
     line-height: 0.9;
     margin-bottom: 0.05em;
   }
+
+  .product-gallery img {
+    filter: contrast(1.04) saturate(1.08) brightness(1.02);
+    transition:
+      filter var(--control-transition-duration) var(--transition-timing-control),
+      opacity 180ms ease-out;
+  }
+
+  &:hover, &:focus-visible {
+    .product-gallery img {
+      filter: contrast(1.06) saturate(1.12) brightness(1.03);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-gallery img {
+      transition: none;
+    }
+  }
 }
 
 // Общая «стеклянная плашка» для элементов поверх контента (шапка и т.п.):
@@ -229,6 +248,12 @@
     gap: 0.5em;
     height: 0px;
     transform: translate(0, -1rem);
+  }
+
+  .btn {
+    box-shadow:
+    0 2px 6px oklch(from var(--primary-base) 0.28 0.04 h / 0.10),
+    0 10px 24px oklch(from var(--primary-base) l c h / 0.32);
   }
 }
 

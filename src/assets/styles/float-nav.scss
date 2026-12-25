@@ -1,0 +1,59 @@
+// Плавающая кнопка навигации: состояние is-float-hidden выставляет float-nav.js.
+// Скрытие не убирает кнопку из потока, чтобы соседние элементы
+// .bottom-float-nav не прыгали.
+.float-nav-toggle {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+
+  &.is-float-hidden {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+}
+
+// Плавное скрытие/показ только когда анимации не отключены пользователем.
+@media (prefers-reduced-motion: no-preference) {
+  .float-nav-toggle {
+    --float-nav-toggle-duration: 0.22s;
+
+    // Сохраняем transition кнопки (.btn-press): цвета, тень и scale,
+    // и добавляем к нему opacity/visibility.
+    transition:
+      opacity var(--float-nav-toggle-duration) var(--transition-timing-control, ease),
+      visibility 0s linear 0s,
+      color var(--btn-transition-duration, var(--btn-press-duration, 0.15s))
+        var(--btn-transition-timing, var(--btn-press-timing, ease)),
+      background-color
+        var(--btn-transition-duration, var(--btn-press-duration, 0.15s))
+        var(--btn-transition-timing, var(--btn-press-timing, ease)),
+      border-color
+        var(--btn-transition-duration, var(--btn-press-duration, 0.15s))
+        var(--btn-transition-timing, var(--btn-press-timing, ease)),
+      box-shadow
+        var(--btn-transition-duration, var(--btn-press-duration, 0.15s))
+        var(--btn-transition-timing, var(--btn-press-timing, ease)),
+      scale var(--btn-press-duration, 0.15s) var(--btn-press-timing, ease);
+
+    &.is-float-hidden {
+      // visibility переключается после завершения fade-out, чтобы
+      // кнопка оставалась видимой во время исчезновения.
+      transition:
+        opacity var(--float-nav-toggle-duration) var(--transition-timing-control, ease),
+        visibility 0s linear var(--float-nav-toggle-duration),
+        color var(--btn-transition-duration, var(--btn-press-duration, 0.15s))
+          var(--btn-transition-timing, var(--btn-press-timing, ease)),
+        background-color
+          var(--btn-transition-duration, var(--btn-press-duration, 0.15s))
+          var(--btn-transition-timing, var(--btn-press-timing, ease)),
+        border-color
+          var(--btn-transition-duration, var(--btn-press-duration, 0.15s))
+          var(--btn-transition-timing, var(--btn-press-timing, ease)),
+        box-shadow
+          var(--btn-transition-duration, var(--btn-press-duration, 0.15s))
+          var(--btn-transition-timing, var(--btn-press-timing, ease)),
+        scale var(--btn-press-duration, 0.15s) var(--btn-press-timing, ease);
+    }
+  }
+}

@@ -11,6 +11,7 @@ import initBottomUiOffset from "./bottom-ui-offset.js";
 import initOverlayAutofocus from "./overlay-focus.js";
 import initProductGalleries from "./product-gallery.js";
 import initCart from "./cart.js";
+import initFloatNav from "./float-nav.js";
 
 // Каждая подсистема запускается отдельно: ошибка в одной не мешает остальным.
 function safeInit(name, fn) {
@@ -119,6 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
   safeInit("overlay autofocus", initOverlayAutofocus);
   safeInit("product galleries", initProductGalleries);
   safeInit("cart", initCart);
+  safeInit("float nav", initFloatNav);
 
   syncDrawerContainerBounds();
   window.addEventListener("resize", syncDrawerContainerBounds);
