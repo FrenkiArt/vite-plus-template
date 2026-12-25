@@ -31,100 +31,57 @@
 
   // Мягкое гало в цвет фона вокруг логотипа/названия, чтобы читалось поверх контента.
   .navbar-brand {
-    filter: drop-shadow(0 0 8px var(--bg-body)) drop-shadow(0 0 2px var(--bg-body));
+    //filter: drop-shadow(0 0 8px var(--bg-body)) drop-shadow(0 0 2px var(--bg-body));
   }
 
-  // Модификатор: Вуаль вместо фона
-  // header--veil
   &--veil {
-    /* background-image: linear-gradient(
-    to bottom,
-    var(--bg-body) 0%,
-    color-mix(in oklch, var(--bg-body) 72.9%, transparent) 10%,
-    color-mix(in oklch, var(--bg-body) 51.2%, transparent) 20%,
-    color-mix(in oklch, var(--bg-body) 34.3%, transparent) 30%,
-    color-mix(in oklch, var(--bg-body) 21.6%, transparent) 40%,
-    color-mix(in oklch, var(--bg-body) 12.5%, transparent) 50%,
-    color-mix(in oklch, var(--bg-body) 6.4%, transparent) 60%,
-    color-mix(in oklch, var(--bg-body) 2.7%, transparent) 70%,
-    color-mix(in oklch, var(--bg-body) 0.8%, transparent) 80%,
-    color-mix(in oklch, var(--bg-body) 0.1%, transparent) 90%,
-    transparent 100%
-    );
-
-    &::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background-image:
-          linear-gradient(
-            to bottom,
-            color-mix(in oklch, var(--primary-base) 7%, transparent) 0%,
-            color-mix(in oklch, var(--primary-base) 3%, transparent) 45%,
-            color-mix(in oklch, var(--primary-base) 0%, transparent) 100%
-          ),
-          linear-gradient(
-            to bottom,
-            color-mix(in oklch, var(--bg-body) 92%, transparent) 0%,
-            color-mix(in oklch, var(--bg-body) 78%, transparent) 35%,
-            color-mix(in oklch, var(--bg-body) 45%, transparent) 70%,
-            color-mix(in oklch, var(--bg-body) 10%, transparent) 85%,
-            color-mix(in oklch, var(--bg-body) 0%, transparent) 100%
-          );
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        -webkit-mask-image: linear-gradient(to bottom, black 33%, transparent 100%);
-        mask-image: linear-gradient(to bottom, black 33%, transparent 100%);
-        pointer-events: none;
-        transition: background 0.3s ease;
-    } */
-
-    // Единая oklch-кривая: держим плотность в зоне текста, дальше — плавный хвост
+    // Основная вуаль: плотнее за серединой зоны шапки, затем длинный хвост
     background-image: linear-gradient(
       to bottom,
-      color-mix(in oklch, var(--bg-body) 98%, transparent) 0%,
-      color-mix(in oklch, var(--bg-body) 92%, transparent) 28%,
-      color-mix(in oklch, var(--bg-body) 72%, transparent) 48%,
-      color-mix(in oklch, var(--bg-body) 34.3%, transparent) 64%,
-      color-mix(in oklch, var(--bg-body) 21.6%, transparent) 73%,
-      color-mix(in oklch, var(--bg-body) 12.5%, transparent) 81%,
-      color-mix(in oklch, var(--bg-body) 6.4%, transparent) 88%,
-      color-mix(in oklch, var(--bg-body) 2.7%, transparent) 93%,
-      color-mix(in oklch, var(--bg-body) 0.8%, transparent) 97%,
+      color-mix(in oklch, var(--bg-body) 98%, oklch(0 0 0 / 0)) 0%,
+      color-mix(in oklch, var(--bg-body) 95%, oklch(0 0 0 / 0)) 46%,
+      color-mix(in oklch, var(--bg-body) 80%, oklch(0 0 0 / 0)) 64%,
+      color-mix(in oklch, var(--bg-body) 46%, oklch(0 0 0 / 0)) 79%,
+      color-mix(in oklch, var(--bg-body) 18%, oklch(0 0 0 / 0)) 91%,
       oklch(0 0 0 / 0) 100%
     );
 
     &::before {
-      // Лёгкий акцентный тинт
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+
+      // Лёгкий фирменный тинт (6% -> 2% -> 0) в oklch
       background-image: linear-gradient(
-        color-mix(in oklch, var(--primary-base) 9%, transparent) 0%,
-        color-mix(in oklch, var(--primary-base) 3%, transparent) 55%,
+        to bottom,
+        color-mix(in oklch, var(--primary-base) 6%, oklch(0 0 0 / 0)) 0%,
+        color-mix(in oklch, var(--primary-base) 2%, oklch(0 0 0 / 0)) 58%,
         oklch(0 0 0 / 0) 100%
       );
 
-      // Блюр держится дольше в зоне текста, затем уходит в ноль без ступеньки
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      // Умеренное матовое стекло как подпорка, а не главный спаситель контраста
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+
       mask-image: linear-gradient(
         to bottom,
         oklch(0 0 0 / 1) 0%,
-        oklch(0 0 0 / 0.96) 52%,
-        oklch(0 0 0 / 0.62) 76%,
-        oklch(0 0 0 / 0.22) 92%,
+        oklch(0 0 0 / 0.94) 56%,
+        oklch(0 0 0 / 0.55) 78%,
+        oklch(0 0 0 / 0.16) 93%,
         oklch(0 0 0 / 0) 100%
       );
       -webkit-mask-image: linear-gradient(
         to bottom,
         oklch(0 0 0 / 1) 0%,
-        oklch(0 0 0 / 0.96) 52%,
-        oklch(0 0 0 / 0.62) 76%,
-        oklch(0 0 0 / 0.22) 92%,
+        oklch(0 0 0 / 0.94) 56%,
+        oklch(0 0 0 / 0.55) 78%,
+        oklch(0 0 0 / 0.16) 93%,
         oklch(0 0 0 / 0) 100%
       );
     }
-
-
   }
 
   // Модификатор: размытый полупрозрачный градиентный фон с мягким фирменным

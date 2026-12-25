@@ -5,11 +5,13 @@
   // Desired optical spacing between ordinary prose elements.
   --prose-flow: 1lh;
 
-  // Height of the fixed bottom fade (veil).
-  --veil-height: max(28vh, 220px);
+  /* Верх: шапка + мягкий хвостик, на мобилке ужат, чтобы не давить на первый ряд */
+  --veil-top-pad: clamp(1rem, 2.5dvh, 2.25rem);
+  --veil-top-height: calc(var(--header-height, 0px) + var(--veil-top-pad));
 
-  // Height of the fixed top fade (veil).
-  --veil-top-height: 132px;
+  /* Низ: не ниже зоны кнопок/корзины + safe-area, но с потолком */
+  --veil-bottom-pad: clamp(1.25rem, 3dvh, 2.5rem);
+  --veil-bottom-height: min(13rem, max(calc(var(--bottom-ui-offset, 0px) + var(--veil-bottom-pad)), clamp(4.5rem, 11dvh, 8.5rem)));
 
   // Занятое снизу место видимых fixed/sticky элементов с [data-bottom-ui]
   // (bottom-nav, bottom-float-nav и т.п.). Обновляет bottom-ui-offset.js.
