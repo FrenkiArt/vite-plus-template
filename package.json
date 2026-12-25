@@ -19,7 +19,7 @@
   "devDependencies": {
     "@spiriit/vite-plugin-svg-spritemap": "^7.0.1",
     "@vituum/vite-plugin-nunjucks": "^2.0.1",
-    "autoprefixer": "^10.5.4",
+    "autoprefixer": "^10.7.1",
     "postcss": "^8.5.26",
     "rollup-plugin-visualizer": "^7.3.0",
     "sass": "^1.102.0",
