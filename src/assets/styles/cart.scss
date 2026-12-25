@@ -88,7 +88,7 @@
 
 // --- Анимации корзины ------------------------------------------------------
 // Кадры и тайминги берутся из универсальных генераторов mixins/_motion.scss.
-// Имя cart-item-leave не менять: cart.js ждёт animationend по animationName.
+// Имя cart-item-leave не менять: cart/render.js ждёт animationend по animationName.
 @include mix.kf-enter(cart-item-enter, $x: 10px);
 @include mix.kf-leave(cart-item-leave, $x: 8px);
 @include mix.kf-pulse(cart-item-pulse, 1.06);

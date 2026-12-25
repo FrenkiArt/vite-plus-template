@@ -1,4 +1,4 @@
-import { getCartItems } from "./cart.js";
+import { getCartItems } from "./cart/index.js";
 
 const ADD_PLUS_PATH = "M12 5v14M5 12h14";
 const ADD_CHECK_PATH = "M5 13l4 4L19 7";
@@ -112,7 +112,7 @@ function initAddButton(button) {
   addButtons.set(button, state);
 
   button.addEventListener("click", () => {
-    // cart.js добавит товар по этому же клику (его слушатель на document).
+    // Модуль корзины добавит товар по этому же клику (его слушатель на document).
     state.checking = true;
     renderAddButton(button);
 

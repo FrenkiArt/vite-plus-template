@@ -10,7 +10,7 @@ import initScrollAnimations from "./scroll-animations.js";
 import initBottomUiOffset from "./bottom-ui-offset.js";
 import initOverlayAutofocus from "./overlay-focus.js";
 import initProductGalleries from "./product-gallery.js";
-import initCart from "./cart.js";
+import initCart from "./cart/index.js";
 import initFloatNav from "./float-nav.js";
 
 // Каждая подсистема запускается отдельно: ошибка в одной не мешает остальным.
