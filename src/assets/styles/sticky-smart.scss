@@ -1,5 +1,4 @@
 [data-sticky-smart] {
-  //background-color: #fffcfa;
   position: sticky;
   top: 0;
   left: 0;
@@ -16,6 +15,5 @@
 
   &.sticky-shadow {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    //background-color: var(--bg-body, #ffffff);
   }
 }

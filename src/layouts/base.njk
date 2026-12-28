@@ -73,19 +73,46 @@
         rel="stylesheet"
       />
 
-      {# Фавикон и стили #}
+      {# Фавикон и стили (при интеграции в CMS добавляйте blocking="render" на главный CSS, чтобы избежать FOUC в View Transitions) #}
       <link rel="icon" type="image/svg+xml" href="/assets/svg/vite.svg" />
       <link rel="stylesheet" href="/assets/fonts/lato/stylesheet.css" />
+      {# Опционально: ID Яндекс Метрики для cookie-integrations.js #}
+      {# <meta name="yandex-metrika-id" content="00000000" /> #}
 
-      {# Для плавного скролла между страницами #}
+      {# Предзагрузка ключевых страниц сразу и остальных по наведению (Chromium) #}
       <script type="speculationrules">
         {
-            "prefetch": [
-            { "source": "document", "where": { "href_matches": "/*" }, "eagerness": "conservative" }
-            ],
-            "prerender": [
-            { "source": "document", "where": { "href_matches": "/*" }, "eagerness": "moderate" }
-            ]
+          "prerender": [
+            {
+              "source": "list",
+              "urls": ["/"],
+              "eagerness": "immediate"
+            },
+            {
+              "source": "document",
+              "where": {
+                "and": [
+                  { "href_matches": "/*" },
+                  { "not": { "href_matches": "/order*" } },
+                  { "not": { "href_matches": "/assets/*" } }
+                ]
+              },
+              "eagerness": "moderate"
+            }
+          ],
+          "prefetch": [
+            {
+              "source": "document",
+              "where": {
+                "and": [
+                  { "href_matches": "/*" },
+                  { "not": { "href_matches": "/order*" } },
+                  { "not": { "href_matches": "/assets/*" } }
+                ]
+              },
+              "eagerness": "moderate"
+            }
+          ]
         }
       </script>
     {% endblock %}

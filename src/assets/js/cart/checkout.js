@@ -11,6 +11,7 @@ import { saveCart } from "./storage.js";
 import { dispatchChange } from "./events.js";
 import { cancelUndo } from "./undo.js";
 import { getEmptyKind, renderCart, setEmptyKind } from "./render.js";
+import { syncCheckoutFields } from "./order-data.js";
 
 // Сколько карточка «Заявка отправлена» держится на месте, мс.
 const SENT_TTL = 8000;
@@ -81,6 +82,9 @@ export function handleSubmit(event) {
 
   event.preventDefault();
   if (checkoutStatus === "sending" || !hasItems()) return;
+
+  // Скрытые поля собираем прямо перед отправкой: в них актуальный состав.
+  syncCheckoutFields();
 
   const endpoint = form.dataset.cartEndpoint?.trim();
 
@@ -167,9 +171,21 @@ function readCheckoutPayload(form) {
   return {
     phone: String(data.get("phone") || "").trim(),
     comment: String(data.get("comment") || "").trim(),
+    items_json: String(data.get("items_json") || ""),
+    order_text: String(data.get("order_text") || ""),
     items: getCartItems(),
     ...getCartTotals(),
   };
+}
+
+async function readErrorMessage(response) {
+  try {
+    const data = await response.json();
+    if (data && typeof data.message === "string") return data.message.trim();
+  } catch {
+    // Тело не JSON — покажем общий текст ошибки.
+  }
+  return "";
 }
 
 async function postCheckout(form, endpoint) {
@@ -177,9 +193,15 @@ async function postCheckout(form, endpoint) {
     const response = await fetch(endpoint, {
       method: "POST",
       body: new FormData(form),
+      credentials: "same-origin",
       headers: { Accept: "application/json" },
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) {
+      const message = await readErrorMessage(response);
+      console.warn("cart: заявка не отправлена", response.status, message);
+      failCheckout({ form, message });
+      return;
+    }
     completeCheckout({ form });
   } catch (error) {
     console.warn("cart: заявка не отправлена", error);

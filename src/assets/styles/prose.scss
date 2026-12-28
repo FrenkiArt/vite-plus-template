@@ -1,139 +1,79 @@
-// Editorial additions to Bootstrap prose. Bootstrap gap owns the base rhythm;
-// adjacent-rule margins compensate that gap to produce the requested spacing.
+// Editorial additions to Bootstrap prose.
+// Bootstrap gap owns the base rhythm; --prose-flow adjusts the spacing
+// relative to the following element and compensates for --content-gap.
 
-.prose {
-  // Match Bootstrap's :not([class]) specificity so direct-child margins
-  // cannot add to or subtract from the compensated flex gap.
-  > :not([class], .not-prose),
-  > [class]:not(:where(.not-prose)) {
-    margin-block: 0;
-  }
+@layer content {
+  .prose {
+    // Match Bootstrap's specificity safely within @layer so utilities
+    // (like mt-5, my-3) can still override direct-child margins when needed.
+    > :where(*):not(.not-prose) {
+      margin-block: 0;
+    }
 
-  // Restore the original optical rhythm: ordinary adjacent elements use
-  // --prose-flow relative to the following element, while gap supplies a
-  // fixed technical base that the margin compensates.
-  > :where(*) + :where(*):not(.not-prose) {
-    margin-block-start: calc(var(--prose-flow, 1lh) - var(--content-gap));
-  }
+    // Restore optical rhythm using a single compensation formula.
+    > :where(*) + :where(*):not(.not-prose) {
+      margin-block-start: calc(var(--prose-flow, 1lh) - var(--content-gap));
+    }
 
-  // Keep article headings on the global font-size scale.
-  /* :where(h1):not(:where(.not-prose, .not-prose *)) {
-    font-size: var(--font-size-4xl);
-  }
+    // Opening image/figure or .attach-next followed by a heading or content block.
+    > img:first-of-type + :is(h1, h2, h4):not(.not-prose),
+    > figure:first-of-type + :is(h1, h2, h4):not(.not-prose),
+    > .attach-next + :is(h1, h2, h4):not(.not-prose) {
+      --prose-flow: 0.5lh;
+    }
 
-  :where(h2):not(:where(.not-prose, .not-prose *)) {
-    font-size: var(--font-size-2xl);
-  }
+    > img:first-of-type + h3:not(.not-prose),
+    > figure:first-of-type + h3:not(.not-prose),
+    > .attach-next + h3:not(.not-prose) {
+      --prose-flow: 0.6lh;
+    }
 
-  :where(h3):not(:where(.not-prose, .not-prose *)) {
-    font-size: var(--font-size-xl);
-  }
+    > img:first-of-type + :is(h5, h6, .lead):not(.not-prose),
+    > figure:first-of-type + :is(h5, h6, .lead):not(.not-prose),
+    > .attach-next + :is(h5, h6, p, .lead, ul, ol, blockquote):not(.not-prose) {
+      --prose-flow: 0.67lh;
+    }
 
-  :where(h4):not(:where(.not-prose, .not-prose *)) {
-    font-size: var(--font-size-lg);
-  }
+    // Lead after a heading.
+    > :is(h1, h2) + .lead:not(.not-prose) {
+      --prose-flow: 1lh;
+    }
 
-  :where(h5):not(:where(.not-prose, .not-prose *)) {
-    font-size: var(--font-size-md);
-  }
+    // Extra breathing room before section headings in plain editorial content.
+    > :is(p, ul, ol, blockquote) + h2:not(.not-prose) {
+      --prose-flow: 1.5lh;
+    }
 
-  :where(h6):not(:where(.not-prose, .not-prose *)) {
-    font-size: var(--font-size-sm);
-  } */
+    > :is(h3, h4, h5, h6) + .lead:not(.not-prose) {
+      --prose-flow: 0.67lh;
+    }
 
-  // Opening image or figure followed by a heading or lead.
-  > img:first-of-type + h1,
-  > figure:first-of-type + h1,
-  > img:first-of-type + h2,
-  > figure:first-of-type + h2,
-  > img:first-of-type + h4,
-  > figure:first-of-type + h4 {
-    margin-block-start: calc(0.5lh - var(--content-gap));
-  }
+    // An attachment closes the preceding block.
+    > :is(h1, h2) + .attach-prev:not(.not-prose) {
+      --prose-flow: 1lh;
+    }
 
-  > img:first-of-type + h3,
-  > figure:first-of-type + h3 {
-    margin-block-start: calc(0.6lh - var(--content-gap));
-  }
+    > :is(h3, h4) + .attach-prev:not(.not-prose),
+    > :is(.lead, p, ul, ol, blockquote) + .attach-prev:not(.not-prose) {
+      --prose-flow: 0.67lh;
+    }
 
-  > img:first-of-type + h5,
-  > figure:first-of-type + h5,
-  > img:first-of-type + h6,
-  > figure:first-of-type + h6,
-  > img:first-of-type + .lead,
-  > figure:first-of-type + .lead {
-    margin-block-start: calc(0.67lh - var(--content-gap));
-  }
+    > :is(h5, h6) + .attach-prev:not(.not-prose) {
+      --prose-flow: 0.33lh;
+    }
 
-  // An attachment opens a new block.
-  .attach-next + h1,
-  .attach-next + h2,
-  .attach-next + h4 {
-    margin-block-start: calc(0.5lh - var(--content-gap));
-  }
+    // Plain list items use the global margin-top rhythm, including .tight.
+    // Remove Bootstrap's additional bottom half-gap to avoid double spacing.
+    :where(ul, ol):not([class]:not([class=""])) li:not(:last-child) {
+      margin-block-end: 0;
+    }
 
-  .attach-next + h3 {
-    margin-block-start: calc(0.6lh - var(--content-gap));
-  }
+    figure {
+      margin: 0;
 
-  .attach-next + h5,
-  .attach-next + h6,
-  .attach-next + p,
-  .attach-next + .lead,
-  .attach-next + ul,
-  .attach-next + ol,
-  .attach-next + blockquote {
-    margin-block-start: calc(0.67lh - var(--content-gap));
-  }
-
-  // Lead after a heading.
-  h1 + .lead,
-  h2 + .lead {
-    margin-block-start: calc(1lh - var(--content-gap));
-  }
-
-  h3 + .lead,
-  h4 + .lead,
-  h5 + .lead,
-  h6 + .lead {
-    margin-block-start: calc(0.67lh - var(--content-gap));
-  }
-
-  // An attachment closes the preceding block.
-  h1 + .attach-prev,
-  h2 + .attach-prev {
-    margin-block-start: calc(1lh - var(--content-gap));
-  }
-
-  h3 + .attach-prev,
-  h4 + .attach-prev {
-    margin-block-start: calc(0.67lh - var(--content-gap));
-  }
-
-  h5 + .attach-prev,
-  h6 + .attach-prev {
-    margin-block-start: calc(0.33lh - var(--content-gap));
-  }
-
-  .lead + .attach-prev,
-  p + .attach-prev,
-  ul + .attach-prev,
-  ol + .attach-prev,
-  blockquote + .attach-prev {
-    margin-block-start: calc(0.67lh - var(--content-gap));
-  }
-
-  // Plain list items use the global margin-top rhythm, including .tight.
-  // Remove Bootstrap's additional bottom half-gap to avoid double spacing.
-  :where(ul, ol):not([class]) li:not(:last-child) {
-    margin-block-end: 0;
-  }
-
-  figure {
-    margin: 0;
-
-    figcaption {
-      margin-top: 0.5rem;
+      figcaption {
+        margin-top: 0.33lh;
+      }
     }
   }
 }

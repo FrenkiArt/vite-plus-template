@@ -5,8 +5,10 @@
 
 // --- Аналитика -------------------------------------------------------------
 
-// Яндекс.Метрика: номер счётчика, например "12345678".
-const YANDEX_METRIKA_ID = "";
+// Яндекс.Метрика: номер счётчика берётся из meta-тега, который выводит MODX
+// (значение из ClientConfig — company_yandex_metrika_id).
+const YANDEX_METRIKA_ID =
+  document.querySelector('meta[name="yandex-metrika-id"]')?.content?.trim() || "";
 
 // Google Analytics 4: measurement ID, например "G-XXXXXXXXXX".
 const GA_MEASUREMENT_ID = "";

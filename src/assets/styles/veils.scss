@@ -5,20 +5,8 @@
   right: 0;
   z-index: 19; // ниже .header (20)
   pointer-events: none;
-  /* --veil-curve:
-    var(--bg-body) 0%,
-    color-mix(in oklch, var(--bg-body) 72.9%, transparent) 10%,
-    color-mix(in oklch, var(--bg-body) 51.2%, transparent) 20%,
-    color-mix(in oklch, var(--bg-body) 34.3%, transparent) 30%,
-    color-mix(in oklch, var(--bg-body) 21.6%, transparent) 40%,
-    color-mix(in oklch, var(--bg-body) 12.5%, transparent) 50%,
-    color-mix(in oklch, var(--bg-body) 6.4%, transparent) 60%,
-    color-mix(in oklch, var(--bg-body) 2.7%, transparent) 70%,
-    color-mix(in oklch, var(--bg-body) 0.8%, transparent) 80%,
-    color-mix(in oklch, var(--bg-body) 0.1%, transparent) 90%,
-    oklch(0 0 0 / 0) 100%; */
   --veil-curve:
-    color-mix(in oklch, var(--bg-body) 90%, transparent) 0%,
+    color-mix(in oklch, var(--bg-body) 100%, transparent) 0%,
     color-mix(in oklch, var(--bg-body) 72.9%, transparent) 12%,
     color-mix(in oklch, var(--bg-body) 51.2%, transparent) 24%,
     color-mix(in oklch, var(--bg-body) 34.3%, transparent) 36%,

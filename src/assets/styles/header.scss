@@ -1,3 +1,53 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacer-2);
+  color: inherit;
+  text-decoration: none;
+
+  // .logo__img
+  &__img {
+    display: block;
+    flex: 0 0 auto;
+    height: 2.25rem;
+    margin-left: -0.125em;
+    width: auto;
+
+    @media (width >= 1024px) {
+      height: 2.5rem;
+    }
+  }
+
+  // .logo__text
+  &__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1;
+
+    @media (width >= 1024px) {
+      line-height: 1.1;
+    }
+  }
+
+  // .logo__titile
+  &__title {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: var(--heading-color);
+  }
+
+  // .logo__tagline
+  &__tagline {
+    margin-block-start: 0.15em;
+    color: var(--fg-3);
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
+  }
+}
+
 .navbar {
   background-color: transparent;
 
@@ -8,12 +58,13 @@
   }
 }
 
-.header  {
+.header {
   isolation: isolate;
 
-  a, button {
+ /*  a,
+  button {
     //filter: drop-shadow(0 0 0px var(--bg-body)) drop-shadow(0 0 4px var(--bg-body)) drop-shadow(0 0 2px var(--bg-body));
-  }
+  } */
 
   & :is(a, button, [role="button"], .title) {
     position: relative;
@@ -32,6 +83,10 @@
   // Мягкое гало в цвет фона вокруг логотипа/названия, чтобы читалось поверх контента.
   .navbar-brand {
     //filter: drop-shadow(0 0 8px var(--bg-body)) drop-shadow(0 0 2px var(--bg-body));
+
+    img {
+      max-width: 160px;
+    }
   }
 
   &--veil {
@@ -116,20 +171,23 @@
   }
 }
 
-.header-link  {
-  font-size: 1.125rem;
-  text-decoration-line: underline;
+.header-link {
+  font-size: 1rem;
+  //text-decoration-line: none;
   //filter: drop-shadow(0 0 0px var(--bg-body)) drop-shadow(0 0 4px var(--bg-body)) drop-shadow(0 0 2px var(--bg-body));
 
-  @media (width >= 1024px) {
-    text-decoration-line: none;
+  @media (width >= 768px)  {
+    font-size: 1.125rem;
   }
 
-  &:hover,&:focus-visible{
+  &:hover,
+  &:focus-visible {
     color: var(--link-hover-color);
+    //text-decoration-line: underline;
   }
 
-  &.active, &:active {
+  &.active,
+  &:active {
     color: var(--heading-color);
   }
 }
@@ -202,5 +260,3 @@
     background-color: var(--bg-body);
   }
 }
-
-

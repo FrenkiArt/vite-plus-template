@@ -11,7 +11,19 @@ import { formatNumber, formatPrice } from "./src/assets/js/format.js";
 const IMAGE_EXTS = ["png", "jpg", "jpeg", "gif", "avif", "webp"];
 const FONT_EXTS = ["eot", "ttf", "otf", "woff2", "woff"];
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode }) => {
+  // Переключатель сжатия через mode/env:
+  // - обычный `vp build` (mode=production): сжатие JS/CSS + gzip включены;
+  // - `vp build --mode unminified` или `NO_MINIFY=1` / `MINIFY=false`: сборка без минификации и .gz
+  //   (удобно при передаче ассетов в CMS с собственным минификатором, например MODX MinifyX).
+  const isProdLike = mode === "production" || mode === "unminified";
+  const shouldMinify =
+    mode === "production" &&
+    process.env.NO_MINIFY !== "1" &&
+    process.env.MINIFY !== "false" &&
+    process.env.MINIFY !== "0";
+
+  return {
   fmt: {
     ignorePatterns: ["dist/**"],
     lineWidth: 100,
@@ -41,9 +53,9 @@ export default defineConfig(({ mode }) => ({
   },
 
   plugins: [
-    mode === "production" ? webfontDownload() : null,
+    isProdLike ? webfontDownload() : null,
 
-    mode === "production"
+    isProdLike
       ? visualizer({
           open: false,
           template: "treemap",
@@ -52,7 +64,7 @@ export default defineConfig(({ mode }) => ({
         })
       : null,
 
-    mode === "production" ? viteCompression() : null,
+    shouldMinify ? viteCompression() : null,
 
     vituum({
       //watch: ["src/**/*.njk"],
@@ -134,7 +146,8 @@ export default defineConfig(({ mode }) => ({
       },
     },
 
-    minify: true,
-    cssMinify: true,
+    minify: shouldMinify,
+    cssMinify: shouldMinify,
   },
-}));
+  };
+});

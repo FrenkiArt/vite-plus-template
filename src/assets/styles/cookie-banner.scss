@@ -47,8 +47,7 @@
   border: 1px solid var(--border-color-translucent);
   border-radius: var(--radius-7);
   box-shadow: var(--box-shadow-xl);
-  backdrop-filter: blur(16px) saturate(1.1);
-  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  transition: none;
 
   @media (width >= 1024px) {
     padding: 1.5rem;

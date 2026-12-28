@@ -9,6 +9,7 @@ import { initAnchorNavigation } from "./anchors.js";
 import initScrollAnimations from "./scroll/scroll-animations.js";
 import initSmartSticky from "./scroll/sticky-smart.js";
 import initBottomUiOffset from "./scroll/bottom-ui-offset.js";
+import { initLenisKeyboardNav } from "./scroll/keyboard-nav.js";
 import initOverlayAutofocus from "./overlays/focus.js";
 import initFloatNav from "./scroll/float-nav.js";
 import {
@@ -20,10 +21,14 @@ import {
   checkWindowSize,
   initScrollSpy,
 } from "./utils.js";
-import initProductGalleries from "../product-gallery.js";
-import initCart from "../cart/index.js";
+import initProductGalleries from "./product-gallery.js";
+import initCart from "./cart/index.js";
 
 const lenis = createLenis();
+
+// Мгновенная навигация по PageUp/PageDown/Home/End (с cleanup).
+const cleanupLenisKeyboardNav = initLenisKeyboardNav(lenis);
+window.addEventListener("beforeunload", cleanupLenisKeyboardNav, { once: true });
 
 initOverlayEvents(lenis);
 initAnchorNavigation(lenis);
@@ -57,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initScrollSpy();
 
-  if (document.fonts && document.fonts.ready) {
+  /* if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() =>
       safeInit("tight lists", () => initTightLists(".prose")),
     );
@@ -65,5 +70,5 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("load", () =>
       safeInit("tight lists", () => initTightLists(".prose")),
     );
-  }
+  } */
 });

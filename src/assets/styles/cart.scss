@@ -377,14 +377,60 @@
 }
 
 .cart-drawer-toggle {
-
+  // Центрирование и flex задаются Bootstrap-классами на кнопке
+  // (d-inline-flex align-items-center justify-content-center),
+  // чтобы не перебивать отзывчивый lg:d-none в слое utilities.
 }
 
+// Бейдж на мобильной кнопке «Корзина»: при пустой корзине плавно
+// схлопывается по ширине (0fr) вместе с отступом, при товарах так же
+// плавно раскрывается. Общий [data-cart-badge] меняет только opacity/scale,
+// поэтому здесь переопределяем ширину, отступ и visibility.
 .cart-drawer-toggle__badge {
-  /* position: absolute;
-  inset-block-start: 50%;
-  inset-inline-end: 0.75rem;
-  display: inline-flex;
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  translate: 0 -50%; */
+  overflow: hidden;
+  margin-inline-start: 0.4em;
+  opacity: 1;
+  scale: 1;
+  transition:
+    grid-template-columns 180ms mix.$motion-ease,
+    margin-inline-start 180ms mix.$motion-ease,
+    opacity 180ms mix.$motion-ease,
+    scale 180ms mix.$motion-ease,
+    display 180ms allow-discrete,
+    visibility 0s linear 0s;
+
+  > .badge {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  &.is-empty {
+    display: none;
+    grid-template-columns: minmax(0, 0fr);
+    margin-inline-start: 0;
+    opacity: 0;
+    scale: 0.6;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      grid-template-columns 180ms mix.$motion-ease,
+      margin-inline-start 180ms mix.$motion-ease,
+      opacity 180ms mix.$motion-ease,
+      scale 180ms mix.$motion-ease,
+      display 180ms allow-discrete,
+      visibility 0s linear 180ms;
+  }
+}
+
+@starting-style {
+  .cart-drawer-toggle__badge:not(.is-empty) {
+    grid-template-columns: minmax(0, 0fr);
+    margin-inline-start: 0;
+    opacity: 0;
+    scale: 0.6;
+  }
 }

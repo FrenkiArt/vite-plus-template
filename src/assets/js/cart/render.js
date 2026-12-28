@@ -4,6 +4,7 @@
 import { CURRENCY, THIN_SPACE, formatNumber, formatPrice } from "../format.js";
 import { getCartItems, getCartTotals, hasItems } from "./state.js";
 import { getUndoMessage, isUndoActive } from "./undo.js";
+import { syncCheckoutFields } from "./order-data.js";
 
 function prefersReducedMotion() {
   return (
@@ -427,6 +428,7 @@ export function renderCart() {
   });
 
   syncCartChrome({ isEmpty, count, canUndo });
+  syncCheckoutFields();
 
   document.querySelectorAll("[data-cart-items]").forEach((container) => {
     renderItemsInto(container, items);
