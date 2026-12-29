@@ -3,37 +3,85 @@
 
 import { getCartItems, replaceItems } from "./state.js";
 
-// Окно отмены и автоскрытие баннера — 8 секунд.
-const UNDO_TTL = 8000;
+// Окно отмены и автоскрытие баннера — 10 секунд.
+const UNDO_TTL = 10000;
+const UNDO_TICK_MS = 250;
 const UNDO_MESSAGES = {
   clear: "Корзина очищена",
   remove: "Товар удалён",
 };
 
-// Последний снимок корзины для отмены: { items, reason, expiresAt } | null.
+// Последний снимок корзины для отмены: { items, reason, message, expiresAt } | null.
 let undoSnapshot = null;
 let undoTimer = null;
+let undoTickTimer = null;
 let onUndoChange = null;
+let onUndoTick = null;
 // Пауза таймера, пока курсор или фокус на кнопке «Вернуть».
 let undoPaused = false;
 let remainingMs = 0;
 const pauseReasons = new Set();
+let lastReportedSeconds = null;
 
 // Колбэк нужен, чтобы после истечения окна перерисовать интерфейс.
 export function setUndoChangeHandler(handler) {
   onUndoChange = handler;
 }
 
-function scheduleExpiry(delay) {
+// Колбэк отсчёта: обновляет только подпись кнопки, не перерисовывает корзину.
+export function setUndoTickHandler(handler) {
+  onUndoTick = handler;
+}
+
+function clearUndoTimers() {
   clearTimeout(undoTimer);
-  undoTimer = setTimeout(() => {
-    undoTimer = null;
-    undoSnapshot = null;
-    undoPaused = false;
-    remainingMs = 0;
-    pauseReasons.clear();
-    if (typeof onUndoChange === "function") onUndoChange();
-  }, delay);
+  clearInterval(undoTickTimer);
+  undoTimer = null;
+  undoTickTimer = null;
+}
+
+function getRemainingMs() {
+  if (!undoSnapshot || !Array.isArray(undoSnapshot.items)) return 0;
+  if (undoPaused) return Math.max(0, remainingMs);
+  return Math.max(0, undoSnapshot.expiresAt - Date.now());
+}
+
+// Секунды для кнопки: 10 → 9 → … → 1. Считаются от deadline, а не декрементом.
+export function getUndoSeconds() {
+  const remaining = getRemainingMs();
+  return remaining > 0 ? Math.ceil(remaining / 1000) : 0;
+}
+
+function notifyUndoTick(force = false) {
+  const seconds = getUndoSeconds();
+  if (!force && seconds === lastReportedSeconds) return;
+  lastReportedSeconds = seconds;
+  if (typeof onUndoTick === "function") onUndoTick(seconds);
+}
+
+function finishUndo() {
+  clearUndoTimers();
+  undoSnapshot = null;
+  undoPaused = false;
+  remainingMs = 0;
+  pauseReasons.clear();
+  lastReportedSeconds = null;
+  if (typeof onUndoChange === "function") onUndoChange();
+}
+
+function scheduleExpiry(delay) {
+  clearUndoTimers();
+  undoTimer = setTimeout(finishUndo, Math.max(0, delay));
+  // Интервал только обновляет подпись; срок жизни считается по timestamp deadline.
+  undoTickTimer = setInterval(() => {
+    if (!undoSnapshot || undoPaused) return;
+    if (undoSnapshot.expiresAt <= Date.now()) {
+      finishUndo();
+      return;
+    }
+    notifyUndoTick();
+  }, UNDO_TICK_MS);
+  notifyUndoTick(true);
 }
 
 function isSnapshotActive(snapshot) {
@@ -43,6 +91,7 @@ function isSnapshotActive(snapshot) {
 }
 
 // Сохраняет копию корзины перед деструктивным действием и запускает таймер окна отмены.
+// Повторное удаление заменяет активный снимок и перезапускает окно, а не плодит уведомления.
 export function saveUndo(reason, message) {
   undoSnapshot = {
     items: getCartItems(), // глубокая копия позиций, мутации state на неё не влияют
@@ -53,6 +102,7 @@ export function saveUndo(reason, message) {
   undoPaused = false;
   remainingMs = 0;
   pauseReasons.clear();
+  lastReportedSeconds = null;
 
   scheduleExpiry(UNDO_TTL);
 }
@@ -68,8 +118,8 @@ export function pauseUndo(reason = "default") {
 
     remainingMs = remaining;
     undoPaused = true;
-    clearTimeout(undoTimer);
-    undoTimer = null;
+    clearUndoTimers();
+    notifyUndoTick(true);
   }
 
   pauseReasons.add(reason);
@@ -84,6 +134,7 @@ export function resumeUndo(reason = "default") {
   if (!undoSnapshot || remainingMs <= 0) {
     undoPaused = false;
     remainingMs = 0;
+    if (undoSnapshot) finishUndo();
     return;
   }
 
@@ -94,14 +145,14 @@ export function resumeUndo(reason = "default") {
   scheduleExpiry(delay);
 }
 
-// Сбрасывает снимок и таймер.
+// Сбрасывает снимок и все таймеры отката.
 export function cancelUndo() {
-  clearTimeout(undoTimer);
-  undoTimer = null;
+  clearUndoTimers();
   undoSnapshot = null;
   undoPaused = false;
   remainingMs = 0;
   pauseReasons.clear();
+  lastReportedSeconds = null;
 }
 
 export function isUndoActive() {

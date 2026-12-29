@@ -43,8 +43,9 @@ import {
   resumeUndo,
   restoreUndoSnapshot,
   setUndoChangeHandler,
+  setUndoTickHandler,
 } from "./undo.js";
-import { renderCart } from "./render.js";
+import { renderCart, renderUndoCountdown } from "./render.js";
 import { handleSubmit, hideSentCard } from "./checkout.js";
 import { dispatchChange } from "./events.js";
 
@@ -169,22 +170,20 @@ function handleDocumentClick(event) {
 }
 
 // Пауза таймера отмены, пока курсор или фокус на кнопке «Вернуть».
+// mouseenter/mouseleave не всплывают, поэтому вешаем их на саму кнопку.
+const boundUndoButtons = new WeakSet();
+
+function bindUndoPauseButtons() {
+  document.querySelectorAll("[data-cart-undo]").forEach((button) => {
+    if (boundUndoButtons.has(button)) return;
+    boundUndoButtons.add(button);
+    button.addEventListener("mouseenter", () => pauseUndo("pointer"));
+    button.addEventListener("mouseleave", () => resumeUndo("pointer"));
+  });
+}
+
 function findUndoButton(target) {
   return target instanceof Element ? target.closest("[data-cart-undo]") : null;
-}
-
-function handleUndoPointerOver(event) {
-  const button = findUndoButton(event.target);
-  if (!button) return;
-  if (findUndoButton(event.relatedTarget) === button) return;
-  pauseUndo("pointer");
-}
-
-function handleUndoPointerOut(event) {
-  const button = findUndoButton(event.target);
-  if (!button) return;
-  if (findUndoButton(event.relatedTarget) === button) return;
-  resumeUndo("pointer");
 }
 
 function handleUndoFocusIn(event) {
@@ -211,19 +210,24 @@ export default function initCart() {
   if (initialized) return;
   initialized = true;
 
-  setUndoChangeHandler(() => renderCart());
+  setUndoChangeHandler(() => {
+    renderCart();
+    bindUndoPauseButtons();
+  });
+  setUndoTickHandler(() => renderUndoCountdown());
 
   loadCart();
   renderCart();
+  bindUndoPauseButtons();
   // Начальное состояние корзины тоже сообщаем подписчикам (кнопки карточек,
   // другие скрипты): они могли инициализироваться раньше.
   dispatchChange();
 
   document.addEventListener("click", handleDocumentClick);
   document.addEventListener("submit", handleSubmit);
-  document.addEventListener("pointerover", handleUndoPointerOver);
-  document.addEventListener("pointerout", handleUndoPointerOut);
   document.addEventListener("focusin", handleUndoFocusIn);
   document.addEventListener("focusout", handleUndoFocusOut);
   window.addEventListener("storage", handleStorage);
+  // Уход со страницы: снимаем оба таймера отката, чтобы не осталось висеть интервалов.
+  window.addEventListener("pagehide", () => cancelUndo());
 }

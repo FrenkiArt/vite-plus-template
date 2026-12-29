@@ -1,7 +1,7 @@
 # Handoff сессии — vite-plus-template
 
 ## Статус одной строкой
-Сделана корзина на ванильном JS в боковой колонке `index.njk`: состояние в localStorage, группировка по категориям, Undo, анимированный список, отправка заявки со спиннером и карточкой «Заявка отправлена», плюс общий модуль вывода чисел и универсальные анимации. 29.12.2026 из `skandiloveka-2027` перенесены свежие улучшения: пауза Undo на наведение/фокус и TTL 8 с, новая маска телефона, правки списков и якорей, `viewport-fit=cover`. Всё собирается.
+Сделана корзина на ванильном JS в боковой колонке `index.njk`: состояние в localStorage, группировка по категориям, Undo, анимированный список, отправка заявки со спиннером и карточкой «Заявка отправлена», плюс общий модуль вывода чисел и универсальные анимации. 29.12.2026 из `skandiloveka-2027` перенесены свежие улучшения: пауза Undo на наведение/фокус, живой отсчёт и TTL 10 с, финальная подпись «Вернуть» одной текстовой строкой с резервом ширины через `.cart-actions::before`, выравнивание отступа строки корзины, новая маска телефона, правки списков и якорей, `viewport-fit=cover`. Всё собирается.
 
 ## Git
 - Проект: `D:/sites/vite-plus-template`, ветка `master`
@@ -17,7 +17,7 @@
 - Модули `index.js`, `state.js`, `storage.js`, `render.js`, `checkout.js`, `order-data.js`, `undo.js`, `events.js`; namespace-атрибуты: `[data-add-to-cart]` (`data-id/title/category/price`), `[data-cart-items]`, `[data-cart-count]`, `[data-cart-total]`, `[data-cart-clear]`, `[data-cart-undo]`, `[data-cart-undo-bar]`, `[data-cart-badge]`, `[data-cart-summary]`, `form[data-cart-checkout]`, `[data-cart-submit]`, `[data-cart-error]`.
 - Вход: `safeInit("cart", initCart)` в `my.js`. Ключ хранилища `food_delivery_cart_v1`, событие `cart:change` с `detail = { items, count, total }`.
 - Публичные функции: `getCartItems`, `getCartTotals`, `addItem`, `changeQty`, `removeItem`, `clearCart`, `resetCart`, `restoreUndo`, `beginCheckout`, `completeCheckout`, `failCheckout`.
-- Undo: снимок только в памяти, TTL 8 с; таймер встаёт на паузу при наведении курсора или фокусе на `[data-cart-undo]` и возобновляется с остатка после ухода. Любое ручное изменение корзины снимает снимок. `removeItem` уменьшает количество на 1, позиция исчезает при qty 1.
+- Undo: снимок только в памяти, TTL 10 с; кнопка «Вернуть» показывает живой отсчёт «Вернуть · N\u202Fс» от deadline одной текстовой строкой в `setUndoButtonLabel` — без span/inline-grid, чтобы подчёркивание не рвалось и не плыла базовая линия; подпись обновляется отдельным тиком без перерисовки корзины и без спама в `aria-live`. Ширину под две цифры резервирует скрытый псевдоэлемент `.cart-actions::before` в той же grid-ячейке, поэтому смена 10 → 9 не сдвигает соседей. Таймер встаёт на паузу при наведении курсора (`mouseenter`/`mouseleave`) или фокусе (`focusin`/`focusout`) на `[data-cart-undo]` и возобновляется с остатка после ухода; повторное удаление заменяет активный снимок и перезапускает окно. Любое ручное изменение корзины снимает снимок и оба таймера. `removeItem` уменьшает количество на 1, позиция исчезает при qty 1.
 - Отрисовка: инкрементальный дифф по `data-cart-id`; уход строки — `is-leaving` + `animationend` по `animationName === "cart-item-leave"` (ловит `render.js`) и страховочный таймер 520 мс.
 - Группировка по категориям: `li.cart-group` с заголовком; группа уходит анимацией, когда в ней нет живых строк.
 - Пустое состояние: `li.cart-empty` со значком. Вид карточки задаёт `emptyKind` (`empty` | `sent`).
@@ -49,7 +49,8 @@
 - `cart.scss`, строка `.cart-item`: `display:flex; flex-wrap:nowrap; justify-content:space-between; gap:0.75rem` (зазор между зонами), `--cart-item-tracking: -0.04em` + `letter-spacing` (наследуется на название, количество, сумму).
 - `.cart-item-main`: `flex: 1 1 auto; min-width: 0; overflow: hidden; gap: 0.35rem`. `.cart-item-title`: ellipsis. `.cart-item-qty`: `flex: 0 0 auto`.
 - `.cart-item-aside`: `flex: 0 0 auto; white-space: nowrap; gap: 0.65rem`. `.cart-item-sum`: `tabular-nums`, `text-align: right`.
-- Кнопки «Очистить»/«Вернуть» — одна grid-ячейка `.cart-actions`, скрытие через `visibility`/`opacity`, без `display: none`.
+- Кнопки «Очистить»/«Вернуть» — одна grid-ячейка `.cart-actions`, скрытие через `visibility`/`opacity`, без `display: none`; ширину под «Вернуть · 10 с» резервирует скрытый `.cart-actions::before`.
+- Строка `.cart-item` на `@media (width >= 1024px)`: `padding: 0.5em 0.5em 0em 0.25em; margin-left: -0.25em`.
 - `.cart-sent__icon` — акцент `var(--primary-base)`; `[data-cart-error].is-hidden` — `display: none`.
 - `.aside-scroll` (в `added-styles.scss`): `scrollbar-color` с прозрачной дорожкой + `::-webkit-scrollbar-track { background: transparent }`; ползунок остаётся цветным. Фон дорожки глобально красит `*` в `base.scss`, поэтому правило точечное.
 - `buttons.scss`: `.btn-link` с полупрозрачным подчёркиванием, `.btn-text`, `.btn-hit::before { inset: -0.5em }`.

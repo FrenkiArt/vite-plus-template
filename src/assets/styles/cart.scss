@@ -147,6 +147,24 @@
   @include mix.motion-crossfade;
 }
 
+// Счётчик отката: моноширинные цифры. Подпись кнопки остаётся обычным
+// текстом, поэтому подчёркивание и базовая линия не рвутся.
+[data-cart-undo] {
+  font-variant-numeric: tabular-nums;
+}
+
+// Резервируем в grid-ячейке ширину самой длинной подписи «Вернуть · 10 с»,
+// чтобы смена 10 → 9 не двигала соседей. Псевдоэлемент не виден и не
+// озвучивается скринридером (пустой alt-текст после /).
+.cart-actions::before {
+  content: "Вернуть · 10\202F с" / "";
+  grid-area: 1 / 1;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  font-size: var(--btn-input-sm-font-size, 0.875rem);
+}
+
 // «Итого» и форма заявки: плавно скрываются при пустой корзине и
 // плавно возвращаются при появлении товара или отмене.
 [data-cart-summary],
@@ -373,6 +391,7 @@
     overflow-x: hidden;
     overflow-y: auto;
     padding: 0.5em 0.5em 0em 0.25em;
+    margin-left: -0.25em;
   }
 }
 

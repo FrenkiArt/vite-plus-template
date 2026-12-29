@@ -3,7 +3,7 @@
 
 import { CURRENCY, THIN_SPACE, formatNumber, formatPrice } from "../format.js";
 import { getCartItems, getCartTotals, hasItems } from "./state.js";
-import { getUndoMessage, isUndoActive } from "./undo.js";
+import { getUndoMessage, getUndoSeconds, isUndoActive } from "./undo.js";
 import { syncCheckoutFields } from "./order-data.js";
 
 function prefersReducedMotion() {
@@ -361,6 +361,29 @@ function renderItemsInto(container, items) {
   syncEmptyState(container);
 }
 
+// Подпись — один текстовый узел: подчёркивание кнопки остаётся непрерывным,
+// а цифра и «с» сидят на одной базовой линии. Ширину под две цифры резервирует
+// псевдоэлемент .cart-actions в CSS, не разрывая текст кнопки.
+function setUndoButtonLabel(el, seconds) {
+  const value = String(Math.max(1, Number(seconds) || 0));
+  const label = `Вернуть · ${value}\u202Fс`;
+
+  if (el.textContent !== label) {
+    el.textContent = label;
+  }
+}
+
+// Обновляет только секунды на кнопке «Вернуть» — без перерисовки всей корзины
+// и без обновления aria-live, чтобы скринридер не слышал каждый тик.
+export function renderUndoCountdown() {
+  if (!isUndoActive()) return;
+  const seconds = getUndoSeconds();
+
+  document.querySelectorAll("[data-cart-undo]").forEach((el) => {
+    setUndoButtonLabel(el, seconds);
+  });
+}
+
 // Синхронизирует элементы интерфейса вокруг списка: бейдж, кнопки, итог,
 // форму заказа и баннер отмены. Всё в одном месте, чтобы не было рассинхрона.
 function syncCartChrome({ isEmpty, count, canUndo }) {
@@ -386,6 +409,7 @@ function syncCartChrome({ isEmpty, count, canUndo }) {
 
   document.querySelectorAll("[data-cart-undo]").forEach((el) => {
     el.classList.toggle("is-hidden", !canUndo);
+    if (canUndo) setUndoButtonLabel(el, getUndoSeconds());
   });
 
   // Пустая корзина: «Итого» и форма заявки плавно скрываются классом
