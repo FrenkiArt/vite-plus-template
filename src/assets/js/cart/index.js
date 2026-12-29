@@ -36,7 +36,14 @@ import {
   removeOneItem,
 } from "./state.js";
 import { STORAGE_KEY, loadCart, saveCart } from "./storage.js";
-import { saveUndo, cancelUndo, restoreUndoSnapshot, setUndoChangeHandler } from "./undo.js";
+import {
+  saveUndo,
+  cancelUndo,
+  pauseUndo,
+  resumeUndo,
+  restoreUndoSnapshot,
+  setUndoChangeHandler,
+} from "./undo.js";
 import { renderCart } from "./render.js";
 import { handleSubmit, hideSentCard } from "./checkout.js";
 import { dispatchChange } from "./events.js";
@@ -161,6 +168,33 @@ function handleDocumentClick(event) {
   else if (action === "remove") removeItem(id);
 }
 
+// Пауза таймера отмены, пока курсор или фокус на кнопке «Вернуть».
+function findUndoButton(target) {
+  return target instanceof Element ? target.closest("[data-cart-undo]") : null;
+}
+
+function handleUndoPointerOver(event) {
+  const button = findUndoButton(event.target);
+  if (!button) return;
+  if (findUndoButton(event.relatedTarget) === button) return;
+  pauseUndo("pointer");
+}
+
+function handleUndoPointerOut(event) {
+  const button = findUndoButton(event.target);
+  if (!button) return;
+  if (findUndoButton(event.relatedTarget) === button) return;
+  resumeUndo("pointer");
+}
+
+function handleUndoFocusIn(event) {
+  if (findUndoButton(event.target)) pauseUndo("focus");
+}
+
+function handleUndoFocusOut(event) {
+  if (findUndoButton(event.target)) resumeUndo("focus");
+}
+
 // Синхронизация между вкладками: изменили корзину в одной — обновилась в другой.
 function handleStorage(event) {
   if (event.key !== null && event.key !== STORAGE_KEY) return;
@@ -187,5 +221,9 @@ export default function initCart() {
 
   document.addEventListener("click", handleDocumentClick);
   document.addEventListener("submit", handleSubmit);
+  document.addEventListener("pointerover", handleUndoPointerOver);
+  document.addEventListener("pointerout", handleUndoPointerOut);
+  document.addEventListener("focusin", handleUndoFocusIn);
+  document.addEventListener("focusout", handleUndoFocusOut);
   window.addEventListener("storage", handleStorage);
 }

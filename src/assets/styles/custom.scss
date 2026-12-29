@@ -261,7 +261,7 @@ $accent-contrast: accent.contrast($accent-color);
     //--legend-font-size: 1.5rem,
     //--legend-font-weight: null,
     //--list-padding-x: var(--spacer-7),
-    --list-padding-x: 1.3em,
+    --list-padding-x: 1em,
   ),
 );
 @forward "bootstrap/scss/content/lists";

@@ -1,7 +1,7 @@
 # Handoff сессии — vite-plus-template
 
 ## Статус одной строкой
-Сделана корзина на ванильном JS в боковой колонке `index.njk`: состояние в localStorage, группировка по категориям, Undo, анимированный список, отправка заявки со спиннером и карточкой «Заявка отправлена», плюс общий модуль вывода чисел и универсальные анимации. Всё собирается; логика корзины и отправки проверена в браузере на `dist`. Закоммичено и запушено (см. `git log -1`).
+Сделана корзина на ванильном JS в боковой колонке `index.njk`: состояние в localStorage, группировка по категориям, Undo, анимированный список, отправка заявки со спиннером и карточкой «Заявка отправлена», плюс общий модуль вывода чисел и универсальные анимации. 29.12.2026 из `skandiloveka-2027` перенесены свежие улучшения: пауза Undo на наведение/фокус и TTL 8 с, новая маска телефона, правки списков и якорей, `viewport-fit=cover`. Всё собирается.
 
 ## Git
 - Проект: `D:/sites/vite-plus-template`, ветка `master`
@@ -13,12 +13,12 @@
 - Сборка: `export PATH="/c/nvm/v22.9.0:$HOME/AppData/Roaming/npm:$PATH" && cd /d/sites/vite-plus-template && npx vp build` → exit 0.
 - Dev-сервер пользователя на `http://localhost:5173/` — не убивать.
 
-## Корзина (`src/assets/js/cart.js`)
-- Модуль, namespace-атрибуты: `[data-add-to-cart]` (`data-id/title/category/price`), `[data-cart-items]`, `[data-cart-count]`, `[data-cart-total]`, `[data-cart-clear]`, `[data-cart-undo]`, `[data-cart-undo-bar]`, `[data-cart-badge]`, `[data-cart-summary]`, `form[data-cart-checkout]`, `[data-cart-submit]`, `[data-cart-error]`.
+## Корзина (`src/assets/js/cart/`)
+- Модули `index.js`, `state.js`, `storage.js`, `render.js`, `checkout.js`, `order-data.js`, `undo.js`, `events.js`; namespace-атрибуты: `[data-add-to-cart]` (`data-id/title/category/price`), `[data-cart-items]`, `[data-cart-count]`, `[data-cart-total]`, `[data-cart-clear]`, `[data-cart-undo]`, `[data-cart-undo-bar]`, `[data-cart-badge]`, `[data-cart-summary]`, `form[data-cart-checkout]`, `[data-cart-submit]`, `[data-cart-error]`.
 - Вход: `safeInit("cart", initCart)` в `my.js`. Ключ хранилища `food_delivery_cart_v1`, событие `cart:change` с `detail = { items, count, total }`.
 - Публичные функции: `getCartItems`, `getCartTotals`, `addItem`, `changeQty`, `removeItem`, `clearCart`, `resetCart`, `restoreUndo`, `beginCheckout`, `completeCheckout`, `failCheckout`.
-- Undo: снимок только в памяти, TTL 6 с; любое ручное изменение корзины снимает снимок. `removeItem` уменьшает количество на 1, позиция исчезает при qty 1.
-- Отрисовка: инкрементальный дифф по `data-cart-id`; уход строки — `is-leaving` + `animationend` по `animationName === "cart-item-leave"` и страховочный таймер 520 мс.
+- Undo: снимок только в памяти, TTL 8 с; таймер встаёт на паузу при наведении курсора или фокусе на `[data-cart-undo]` и возобновляется с остатка после ухода. Любое ручное изменение корзины снимает снимок. `removeItem` уменьшает количество на 1, позиция исчезает при qty 1.
+- Отрисовка: инкрементальный дифф по `data-cart-id`; уход строки — `is-leaving` + `animationend` по `animationName === "cart-item-leave"` (ловит `render.js`) и страховочный таймер 520 мс.
 - Группировка по категориям: `li.cart-group` с заголовком; группа уходит анимацией, когда в ней нет живых строк.
 - Пустое состояние: `li.cart-empty` со значком. Вид карточки задаёт `emptyKind` (`empty` | `sent`).
 

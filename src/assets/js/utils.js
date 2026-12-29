@@ -13,9 +13,38 @@ export function safeInit(name, fn) {
 // Функция инициализации масок телефонных номеров
 export function initTelMasks() {
   const telInputs = document.querySelectorAll("input[type=tel]");
+
   telInputs.forEach((el) => {
-    IMask(el, {
+    const mask = IMask(el, {
       mask: "+{7} 000 000 00 00",
+      lazy: true,
+      prepare(appended, masked) {
+        if (masked.unmaskedValue === "") {
+          const digits = appended.replace(/\D/g, "");
+
+          // Вставка полного номера 8XXXXXXXXXX или 7XXXXXXXXXX -> отрезаем ведущую 8/7
+          if (digits.length === 11 && (digits.startsWith("8") || digits.startsWith("7"))) {
+            return digits.slice(1);
+          }
+
+          // Одиночная 8 или 7 в начале: не даём попасть в код оператора,
+          // но ставим флаг, чтобы при необходимости отличать от ввода 9XX
+          if (digits === "8" || digits === "7") {
+            el.dataset.skippedPrefix = digits;
+            return "";
+          }
+        }
+
+        return appended;
+      },
+    });
+
+    // Если пользователь нажал 8/7 в пустом поле и ждёт, что маска «ожила»,
+    // при потере фокуса без цифр просто чистим флаг
+    el.addEventListener("blur", () => {
+      if (!mask.unmaskedValue) {
+        delete el.dataset.skippedPrefix;
+      }
     });
   });
 }

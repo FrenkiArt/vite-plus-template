@@ -1,5 +1,6 @@
 @use "mixins" as mix;
 
+@layer content {
 .uni-sec {
   @include mix.block-pad-y-css(var(--font-size-2xl));
 
@@ -19,4 +20,5 @@
 }
 
 .sec-subtitle {
+}
 }

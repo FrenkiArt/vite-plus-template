@@ -118,7 +118,7 @@ h1, .h1,  h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
 }
 
 $user-text-selectors: selector.parse(
-  'h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6, p, .lead, blockquote, .blockquote, figcaption, .figure-caption, address, small'
+  'h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6, p, .lead, blockquote, .blockquote, figcaption, .figure-caption, address, small, a'
 );
 
 $bs6-font-size-selectors: selector.parse(
@@ -140,7 +140,7 @@ $all-text-selectors: list.join(
 
 // Russian editorial dashes for plain and explicitly tight lists.
 // Unclassed UL = editorial dash list; utility classes opt out.
-ul:not([class]),
+ul:not([class]:not([class=""])),
 ul.tight {
   //padding-inline-start: 1.3em;
   list-style: none;
@@ -151,9 +151,9 @@ ul.tight {
 }
 
 // More air for multiline items; .tight compacts single-line lists.
-ul:not([class]),
+ul:not([class]:not([class=""])),
 ul.tight,
-ol:not([class]),
+ol:not([class]:not([class=""])),
 ol.tight {
   > li + li {
     margin-block-start: 1lh;

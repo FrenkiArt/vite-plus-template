@@ -72,6 +72,7 @@
 - `text-box: trim-both ex alphabetic` подключён как progressive enhancement в `typograf.scss`; старый `@supports not` fallback не используется.
 - Размеры заголовков внутри `.prose` привязаны к общей `$font-sizes`.
 - Русские маркеры и `.tight` описаны в разделе «Списки».
+- Селекторы списков используют `ul:not([class]:not([class=""]))` / `ol:not([class]:not([class=""]))`, чтобы пустой `class=""` из шаблонов не ломал маркеры и отступы.
 
 ## Scroll-анимации (GSAP + ScrollTrigger)
 
@@ -139,15 +140,21 @@
 - `overflow-auto invisible-scrollbar` на `<ul>` — горизонтальный скролл nav-меню
 - Селектор для `enableHorizontalScroll` уже поддерживает `[data-xscroll]`
 
-## Корзина (`cart.js` + `cart.scss`)
+## Корзина (`src/assets/js/cart/` + `cart.scss`)
 
-- Логика — `src/assets/js/cart.js`, модуль, вход `safeInit("cart", initCart)` в `my.js`. Стили — `cart.scss` (`@use "cart"` в `main.scss`).
-- Связь только через `data-*`: `[data-add-to-cart]`, `[data-cart-items]`, `[data-cart-count]`, `[data-cart-total]`, `[data-cart-clear]`, `[data-cart-undo]`, `[data-cart-badge]`, `[data-cart-summary]`, `form[data-cart-checkout]`, `[data-cart-submit]`, `[data-cart-error]`.
+- Логика — модульная: `src/assets/js/cart/{index,state,storage,render,checkout,order-data,undo,events}.js`, вход `safeInit("cart", initCart)` в `init.js`. Стили — `cart.scss` (`@use "cart"` в `main.scss`).
+- Связь только через `data-*`: `[data-add-to-cart]`, `[data-cart-items]`, `[data-cart-count]`, `[data-cart-total]`, `[data-cart-clear]`, `[data-cart-undo]`, `[data-cart-undo-bar]`, `[data-cart-undo-text]`, `[data-cart-badge]`, `[data-cart-summary]`, `form[data-cart-checkout]`, `[data-cart-submit]`, `[data-cart-error]`.
 - Ключ хранилища `food_delivery_cart_v1`; событие `cart:change` → `{ items, count, total }`.
 - Отправка заявки: команды `beginCheckout` / `completeCheckout` / `failCheckout`. Заявка уходит либо на `data-cart-endpoint` формы, либо через событие `cart:checkout` (страница отменяет его и зовёт `detail.complete()` / `detail.fail()`). Клик по кнопке статус не меняет.
 - Карточка «Заявка отправлена» — `li.cart-empty.cart-sent`, живёт `SENT_TTL` 8 с.
-- Имя кадра `cart-item-leave` менять нельзя: `cart.js` ловит `animationend` по `animationName`.
+- Undo: снимок корзины только в памяти, `UNDO_TTL` 8 с. Пауза таймера при наведении курсора и фокусе на кнопке `[data-cart-undo]` (причины `pointer`/`focus` в `pauseUndo`/`resumeUndo`); после ухода таймер доживает остаток. Любое ручное изменение корзины и успешная отправка сбрасывают снимок.
+- Имя кадра `cart-item-leave` менять нельзя: `render.js` ловит `animationend` по `animationName`.
 - Строка `.cart-item`: зазор между зонами `0.75rem`, внутри `main` — `0.35rem`, внутри `aside` — `0.65rem`; `--cart-item-tracking: -0.04em` (плотная разрядка, наследуется).
+
+## Маска телефона (`utils.js`)
+
+- `initTelMasks()` использует IMask с `lazy: true`: подсказка маски появляется при вводе.
+- При вставке 11 цифр с ведущей `8` или `7` она отрезается; одиночные `8`/`7` в пустом поле не попадают в код оператора, а пишутся в `el.dataset.skippedPrefix` и чистятся на `blur`.
 
 ## Числа и суммы (`format.js`)
 
