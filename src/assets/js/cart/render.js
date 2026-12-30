@@ -175,15 +175,29 @@ function updateRow(row, item) {
   }
 }
 
-function createGroup(category) {
+function setGroupAnchor(groupEl, anchor) {
+  const titleEl = groupEl.firstElementChild;
+  if (!titleEl || titleEl.tagName !== "A") return;
+
+  if (anchor) {
+    titleEl.setAttribute("href", `#${anchor}`);
+    groupEl.dataset.cartAnchor = anchor;
+  } else {
+    titleEl.removeAttribute("href");
+    delete groupEl.dataset.cartAnchor;
+  }
+}
+
+function createGroup(category, anchor) {
   const groupEl = document.createElement("li");
   groupEl.className = "cart-group vstack gap-1";
   groupEl.dataset.cartGroup = category;
 
-  const titleEl = document.createElement("h6");
+  const titleEl = document.createElement("a");
   titleEl.className = "h6 mb-0 fw-bold";
   titleEl.textContent = category;
   groupEl.append(titleEl);
+  setGroupAnchor(groupEl, anchor);
 
   return groupEl;
 }
@@ -324,11 +338,16 @@ function renderItemsInto(container, items) {
 
   // 3. Обновляем строки: новые — с enter-анимацией, старые — на месте.
   for (const [category, groupItems] of groups) {
+    const anchor = groupItems.find((item) => item.anchor)?.anchor || "";
     let groupEl = existingGroups.get(category);
     if (!groupEl) {
-      groupEl = createGroup(category);
+      groupEl = createGroup(category, anchor);
       if (!prefersReducedMotion()) groupEl.classList.add("is-entering");
       container.append(groupEl);
+    } else {
+      // Старые позиции из localStorage могли прийти без anchor — ссылка
+      // появится, как только в группе будет товар с известной секцией.
+      setGroupAnchor(groupEl, anchor);
     }
 
     const rowsById = new Map();

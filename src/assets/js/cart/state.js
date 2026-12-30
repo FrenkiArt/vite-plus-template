@@ -1,5 +1,5 @@
 // Единственный источник правды по составу корзины.
-// Map хранит порядок добавления товаров: id -> { id, title, category, price, qty }.
+// Map хранит порядок добавления товаров: id -> { id, title, category, anchor, price, qty }.
 
 const DEFAULT_CATEGORY = "Другое";
 
@@ -18,6 +18,9 @@ export function normalizeItem(raw) {
     title: String(raw.title ?? "Без названия").trim() || "Без названия",
     category:
       String(raw.category ?? DEFAULT_CATEGORY).trim() || DEFAULT_CATEGORY,
+    anchor: String(raw.anchor ?? "")
+      .trim()
+      .replace(/^#/, ""),
     price: Math.max(0, Number(raw.price) || 0),
     qty,
   };
@@ -55,6 +58,7 @@ export function addProduct(product) {
   const next = normalizeItem({
     ...product,
     id,
+    anchor: product?.anchor || prev?.anchor || "",
     qty: (prev?.qty ?? 0) + 1,
   });
   if (!next) return false;

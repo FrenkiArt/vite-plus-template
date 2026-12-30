@@ -2,7 +2,7 @@
 // Разметка связывается с логикой так:
 //
 //   [data-add-to-cart]            кнопка добавления товара (data-id, data-title,
-//                                 data-category, data-price)
+//                                 data-category, data-anchor, data-price)
 //   [data-cart-items]             контейнер списка товаров (может быть один или несколько)
 //   [data-cart-count]             элемент с суммарным количеством штук
 //   [data-cart-total]             элемент с суммой без знака валюты
@@ -126,10 +126,16 @@ function readProduct(button) {
     return null;
   }
 
+  const anchor =
+    button.dataset.anchor?.trim() ||
+    button.closest("section[id], [data-cart-section]")?.id ||
+    "";
+
   return {
     id,
     title: button.dataset.title,
     category: button.dataset.category,
+    anchor,
     price: button.dataset.price,
   };
 }

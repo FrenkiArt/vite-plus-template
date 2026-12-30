@@ -19,10 +19,14 @@ function getDrawerTransitionDuration(drawerEl) {
 // затем скролл к цели через Lenis
 export function initAnchorNavigation(lenis) {
   document.addEventListener("click", (e) => {
-    const link = e.target?.closest?.('.drawer a[href^="#"]');
+    const link = e.target?.closest?.(
+      '.drawer a[href^="#"], dialog[class*=":drawer"] a[href^="#"]',
+    );
     if (!link) return;
 
-    const drawerEl = link.closest(".drawer");
+    // На ≥lg корзина — <dialog class="lg:drawer ...">, поэтому помимо
+    // обычного .drawer матчим адаптивный вариант с префиксом «:drawer».
+    const drawerEl = link.closest('.drawer, dialog[class*=":drawer"]');
     if (!drawerEl) return;
 
     const href = link.getAttribute("href");

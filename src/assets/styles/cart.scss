@@ -122,6 +122,14 @@
   animation: cart-group-leave mix.$motion-slow mix.$motion-ease forwards;
 }
 
+.cart-group > a {
+  align-self: flex-start;
+
+  &:not([href]) {
+    pointer-events: none;
+  }
+}
+
 .cart-empty.is-entering {
   @include mix.motion-enter(cart-fade-enter);
 }

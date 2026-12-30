@@ -1,5 +1,5 @@
-{# Карточка блюда: dish = { id, name, weight, quantity, halal, spicy, desc, price, images: [{ src, alt }] }; category — необязательное название раздела для корзины #}
-{% macro dishCard(dish, category) %}
+{# Карточка блюда: dish = { id, name, weight, quantity, halal, spicy, desc, price, images: [{ src, alt }] }; category — необязательное название раздела для корзины, anchor — id секции для перехода из корзины #}
+{% macro dishCard(dish, category, anchor) %}
   {% set dishCategory = category or dish.category or "Другое" %}
   <div class="col-6 sm:col-4 md:col-3 lg:col-3 xl:col-3 2xl:col ">
     <article class="card card-dish">
@@ -28,6 +28,7 @@
           data-id="{{ dish.id }}"
           data-title="{{ dish.name }}"
           data-category="{{ dishCategory }}"
+          {% if anchor %}data-anchor="{{ anchor }}"{% endif %}
           data-price="{{ dish.price }}"
         >
           <span class="product-gallery__add-icon">
