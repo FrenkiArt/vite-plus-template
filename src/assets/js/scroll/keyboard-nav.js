@@ -2,6 +2,8 @@
 // Использует штатный scrollTo({ force: true }), чтобы перехватывать текущую
 // инерцию без lenis.reset() и без потери повторных быстрых нажатий.
 
+import { easeOutQuint } from "./easing.js";
+
 const NAV_KEYS = new Set(["PageUp", "PageDown", "Home", "End"]);
 const KEY_SCROLL_DURATION = 0.25;
 
@@ -60,6 +62,7 @@ export function initLenisKeyboardNav(lenis) {
       force: true,
       immediate: reducedMotionQuery.matches,
       duration: reducedMotionQuery.matches ? 0 : KEY_SCROLL_DURATION,
+      easing: easeOutQuint,
     });
   };
 

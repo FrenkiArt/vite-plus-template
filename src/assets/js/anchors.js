@@ -1,8 +1,5 @@
 import Drawer from "bootstrap/js/dist/drawer";
-
-// easeOutQuint = cubic-bezier(0.22, 1, 0.36, 1) — та же кривая, что у
-// --drawer-transition-timing (--transition-timing-overlay) при закрытии drawer.
-const easeOutQuint = (t) => 1 - (1 - t) ** 5;
+import { easeOutQuint } from "./scroll/easing.js";
 
 // Длительность берём из --drawer-transition-duration у панели, чтобы скролл
 // и закрытие drawer шли синхронно (по умолчанию .3s).
