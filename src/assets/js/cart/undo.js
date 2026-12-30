@@ -47,10 +47,8 @@ function getRemainingMs() {
 }
 
 // Секунды для кнопки: 10 → 9 → … → 1. Считаются от deadline, а не декрементом.
-export function getUndoSeconds() {
-  const remaining = getRemainingMs();
-  return remaining > 0 ? Math.ceil(remaining / 1000) : 0;
-}
+export const getUndoSeconds = () =>
+  Math.max(0, Math.ceil(getRemainingMs() / 1000));
 
 function notifyUndoTick(force = false) {
   const seconds = getUndoSeconds();

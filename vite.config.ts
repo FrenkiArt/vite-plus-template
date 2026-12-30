@@ -53,6 +53,21 @@ export default defineConfig(({ mode }) => {
   },
 
   plugins: [
+    {
+      name: "patch-lenis-delta-multiplier",
+      enforce: "pre",
+      transform(code, id) {
+        if (!id.replace(/\\/g, "/").includes("/lenis/")) return null;
+        if (!code.includes("function getDeltaMultiplier(deltaMode, size)")) return null;
+        const next = code.replace(
+          /function getDeltaMultiplier\(deltaMode, size\) \{\s*if \(deltaMode === 1\) return LINE_HEIGHT;\s*if \(deltaMode === 2\) return size;\s*return 1;\s*\}/,
+          "const getDeltaMultiplier = (deltaMode, size) =>\n\tdeltaMode === 1 ? LINE_HEIGHT : deltaMode === 2 ? size : 1;",
+        );
+        if (next === code) return null;
+        return { code: next, map: null };
+      },
+    },
+
     isProdLike ? webfontDownload() : null,
 
     isProdLike

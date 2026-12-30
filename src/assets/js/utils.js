@@ -17,9 +17,10 @@ export function initTelMasks() {
   telInputs.forEach((el) => {
     const mask = IMask(el, {
       mask: "+{7} 000 000 00 00",
-      lazy: true,
+      lazy: false,
+      placeholderChar: " ",
       prepare(appended, masked) {
-        if (masked.unmaskedValue === "") {
+        if (masked.rawInputValue === "") {
           const digits = appended.replace(/\D/g, "");
 
           // Вставка полного номера 8XXXXXXXXXX или 7XXXXXXXXXX -> отрезаем ведущую 8/7
@@ -42,7 +43,7 @@ export function initTelMasks() {
     // Если пользователь нажал 8/7 в пустом поле и ждёт, что маска «ожила»,
     // при потере фокуса без цифр просто чистим флаг
     el.addEventListener("blur", () => {
-      if (!mask.unmaskedValue) {
+      if (!mask.rawInputValue) {
         delete el.dataset.skippedPrefix;
       }
     });
