@@ -216,8 +216,10 @@ function syncEmptyState(container) {
       const el = createEmptyCard();
       if (!prefersReducedMotion()) el.classList.add("is-entering");
       container.append(el);
-    } else if (card.dataset.cartEmptyKind !== emptyKind) {
+    } else if ((card.dataset.cartEmptyKind || "empty") !== emptyKind) {
       // Статус сменился (пусто → «отправлено»): меняем карточку на месте.
+      // Серверная заглушка без атрибута считается обычным пустым состоянием
+      // и остаётся на месте без пересоздания и анимации при загрузке.
       const next = createEmptyCard();
       if (!prefersReducedMotion()) next.classList.add("is-entering");
       card.replaceWith(next);

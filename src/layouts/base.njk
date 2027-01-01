@@ -4,6 +4,54 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
+    {# Плавное появление страницы при первом заходе в вкладке: фон на html задаёт тему сразу, body скрывается только скриптом #}
+    <style>
+      html {
+        background-color: #fff;
+        --page-reveal-bg-dark: color-mix(in oklch, color-mix(in oklch, #000 76%, oklch(60% 0.02 245deg)) 96%, #ec6a1c);
+        background-color: light-dark(color-mix(in oklch, #fff 99%, #ec6a1c), var(--page-reveal-bg-dark));
+        color-scheme: light dark;
+      }
+      html.is-page-loading body {
+        opacity: 0;
+        pointer-events: none;
+      }
+      body {
+        transition: opacity 0.28s ease;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html.is-page-loading body {
+          opacity: 1;
+          pointer-events: auto;
+        }
+        body {
+          transition: none;
+        }
+      }
+    </style>
+    <script>
+      (function () {
+        var html = document.documentElement;
+        var key = "pageRevealShown";
+        try {
+          if (window.sessionStorage && sessionStorage.getItem(key) === "1") return;
+        } catch (e) {}
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (document.visibilityState && document.visibilityState !== "visible") return;
+        html.classList.add("is-page-loading");
+        var done = false;
+        function reveal() {
+          if (done) return;
+          done = true;
+          html.classList.remove("is-page-loading");
+        }
+        window.setTimeout(reveal, 2500);
+        window.addEventListener("pageshow", function (e) {
+          if (e.persisted) reveal();
+        });
+      })();
+    </script>
+
     {# Блок для заголовка страницы. Можно переопределить в дочерних шаблонах #}
     <title>
       {% block title %}{{ title | default(site_name) }}{% endblock %}
@@ -135,5 +183,27 @@
     {% include "components/cookie-banner.njk" %}
 
     <script defer type="module" src="/src/main.js"></script>
+    {# Показ body после загрузки основного CSS; при ошибке CSS показываем сразу #}
+    <script>
+      (function () {
+        var html = document.documentElement;
+        if (!html.classList.contains("is-page-loading")) return;
+        var link = document.querySelector(
+          'link[rel="stylesheet"][href*="/assets/css/style"], link[rel="stylesheet"][href*="/assets/minifyx/css/"]',
+        );
+        var loaded = !!(link && link.sheet);
+        if (loaded) {
+          try {
+            sessionStorage.setItem("pageRevealShown", "1");
+          } catch (e) {}
+          window.requestAnimationFrame(function () {
+            html.classList.remove("is-page-loading");
+          });
+        } else {
+          if (document.body) document.body.style.transition = "none";
+          html.classList.remove("is-page-loading");
+        }
+      })();
+    </script>
   </body>
 </html>
